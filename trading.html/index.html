@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>✦ אֶבֶן הָעֵזֶר | EMBER CHRONICLES ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    transition: background 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1), color 0.4s ease;
+}
+
+/* Dark Mood Core (original preserved palette but enriched) */
+:root {
+    --warm-bg-primary: #0A0A0F;
+    --warm-bg-secondary: #12121C;
+    --warm-card: #1C1C26;
+    --warm-border: #E67E2240;
+    --warm-accent: #E67E22;
+    --warm-accent-glow: #E67E2266;
+    --warm-secondary: #F39C12;
+    --warm-soft: #F4A261;
+    --warm-text-primary: #FDEBD0;
+    --warm-text-secondary: #FFDDB7;
+    --warm-hover: #2C2C3A;
+    --shadow-warm: 0 12px 28px -8px rgba(230, 126, 34, 0.3);
+    --shadow-warm-hover: 0 20px 32px -10px rgba(230, 126, 34, 0.5);
+    --glow-pulse: 0 0 12px rgba(230,126,34,0.6);
+}
+
+body.warm-mood {
+    background: var(--warm-bg-primary);
+    color: var(--warm-text-primary);
+}
+
+body {
+    background: var(--warm-bg-primary);
+    color: var(--warm-text-primary);
+}
+
+/* Glassmorphic card with cinematic glow & smooth hover physics */
+.forge-card {
+    background: rgba(28, 28, 38, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--warm-border);
+    border-radius: 2rem;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-warm);
+}
+
+.forge-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    border-color: var(--warm-accent);
+    box-shadow: var(--shadow-warm-hover);
+    background: rgba(34, 34, 46, 0.9);
+}
+
+/* Inputs with neon magnetic effect */
+input, textarea, select {
+    width: 100%;
+    background: #0C0C14 !important;
+    border: 1.5px solid #E67E2270 !important;
+    color: #FFEFE0 !important;
+    border-radius: 1.25rem;
+    padding: 12px 18px;
+    font-weight: 500;
+    transition: all 0.25s ease-out;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--warm-accent) !important;
+    box-shadow: 0 0 0 5px rgba(230, 126, 34, 0.3), inset 0 1px 2px #00000030;
+    outline: none;
+    background: #14141E !important;
+    transform: scale(1.01);
+}
+
+/* Vivid gradient buttons with elevated interaction */
+.btn-forge {
+    background: linear-gradient(105deg, #E67E22, #F39C12, #D35400);
+    color: white;
+    font-weight: 800;
+    border-radius: 3rem;
+    transition: all 0.3s;
+    border: none;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-forge:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.1);
+    box-shadow: 0 12px 26px rgba(230, 126, 34, 0.7);
+    background: linear-gradient(105deg, #F39C12, #FF8C42, #E67E22);
+    cursor: pointer;
+}
+
+.btn-outline-warm {
+    background: transparent;
+    border: 1.5px solid #E67E2270;
+    color: #FFC39E;
+    transition: 0.25s;
+}
+
+.btn-outline-warm:hover {
+    border-color: #E67E22;
+    color: #FFCFA2;
+    background: rgba(230, 126, 34, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Animated flame pulse (enhanced) */
+.live-dot-brutal {
+    width: 12px;
+    height: 12px;
+    background: #E67E22;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #F39C12;
+    animation: hearthPulse 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes hearthPulse {
+    0% { opacity: 0.4; transform: scale(0.7); background: #E67E22; box-shadow: 0 0 0px #F39C12; }
+    100% { opacity: 1; transform: scale(1.3); background: #FFB347; box-shadow: 0 0 20px #FFB347; }
+}
+
+/* Table rows with liquid hover */
+.forge-table tbody tr {
+    transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    border-bottom: 1px solid #E67E2230;
+    cursor: pointer;
+}
+
+.forge-table tbody tr:hover {
+    background: linear-gradient(90deg, #2E2E3E, #242434);
+    transform: scale(1.008);
+    box-shadow: inset 0 0 12px rgba(230,126,34,0.2);
+}
+
+/* Interactive mood toggle with smoother active state */
+.mood-switch-warm {
+    background: #1A1A24;
+    border-radius: 80px;
+    padding: 6px;
+    display: flex;
+    gap: 8px;
+    border: 1px solid #E67E2250;
+    backdrop-filter: blur(4px);
+}
+
+.mood-opt {
+    padding: 6px 26px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: transparent;
+    color: #FFD4B0;
+}
+
+.mood-opt.active {
+    background: linear-gradient(120deg, #E67E22, #F4A261);
+    color: #0B0B12;
+    box-shadow: 0 4px 14px rgba(230,126,34,0.8);
+    transform: scale(1.02);
+}
+
+/* Entrance sequence with dramatic particle effect */
+#entrance-gate {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, #0F0F18, #030307);
+    backdrop-filter: blur(20px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: 'Space Grotesk', monospace;
+}
+
+.entrance-glitch {
+    text-align: center;
+    animation: warmFade 1s ease-out;
+}
+
+@keyframes warmFade {
+    0% { opacity: 0; transform: scale(0.92) translateY(20px); filter: blur(6px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0);}
+}
+
+.brand-forge {
+    font-size: 5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #E67E22, #FFB347, #D35400, #F39C12);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+    animation: textGlow 2s infinite alternate;
+}
+
+@keyframes textGlow {
+    0% { text-shadow: 0 0 2px rgba(230,126,34,0.2);}
+    100% { text-shadow: 0 0 18px rgba(230,126,34,0.7);}
+}
+
+.enter-btn-warm {
+    background: rgba(230, 126, 34, 0.15);
+    border: 2px solid #E67E22;
+    transition: all 0.3s;
+    font-weight: 800;
+    letter-spacing: 3px;
+    border-radius: 80px;
+    padding: 12px 48px;
+    color: #FFB570;
+    backdrop-filter: blur(4px);
+}
+
+.enter-btn-warm:hover {
+    background: #E67E22;
+    color: #0B0B12;
+    box-shadow: 0 0 40px #FFA559;
+    transform: scale(1.05);
+    letter-spacing: 5px;
+}
+
+/* Glassy stat cards statistic grow effect */
+.stat-value {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(145deg, #FFD7B0, #FFA661);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    transition: all 0.2s;
+}
+
+/* Custom sparkles */
+.sparkle-badge {
+    background: radial-gradient(circle at 30% 20%, #FFD966, #FFB347);
+    padding: 2px 10px;
+    border-radius: 40px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #1F1A12;
+    transition: 0.2s;
+}
+
+/* smooth scroll & custom cursor vibe */
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-track {
+    background: #1E1E2A;
+}
+::-webkit-scrollbar-thumb {
+    background: #E67E22;
+    border-radius: 20px;
+}
+
+/* extra micro-interactions */
+button, .mood-opt, .forge-card, .enter-btn-warm {
+    cursor: pointer;
+}
+
+/* animated ripple effect on commit btn */
+.btn-forge:active {
+    transform: scale(0.98);
+}
+
+/* interactive chart tooltip custom styles */
+.chartjs-tooltip {
+    background: #1C1C2C;
+    border-radius: 30px;
+    border-left: 4px solid #E67E22;
+}
+.fade-in-up {
+    animation: fadeUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+<body class="warm-mood">
+
+<canvas id="ember-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.55;"></canvas>
+
+<!-- ENTRANCE: Immersive dramatic door -->
+<div id="entrance-gate">
+    <div class="entrance-glitch px-6 text-center">
+        <div class="text-[11px] tracking-[0.5rem] text-orange-400/90 font-mono mb-3 flex justify-center gap-3 animate-pulse">✦ ABENI THE GREAT✦ FUTURE MILLIONAIRE ✦</div>
+        <div class="brand-forge text-7xl md:text-8xl font-black">EMBER &<br>GLOW</div>
+        <div class="w-24 h-[2px] bg-gradient-to-r from-orange-500 to-amber-300 mx-auto my-6 rounded-full"></div>
+        <p class="text-amber-500 max-w-md text-sm font-medium tracking-wide text-center"> Prayer · Courage · Hustle · Succuss  </p>
+        <button id="gateUnlockBtn" class="enter-btn-warm mt-10 uppercase text-sm font-bold tracking-wider relative overflow-hidden group">
+            🔥 IGNITE THE DARK FORGE 🔥
+            <span class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></span>
+        </button>
+        <div class="absolute bottom-6 left-0 right-0 text-[10px] text-amber-400 text-center uppercase tracking-wider">✨ DREAMS BECAME REAL ✨</div>
+    </div>
+</div>
+
+<!-- MAIN APP: Immersive unique smooth interactions preserved -->
+<div id="main-app" class="max-w-7xl mx-auto px-5 py-6 opacity-0 transition-all duration-1000 relative z-10">
+
+    <!-- header with micro-interactive date badge and animated live indicator -->
+    <header class="flex flex-wrap justify-between items-center gap-4 mb-10 fade-in-up">
+        <div>
+            <h1 class="text-5xl font-black tracking-tighter"><span class="bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">ABENI</span> <span class="text-3xl text-amber-500 animate-pulse">⧗</span></h1>
+            <div class="flex items-center gap-3 mt-2">
+                <div class="live-dot-brutal"></div>
+                <p id="live-date" class="text-xs font-mono text-amber-300"></p>
+                <span class="text-[10px] font-bold uppercase tracking-wide border-l border-amber-600 pl-3 text-orange-400">🌙 HUSTLE OVERNIGHT · FULL ENERGY</span>
+            </div>
+        </div>
+        <div class="flex gap-3 items-center flex-wrap">
+            <div class="mood-switch-warm" id="moodToggle">
+                <div data-mood="warm" class="mood-opt active" id="warmMoodBtn">🔥 WARM HEARTH</div>
+                <div data-mood="ember" class="mood-opt" id="emberMoodBtn">🌶️ SPICY EMBER</div>
+            </div>
+            <button onclick="exportToCSV()" class="forge-card px-5 py-2 text-xs font-bold tracking-wide bg-transparent border btn-outline-warm transition hover:shadow-md">📁 EXPORT CSV</button>
+            <button onclick="clearAllTrades()" class="forge-card px-5 py-2 text-xs font-bold tracking-wide bg-transparent border border-orange-400/50 hover:bg-orange-900/40 transition hover:scale-95">🗑️ CLEAR ALL</button>
+        </div>
+    </header>
+
+    <!-- STATS with animated counters (smooth number updates) -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-10 fade-in-up" style="animation-delay: 0.05s;">
+        <div class="forge-card p-5 text-center group hover:shadow-2xl transition-all duration-300">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex justify-center gap-1">🏆 avg win <span class="group-hover:rotate-12 inline-block transition duration-300">⚡</span></div>
+            <div class="stat-value text-orange-400" id="avgWin">$0</div>
+        </div>
+        <div class="forge-card p-5 text-center group transition-all duration-300">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex justify-center gap-1">💰 net pnl <span class="group-hover:scale-125 inline-block transition"></div>
+            <div class="stat-value" id="pnl">$0</div>
+        </div>
+        <div class="forge-card p-5 text-center group">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">✅ win rate <span class="group-hover:animate-bounce inline-block">✨</span></div>
+            <div class="stat-value text-emerald-400" id="win">0%</div>
+        </div>
+        <div class="forge-card p-5 text-center group">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">🔄 total trades</div>
+            <div class="stat-value text-orange-400" id="count">0</div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-7">
+        <!-- LEFT: trade panel with extra unique touch -->
+        <div class="lg:col-span-4 space-y-6">
+            <div class="forge-card p-6 relative overflow-hidden transition-all group">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-amber-500/20 rounded-full blur-3xl -mr-10 -mt-10 group-hover:scale-150 transition duration-700"></div>
+                <h2 class="text-xl font-bold flex items-center gap-2 mb-5"><span class="w-2 h-8 bg-gradient-to-b from-orange-500 to-amber-400 rounded-full animate-pulse"></span> ✨ EXECUTE TRADE ✨</h2>
+                <form id="tradeForm" class="space-y-5">
+                    <input id="symbol" placeholder="⭐(USDJPY, XAUUSD)" class="rounded-xl transition-all" autocomplete="off" required>
+                    <div class="grid grid-cols-2 gap-3">
+                        <select id="type" class="rounded-xl font-bold bg-amber-950/50 transition-all focus:scale-[1.01]">
+                            <option value="Long"> LONG </option>
+                            <option value="Short"> SHORT </option>
+                        </select>
+                        <input id="pnlInput" type="number" step="any" placeholder=" PnL =" class="rounded-xl" required>
+                    </div>
+                    <textarea id="note" rows="2" placeholder="✍️  WHAT I FEEL TODAY" class="rounded-xl"></textarea>
+                    <button class="btn-forge w-full py-3.5 rounded-2xl text-sm uppercase font-extrabold tracking-wide transition-all">⚡ EXECUTE ⚡</button>
+                </form>
+                <div class="text-[11px] text-center mt-4 text-amber-400 font-mono flex justify-center gap-2">- 🎯 A+ Trade -</div>
+            </div>
+            
+            <!-- Donut Chart and best trade preview smoother -->
+            <div class="forge-card p-6">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">🍩 WIN/LOSS RATIO</h3>
+                <div class="h-44 flex justify-center"><canvas id="ratioChart"></canvas></div>
+            </div>
+            <div class="forge-card p-5 hidden lg:block bg-gradient-to-r from-amber-950/60 to-orange-950/50 transition-all hover:shadow-xl">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold uppercase text-orange-400">🏅 BEST EXECUTION</span>
+                    <span class="text-sm font-black text-amber-300" id="bestTradePreview">—</span>
+                </div>
+                <div class="mt-2 text-[10px] text-amber-400 font-medium" id="bestTradeMeta">Add your first trade</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Equity curve CHART + HISTORY with unique hover -->
+        <div class="lg:col-span-8 space-y-7">
+            <div class="forge-card p-5 relative transition-all">
+                <div class="flex justify-between items-center mb-3 flex-wrap">
+                    <h2 class="text-2xl font-black tracking-tight bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">EQUITY CURVE · CUMULATIVE PNL</h2>
+                    <div class="flex items-center gap-2"><div class="live-dot-brutal"></div><span class="text-[10px] font-mono text-amber-400">starting at $0 · colorful journey</span></div>
+                </div>
+                <div class="h-64"><canvas id="growthChart"></canvas></div>
+            </div>
+            <!-- TRADE LEDGER with dblclick edit and smooth animations -->
+            <div class="forge-card overflow-hidden transition-all">
+                <div class="p-5 border-b border-amber-700/40 flex justify-between items-center bg-amber-950/20">
+                    <h3 class="text-sm font-black uppercase tracking-wider text-orange-400 flex gap-2">📜 TRADE LEDGER <span class="sparkle-badge">✨ double-click note to edit</span></h3>
+                    <span id="streakBadge" class="text-[10px] font-bold text-amber-300 bg-amber-900/60 px-2 py-1 rounded-full shadow-md">🔥 current streak: 0</span>
+                </div>
+                <div class="overflow-x-auto transition-all">
+                    <table class="w-full text-left forge-table">
+                        <thead class="text-[10px] uppercase tracking-wider text-amber-400 bg-amber-950/40">
+                            <tr><th class="p-4">PAIR</th><th class="p-4">PnL</th><th class="p-4">NOTES</th><th class="p-4 text-right">ACTION</th></tr>
+                        </thead>
+                        <tbody id="trade-list" class="divide-y divide-amber-800/30"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ========== DARK MOOD WITH UNIQUE SMOOTH INTERACTIONS ==========
+let trades = [];
+let growthChart, ratioChart;
+let currentMood = "warm";
+
+const storedTrades = localStorage.getItem("tradesForgeWarm");
+if (storedTrades) {
+    try { trades = JSON.parse(storedTrades); } catch(e) { trades = []; }
+} else { trades = []; }
+
+const entrance = document.getElementById('entrance-gate');
+const mainApp = document.getElementById('main-app');
+document.getElementById('gateUnlockBtn').addEventListener('click', () => {
+    entrance.style.transform = 'translateY(-100%)';
+    entrance.style.opacity = '0';
+    setTimeout(() => {
+        entrance.style.display = 'none';
+        mainApp.classList.remove('opacity-0');
+        mainApp.style.opacity = '1';
+        initDashboard();
+        startEmberParticles();
+        applyMood('warm');
+        renderFullUI();
+        updateMarketMeter();
+    }, 800);
+});
+
+function applyMood(mood) {
+    currentMood = mood;
+    const root = document.documentElement;
+    if (mood === 'warm') {
+        document.getElementById('warmMoodBtn').classList.add('active');
+        document.getElementById('emberMoodBtn').classList.remove('active');
+        root.style.setProperty('--warm-accent', '#E67E22');
+        root.style.setProperty('--warm-card', '#1C1C26');
+        root.style.setProperty('--warm-border', '#E67E2260');
+        document.body.style.background = '#0A0A0F';
+    } else {
+        document.getElementById('emberMoodBtn').classList.add('active');
+        document.getElementById('warmMoodBtn').classList.remove('active');
+        root.style.setProperty('--warm-accent', '#D9381E');
+        root.style.setProperty('--warm-card', '#221C16');
+        root.style.setProperty('--warm-border', '#E67E2280');
+        document.body.style.background = '#0F0E17';
+    }
+    if(growthChart) growthChart.update();
+    if(ratioChart) ratioChart.update();
+    updateStreakVisual();
+}
+document.getElementById('warmMoodBtn').addEventListener('click', () => applyMood('warm'));
+document.getElementById('emberMoodBtn').addEventListener('click', () => applyMood('ember'));
+
+document.getElementById('live-date').innerHTML = new Date().toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+
+function initDashboard() {
+    const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+    growthChart = new Chart(ctxGrowth, {
+        type: 'line',
+        data: { labels: [], datasets: [{ data: [], borderColor: '#E67E22', borderWidth: 4, tension: 0.4, fill: true, backgroundColor: 'rgba(230,126,34,0.15)', pointRadius: 5, pointHoverRadius: 8, pointBackgroundColor: '#F39C12', pointBorderColor: '#0B0B12', pointBorderWidth: 2 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: false, tooltip: { backgroundColor: '#1F1A16', titleColor: '#FFBC7A', bodyColor: '#FFD6AF', cornerRadius: 12 } }, scales: { x: { display: false }, y: { grid: { color: '#E67E2240' }, title: { display: true, text: 'Cumulative PnL ($)', color: '#FFBC7A' }, beginAtZero: true } }, animation: { duration: 800, easing: 'easeOutQuart' } }
+    });
+    const ctxRatio = document.getElementById('ratioChart').getContext('2d');
+    ratioChart = new Chart(ctxRatio, {
+        type: 'doughnut',
+        data: { labels: ['🏆 Wins', '🍂 Losses'], datasets: [{ data: [0, 0], backgroundColor: ['#F39C12', '#8B5A2B'], borderWidth: 0, cutout: '70%', hoverOffset: 12 }] },
+        options: { plugins: { legend: { position: 'bottom', labels: { color: '#FFD7B0', font: { size: 11 } } } }, animation: { animateRotate: true, duration: 1000 } }
+    });
+}
+
+function animateNumber(element, target, prefix = '$', suffix = '') {
+    let current = parseFloat(element.innerText.replace(/[^0-9.-]+/g, '')) || 0;
+    let step = (target - current) / 15;
+    if(step > 0) step = Math.max(step, 0.5); else step = Math.min(step, -0.5);
+    let counter = current;
+    const interval = setInterval(() => {
+        counter += step;
+        if((step > 0 && counter >= target) || (step < 0 && counter <= target)) {
+            element.innerText = prefix + target.toFixed(2) + suffix;
+            clearInterval(interval);
+        } else { element.innerText = prefix + counter.toFixed(2) + suffix; }
+    }, 15);
+}
+
+function updateStatsAndCurve() {
+    const totalPnL = trades.reduce((acc, t) => acc + t.pnl, 0);
+    const winsArr = trades.filter(t => t.pnl > 0);
+    const lossesArr = trades.filter(t => t.pnl <= 0);
+    const avgWin = winsArr.length ? winsArr.reduce((s, t) => s + t.pnl, 0) / winsArr.length : 0;
+    const winRate = trades.length ? (winsArr.length / trades.length) * 100 : 0;
+    animateNumber(document.getElementById('avgWin'), avgWin, '$', '');
+    const pnlElem = document.getElementById('pnl');
+    pnlElem.className = `stat-value ${totalPnL >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+    animateNumber(pnlElem, totalPnL, totalPnL >= 0 ? '+' : '', '');
+    document.getElementById('win').innerHTML = `${Math.round(winRate)}%`;
+    document.getElementById('count').innerHTML = trades.length;
+    
+    let cumulative = [];
+    let runningTotal = 0;
+    const chronological = [...trades].reverse();
+    for (let i = 0; i < chronological.length; i++) {
+        runningTotal += chronological[i].pnl;
+        cumulative.push(runningTotal);
+    }
+    if (growthChart) {
+        growthChart.data.labels = cumulative.map((_, idx) => idx);
+        growthChart.data.datasets[0].data = cumulative;
+        growthChart.update();
+    }
+    if (ratioChart) ratioChart.data.datasets[0].data = [winsArr.length, lossesArr.length];
+    if (ratioChart) ratioChart.update();
+    updateBestTradePreview();
+    updateStreakVisual();
+    updateMarketMeter();
+    localStorage.setItem("tradesForgeWarm", JSON.stringify(trades));
+}
+
+function getCurrentStreak() {
+    if (trades.length === 0) return 0;
+    let streak = 0;
+    for (let i = 0; i < trades.length; i++) {
+        if (trades[i].pnl > 0) streak++;
+        else break;
+    }
+    return streak;
+}
+function updateStreakVisual() {
+    const streak = getCurrentStreak();
+    const streakElem = document.getElementById('streakBadge');
+    if(streak === 0) streakElem.innerHTML = `🔥 streak: ${streak} · add win`;
+    else streakElem.innerHTML = `🔥 WINNING STREAK: ${streak} 🔥`;
+    streakElem.className = streak>2 ? "text-xs font-bold bg-orange-700/80 px-2 py-1 rounded-full animate-pulse shadow-md" : "text-[10px] font-bold text-amber-300 bg-amber-900/60 px-2 py-1 rounded-full";
+}
+function updateMarketMeter() {
+    if(trades.length === 0) {
+        document.getElementById('moodMeter').innerHTML = "🌱 CALM FORGE";
+        document.getElementById('meterFill').style.width = "42%";
+        return;
+    }
+    const last5 = trades.slice(0,5);
+    const positiveRatio = last5.filter(t=>t.pnl>0).length / last5.length;
+    let moodText = "", widthPercent = 30 + positiveRatio * 50;
+    if(positiveRatio >= 0.8) moodText = "🚀 BULLISH BLAZE";
+    else if(positiveRatio >= 0.5) moodText = "🔥 WARM UPTREND";
+    else moodText = "🌀 SIDEWAYS SPARK";
+    document.getElementById('moodMeter').innerHTML = moodText;
+    document.getElementById('meterFill').style.width = `${Math.min(92, widthPercent)}%`;
+}
+
+function updateBestTradePreview() {
+    if (trades.length === 0) {
+        document.getElementById('bestTradePreview').innerHTML = '—';
+        document.getElementById('bestTradeMeta').innerHTML = '✨ ignite first trade ✨';
+        return;
+    }
+    const best = [...trades].sort((a,b) => b.pnl - a.pnl)[0];
+    document.getElementById('bestTradePreview').innerHTML = `${best.pnl>=0 ? '+' : ''}${best.pnl.toFixed(2)} (${best.symbol})`;
+    document.getElementById('bestTradeMeta').innerHTML = `${best.type} · ${best.date || 'recent'} · ${best.note?.slice(0,30) || 'no notes'}`;
+}
+
+function renderTradeList() {
+    const container = document.getElementById('trade-list');
+    if (!container) return;
+    if (trades.length === 0) {
+        container.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-amber-500 text-sm font-mono">🍂 Dark hearth — start from zero. Add your first trade above. 🍂</td></tr>`;
+        return;
+    }
+    container.innerHTML = trades.map(t => `
+        <tr class="group transition-all duration-150 hover:bg-amber-900/20" data-id="${t.id}">
+            <td class="p-4"><div class="font-bold text-md">${t.symbol}</div><div class="text-[9px] text-amber-500 font-mono">${t.date || t.timestamp || 'today'} | ${t.type}</div></td>
+            <td class="p-4"><div class="font-black ${t.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'} text-xl transition-all">${t.pnl >= 0 ? '+' : ''}${t.pnl.toFixed(2)}</div></td>
+            <td class="p-4 max-w-[180px] cursor-pointer dblclick-edit"><div class="text-xs text-amber-400 italic truncate" title="${t.note || ''}">${t.note ? (t.note.length > 35 ? t.note.slice(0,32)+'…' : t.note) : '📝 —'}</div></td>
+            <td class="p-4 text-right"><button onclick="window.removeTrade(${t.id})" class="text-amber-500 hover:text-rose-400 transition text-sm font-black hover:scale-110">✕</button></td>
+        </tr>
+    `).join('');
+    document.querySelectorAll('#trade-list tr').forEach(row => {
+        const noteDiv = row.querySelector('.dblclick-edit');
+        if(noteDiv) {
+            noteDiv.addEventListener('dblclick', (e) => {
+                const tradeId = parseInt(row.getAttribute('data-id'));
+                const trade = trades.find(t => t.id === tradeId);
+                if(trade) {
+                    let newNote = prompt('✍️ Edit colorful trade reflection:', trade.note || '');
+                    if(newNote !== null) { trade.note = newNote.slice(0,100); localStorage.setItem("tradesForgeWarm", JSON.stringify(trades)); renderTradeList(); updateStatsAndCurve(); }
+                }
+            });
+        }
+    });
+}
+window.removeTrade = function(id) {
+    trades = trades.filter(t => t.id !== id);
+    localStorage.setItem("tradesForgeWarm", JSON.stringify(trades));
+    renderTradeList();
+    updateStatsAndCurve();
+};
+
+document.getElementById('tradeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pnlVal = parseFloat(document.getElementById('pnlInput').value);
+    if (isNaN(pnlVal)) return;
+    const symbolValue = document.getElementById('symbol').value.toUpperCase().trim();
+    if (!symbolValue) { alert("Enter a symbol!"); return; }
+    const newTrade = {
+        id: Date.now(),
+        symbol: symbolValue,
+        type: document.getElementById('type').value,
+        pnl: pnlVal,
+        note: document.getElementById('note').value.slice(0,100),
+        timestamp: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }),
+        date: new Date().toLocaleDateString([], { month:'short', day:'numeric' })
+    };
+    trades.unshift(newTrade);
+    localStorage.setItem("tradesForgeWarm", JSON.stringify(trades));
+    document.getElementById('tradeForm').reset();
+    renderTradeList();
+    updateStatsAndCurve();
+});
+
+window.clearAllTrades = function() { if(confirm("Clear all trades? Reset the dark hearth.")) { trades = []; localStorage.setItem("tradesForgeWarm", JSON.stringify(trades)); renderTradeList(); updateStatsAndCurve(); } };
+window.exportToCSV = function() {
+    if(trades.length===0) { alert("No trades yet!"); return; }
+    let csv = "Symbol,Type,PnL,Date,Note\n";
+    trades.forEach(t=>{ csv += `"${t.symbol}",${t.type},${t.pnl},${t.date},"${(t.note||'').replace(/"/g,'""')}"\n`; });
+    const blob = new Blob([csv], {type:'text/csv'}); const link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download=`Abeni_${new Date().toISOString().slice(0,10)}.csv`; link.click(); URL.revokeObjectURL(link.href);
+};
+
+function startEmberParticles() {
+    const canvas = document.getElementById('ember-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    function createEmbers(count) {
+        for(let i=0;i<count;i++) particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, radius: Math.random()*3+1.5, alpha: Math.random()*0.6+0.2, vy: Math.random()*0.5+0.1, color: `hsl(${25+Math.random()*35}, 88%, 60%)` });
+    }
+    function animateEmbers() {
+        if(!ctx) return;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        particles.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,p.radius,0,Math.PI*2); ctx.fillStyle = p.color; ctx.fill(); p.y+=p.vy; if(p.y>canvas.height) p.y=0; });
+        requestAnimationFrame(animateEmbers);
+    }
+    window.addEventListener('resize', ()=>{ resizeCanvas(); particles=[]; createEmbers(80); });
+    resizeCanvas(); createEmbers(90); animateEmbers();
+}
+function renderFullUI() { renderTradeList(); updateStatsAndCurve(); }
+window.addEventListener('load', () => { if(localStorage.getItem("tradesForgeWarm")) trades = JSON.parse(localStorage.getItem("tradesForgeWarm")); else trades = []; if(entrance.style.display!=='none'){} else { initDashboard(); applyMood('warm'); startEmberParticles(); renderFullUI(); } });
+</script>
+</body>
+</html>

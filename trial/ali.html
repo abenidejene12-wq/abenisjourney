@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Vexus Blocks | Neural Command Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Poppins', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0b0f1c, #03050b);
+            min-height: 100vh;
+            color: #f0f3ff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom smooth scroll & glassmorphic enhancements */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1222;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aed;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* animated grid + floating effect */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        .grid-bottom {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        /* card with smooth interactive border glow & parallax tilt */
+        .card {
+            background: rgba(18, 22, 48, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 28px;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: rgba(168, 85, 247, 0.6);
+            box-shadow: 0 25px 45px -12px rgba(124, 58, 237, 0.5);
+            background: rgba(22, 26, 58, 0.8);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(124, 58, 237, 0.15), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .icon-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #7c3aed, #a855f7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            background: linear-gradient(135deg, #fff, #c4b5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* mind map interactive nodes */
+        .mind-map {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            margin-top: 10px;
+        }
+
+        .center-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #c084fc, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.7), 0 0 10px rgba(255,255,255,0.3);
+            animation: gentlePulse 2.2s infinite alternate;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            z-index: 10;
+        }
+        .center-node:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 0 55px #a855f7;
+        }
+
+        @keyframes gentlePulse {
+            0% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.5); transform: translate(-50%, -50%) scale(1);}
+            100% { box-shadow: 0 0 45px rgba(168, 85, 247, 0.9); transform: translate(-50%, -50%) scale(1.02);}
+        }
+
+        .node {
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            background: rgba(124, 58, 237, 0.25);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.18, 1.3, 0.6, 1);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+        .node:hover {
+            background: rgba(168, 85, 247, 0.7);
+            transform: scale(1.18) rotate(3deg);
+            border-color: #fff;
+            box-shadow: 0 0 20px #a855f7;
+        }
+
+        .node-1 { top: 12%; left: 8%; }
+        .node-2 { top: 5%; left: 42%; }
+        .node-3 { top: 12%; right: 8%; }
+        .node-4 { bottom: 15%; left: 5%; }
+        .node-5 { bottom: 12%; right: 5%; }
+
+        .text-bubble {
+            position: absolute;
+            background: rgba(10, 12, 28, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            color: #e2e8ff;
+            white-space: nowrap;
+            border: 1px solid rgba(124,58,237,0.4);
+            transition: all 0.2s;
+            animation: floatBubble 5s infinite ease-in-out;
+        }
+
+        @keyframes floatBubble {
+            0%,100%{ transform: translateY(0px);}
+            50%{ transform: translateY(-6px);}
+        }
+
+        /* sliders with smooth drag */
+        .slider {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .slider-fill {
+            width: 48%;
+            height: 100%;
+            background: linear-gradient(90deg, #a855f7, #e879f9);
+            border-radius: 10px;
+            position: relative;
+            transition: width 0.1s linear;
+        }
+
+        .slider-thumb {
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #c084fc;
+            transition: 0.05s linear;
+        }
+
+        .upload-buttons {
+            display: flex;
+            gap: 14px;
+            margin: 24px 0 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #7c3aed, #a855f7);
+            color: white;
+            box-shadow: 0 6px 14px rgba(124,58,237,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 20px rgba(124,58,237,0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(124,58,237,0.2);
+            border: 1px solid #7c3aed;
+            color: #dddaff;
+        }
+        .btn-secondary:hover {
+            background: rgba(124,58,237,0.45);
+            transform: translateY(-2px);
+        }
+
+        .library-section {
+            background: rgba(5, 8, 22, 0.5);
+            border-radius: 18px;
+            padding: 14px;
+        }
+
+        .progress-fill {
+            width: 68%;
+            height: 100%;
+            background: linear-gradient(90deg, #a855f7, #7c3aed);
+            border-radius: 20px;
+            transition: width 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* project form smooth inputs */
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(10, 12, 30, 0.7);
+            border: 1px solid rgba(124,58,237,0.4);
+            border-radius: 24px;
+            color: white;
+            transition: all 0.25s;
+        }
+        .input-field:focus {
+            border-color: #c084fc;
+            box-shadow: 0 0 0 3px rgba(168,85,247,0.2);
+            outline: none;
+            transform: scale(1.01);
+        }
+
+        /* edit draft interactive */
+        .format-btn {
+            transition: 0.2s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .format-btn.active {
+            background: linear-gradient(115deg, #7c3aed, #a855f7);
+            transform: translateX(5px);
+            border-color: white;
+        }
+        .format-btn:hover {
+            background: rgba(124,58,237,0.4);
+            transform: translateX(3px);
+        }
+
+        /* business hub orbiting effect */
+        .research-hub {
+            position: relative;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hub-center {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #b77cff, #6d28d9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            box-shadow: 0 0 50px #a855f7;
+            transition: 0.2s;
+            animation: pulseGlow 2s infinite alternate;
+            cursor: pointer;
+        }
+
+        .hub-icon {
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            border-radius: 60px;
+            background: rgba(30, 25, 70, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #a855f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.3, 0.6, 1);
+            box-shadow: 0 5px 12px black;
+        }
+
+        .hub-icon:hover {
+            transform: scale(1.2) rotate(8deg);
+            background: #a855f7;
+            border-color: white;
+            box-shadow: 0 0 25px #e879f9;
+        }
+
+        /* smooth entrance */
+        .card {
+            opacity: 0;
+            animation: slideUpFade 0.5s forwards;
+        }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.2s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+
+        @media (max-width: 1024px) {
+            .grid, .grid-bottom { grid-template-columns: 1fr; gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Row -->
+    <div class="grid">
+        <!-- Card 1: Command Center with interactive particles -->
+        <div class="card" id="commandCard">
+            <div class="card-header">
+                <div class="icon-circle">⚡</div>
+                <div class="card-title">VEXUS BLOCKS · Neural Command Center</div>
+            </div>
+            <div class="mind-map" id="mindMap">
+                <div class="text-bubble bubble-1" style="top: 0%; left: 2%;">✨ AI intelligence core</div>
+                <div class="text-bubble bubble-2" style="top: -2%; left: 37%;">🚀 realtime cognition</div>
+                <div class="text-bubble bubble-3" style="top: 2%; right: 0%;">🧠 deep learning hub</div>
+                <div class="node node-1" data-tooltip="Docs">📁</div>
+                <div class="node node-2" data-tooltip="Automation">⚙️</div>
+                <div class="node node-3" data-tooltip="Insights">📊</div>
+                <div class="node node-4" data-tooltip="Search">🔎</div>
+                <div class="node node-5" data-tooltip="Analytics">📈</div>
+                <div class="center-node" id="centerHeart">❤️</div>
+            </div>
+        </div>
+
+        <!-- Card 2: Upload Content + interactive slider + ripple -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon-circle">📂</div>
+                <div class="card-title">Dynamic Ingest · Auto or Manual</div>
+            </div>
+            <div class="upload-section">
+                <div class="slider-container">
+                    <div class="slider" id="customSlider">
+                        <div class="slider-fill" id="sliderFill">
+                            <div class="slider-thumb" id="sliderThumb"></div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color:#a0a8d4;">
+                        <span>⚡ 0%</span><span>🚀 100%</span>
+                    </div>
+                </div>
+                <div class="upload-buttons">
+                    <button class="btn btn-secondary" id="manualUploadBtn">📎 Manual Upload</button>
+                    <button class="btn btn-primary" id="fetchUploadBtn">🌐 Auto Fetch</button>
+                </div>
+                <div class="library-section">
+                    <div class="library-header">
+                        <div class="library-title">📚 My Neural Library</div>
+                        <div class="library-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    </div>
+                    <div class="progress-bar" style="background: #2d2f4a; border-radius: 12px;">
+                        <div class="progress-fill" id="libProgressFill" style="width: 62%;"></div>
+                    </div>
+                    <p style="font-size: 11px; margin-top: 10px; color:#b9c3f0;" id="uploadStatusMsg">Ready to absorb content</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="grid-bottom">
+        <!-- Card 3: Research Project with interactive typing -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon-circle">🧪</div>
+                <div class="card-title">Define · AI Research Project</div>
+            </div>
+            <div class="project-form">
+                <div class="form-header">
+                    <div class="form-title">✨ New hyperproject</div>
+                    <div class="form-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                </div>
+                <div class="project-item" style="transition: 0.2s;" id="projectPreviewItem">
+                    <div class="project-icon">🎯</div>
+                    <div class="project-name" id="dynamicProjectName">Product-led growth research</div>
+                </div>
+                <input type="text" class="input-field" id="projectInput" placeholder="Write anything ... e.g., 'AI in quantum finance'">
+                <button class="btn-next" id="nextProjectBtn">⟳ Generate & Next</button>
+            </div>
+        </div>
+
+        <!-- Card 4: Edit Draft - enhanced with live preview -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon-circle">✍️</div>
+                <div class="card-title">Smart Draft Editor · Format Fusion</div>
+            </div>
+            <div class="edit-section">
+                <div class="document-preview" id="docPreview" style="background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);">
+                    <div class="doc-lines">
+                        <div class="doc-line" style="width: 85%;"></div>
+                        <div class="doc-line" style="width: 100%;"></div>
+                        <div class="doc-line" style="width: 92%;"></div>
+                        <div class="doc-line" style="width: 78%;"></div>
+                    </div>
+                    <div style="margin-top: 12px; font-size:12px; color:#ccc6ff;" id="liveFormatLabel">Current: Summary mode</div>
+                </div>
+                <div class="format-options">
+                    <button class="format-btn" data-format="Blog post">📝 Blog post</button>
+                    <button class="format-btn" data-format="Presentation">📊 Presentation</button>
+                    <button class="format-btn active" data-format="Summary">✨ Summary</button>
+                    <button class="format-btn" data-format="Memo">📋 Memo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5: Business Research Hub with orbiting micro-interactions -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon-circle">🌐</div>
+                <div class="card-title">Unified Business Intelligence Hub</div>
+            </div>
+            <div class="research-hub" id="researchHub">
+                <div class="hub-icon hub-icon-1" data-label="Market Pulse">📈</div>
+                <div class="hub-icon hub-icon-2" data-label="Competitors">⚔️</div>
+                <div class="hub-icon hub-icon-3" data-label="Trends">📡</div>
+                <div class="hub-icon hub-icon-4" data-label="Insights">💡</div>
+                <div class="hub-center" id="hubCenter">Y</div>
+                <div style="position: absolute; bottom: 5px; font-size: 12px; background: rgba(0,0,0,0.5); padding: 4px 12px; border-radius: 40px;">click any hub → ripple effect</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Command Center interactive nodes with dynamic ripple & audio-like vibe
+    const nodes = document.querySelectorAll('.node');
+    const centerHeart = document.getElementById('centerHeart');
+    const addClickEffect = (el) => {
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const originalBg = el.style.background;
+            el.style.transition = '0.08s linear';
+            el.style.transform = 'scale(0.95)';
+            el.style.background = 'rgba(220, 140, 255, 0.9)';
+            setTimeout(() => {
+                el.style.transform = '';
+                if(!el.classList.contains('center-node')) el.style.background = 'rgba(124, 58, 237, 0.25)';
+                else el.style.background = '';
+            }, 120);
+            // dynamic message
+            const fakeMsg = document.createElement('div');
+            fakeMsg.innerText = '⚡ neural pulse';
+            fakeMsg.style.position = 'absolute';
+            fakeMsg.style.left = e.clientX - 60 + 'px';
+            fakeMsg.style.top = e.clientY - 30 + 'px';
+            fakeMsg.style.fontSize = '12px';
+            fakeMsg.style.background = '#a855f7';
+            fakeMsg.style.padding = '2px 12px';
+            fakeMsg.style.borderRadius = '50px';
+            fakeMsg.style.pointerEvents = 'none';
+            fakeMsg.style.zIndex = '999';
+            fakeMsg.style.opacity = '1';
+            document.body.appendChild(fakeMsg);
+            setTimeout(() => fakeMsg.remove(), 500);
+        });
+    };
+    nodes.forEach(addClickEffect);
+    addClickEffect(centerHeart);
+
+    // 2. Slider interaction with smooth dynamic progress
+    const slider = document.getElementById('customSlider');
+    const sliderFill = document.getElementById('sliderFill');
+    let isDragging = false;
+    const updateSlider = (clientX) => {
+        const rect = slider.getBoundingClientRect();
+        let x = clientX - rect.left;
+        x = Math.min(rect.width, Math.max(0, x));
+        const percent = (x / rect.width) * 100;
+        sliderFill.style.width = percent + '%';
+        // update library progress fill too for cohesion
+        document.getElementById('libProgressFill').style.width = Math.min(100, percent + 10) + '%';
+        document.getElementById('uploadStatusMsg').innerHTML = `📡 content sync ${Math.floor(percent)}% ready`;
+    };
+    slider.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        updateSlider(e.clientX);
+        e.preventDefault();
+    });
+    window.addEventListener('mousemove', (e) => {
+        if(isDragging) updateSlider(e.clientX);
+    });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    slider.addEventListener('click', (e) => updateSlider(e.clientX));
+
+    // 3. Upload buttons with interactive toast & progress simulation
+    const manualBtn = document.getElementById('manualUploadBtn');
+    const fetchBtn = document.getElementById('fetchUploadBtn');
+    const libFill = document.getElementById('libProgressFill');
+    const statusMsgSpan = document.getElementById('uploadStatusMsg');
+    function animateProgress(targetWidth, msg) {
+        let current = parseFloat(libFill.style.width) || 62;
+        const step = (targetWidth - current) / 15;
+        let i = 0;
+        const interval = setInterval(() => {
+            if(i >= 15) { clearInterval(interval); libFill.style.width = targetWidth + '%'; statusMsgSpan.innerHTML = msg; return; }
+            current += step;
+            libFill.style.width = Math.min(100, Math.max(0, current)) + '%';
+            i++;
+        }, 18);
+    }
+    manualBtn.addEventListener('click', () => {
+        const fakeInput = document.createElement('input');
+        fakeInput.type = 'file';
+        fakeInput.onchange = () => {
+            animateProgress(88, '✅ manual upload complete! library enhanced');
+            statusMsgSpan.style.opacity = '0.7';
+            setTimeout(() => statusMsgSpan.style.opacity = '1', 300);
+        };
+        fakeInput.click();
+    });
+    fetchBtn.addEventListener('click', () => {
+        statusMsgSpan.innerHTML = '🌐 fetching neural content ...';
+        setTimeout(() => {
+            animateProgress(96, '✨ auto-fetch done! new insights ingested');
+        }, 1100);
+    });
+
+    // 4. Research project: dynamic rename + Next animation
+    const projectInput = document.getElementById('projectInput');
+    const nextBtn = document.getElementById('nextProjectBtn');
+    const dynamicNameSpan = document.getElementById('dynamicProjectName');
+    nextBtn.addEventListener('click', () => {
+        const val = projectInput.value.trim();
+        if(val) {
+            dynamicNameSpan.innerText = val.length > 35 ? val.slice(0,32)+'...' : val;
+            // animate card
+            const card = nextBtn.closest('.card');
+            card.style.transform = 'scale(0.99)';
+            setTimeout(() => card.style.transform = '', 180);
+            alert(`🚀 Project "${val}" initialized.`);
+            projectInput.value = '';
+        } else {
+            alert('⚡ enter a research topic to ignite');
+        }
+    });
+    projectInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') nextBtn.click(); });
+
+    // 5. Format selector + live preview label & moving effect
+    const formatBtns = document.querySelectorAll('.format-btn');
+    const liveLabel = document.getElementById('liveFormatLabel');
+    function selectFormat(btn) {
+        formatBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const formatName = btn.getAttribute('data-format') || btn.innerText.trim();
+        liveLabel.innerHTML = `✨ current style: ${formatName} · AI fine-tuning`;
+        const previewDiv = document.getElementById('docPreview');
+        previewDiv.style.transition = '0.2s';
+        previewDiv.style.background = 'rgba(168,85,247,0.2)';
+        setTimeout(() => previewDiv.style.background = 'rgba(0,0,0,0.4)', 200);
+    }
+    formatBtns.forEach(btn => {
+        btn.addEventListener('click', () => selectFormat(btn));
+    });
+
+    // 6. Business hub icons: interactive particle effect
+    const hubIcons = document.querySelectorAll('.hub-icon');
+    const hubCenterObj = document.getElementById('hubCenter');
+    const createRipple = (element, e) => {
+        const rippleDiv = document.createElement('span');
+        rippleDiv.classList.add('ripple-effect');
+        const rect = element.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size/2;
+        const y = e.clientY - rect.top - size/2;
+        rippleDiv.style.width = rippleDiv.style.height = size + 'px';
+        rippleDiv.style.left = x + 'px';
+        rippleDiv.style.top = y + 'px';
+        rippleDiv.style.position = 'absolute';
+        rippleDiv.style.borderRadius = '50%';
+        rippleDiv.style.background = 'rgba(255,255,255,0.5)';
+        rippleDiv.style.transform = 'scale(0)';
+        rippleDiv.style.transition = 'transform 0.5s, opacity 0.6s';
+        rippleDiv.style.pointerEvents = 'none';
+        element.style.position = 'relative';
+        element.appendChild(rippleDiv);
+        setTimeout(() => { rippleDiv.style.transform = 'scale(4)'; rippleDiv.style.opacity = '0'; }, 10);
+        setTimeout(() => rippleDiv.remove(), 500);
+    };
+    hubIcons.forEach(icon => {
+        icon.addEventListener('click', (e) => {
+            createRipple(icon, e);
+            icon.style.transform = 'scale(1.2)';
+            setTimeout(() => icon.style.transform = '', 200);
+            // display tooltip-style message
+            const label = icon.getAttribute('data-label') || 'module';
+            statusMsgSpan.innerHTML = `🧠 Hub: ${label} activated · insights loading`;
+            setTimeout(() => { if(statusMsgSpan.innerHTML.includes('activated')) statusMsgSpan.innerHTML = '📡 hub ready'; }, 1200);
+        });
+    });
+    hubCenterObj.addEventListener('click', (e) => {
+        createRipple(hubCenterObj, e);
+        hubCenterObj.style.transform = 'scale(0.9)';
+        setTimeout(() => hubCenterObj.style.transform = '', 200);
+        statusMsgSpan.innerHTML = '⚡ Vexus Core: Orchestrating all research nodes';
+        setTimeout(() => statusMsgSpan.innerHTML = '🌟 business intelligence ready', 1500);
+    });
+
+    // Additional mousemove parallax for cards (subtle)
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--x', `${x}%`);
+            card.style.setProperty('--y', `${y}%`);
+        });
+    });
+
+    // extra nice effect: initial slider display percent
+    const initSlider = () => {
+        const w = getComputedStyle(sliderFill).width;
+        if(parseInt(w) < 30) sliderFill.style.width = '48%';
+    };
+    initSlider();
+</script>
+</body>
+</html>

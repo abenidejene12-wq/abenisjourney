@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+  <title>Elegant Studios | Luxury Wedding Cinema & Fine Art Films</title>
+  <meta name="description" content="Elegant Studios crafts heirloom wedding films and ceremony cinema in Addis Ababa. Timeless, emotive, and luxuriously cinematic.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Lenis smooth scroll -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <style>
+    /* ----- GLOBAL RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      cursor: auto !important;
+    }
+
+    :root {
+      --bg-deep: #040506;
+      --surface-soft: #0b1210;
+      --emerald: #3cae8c;
+      --emerald-bright: #5ed3b0;
+      --emerald-glow: rgba(60, 174, 140, 0.25);
+      --text-primary: #f5f1e9;
+      --text-secondary: #cfc8b8;
+      --text-muted: #9e988a;
+      --border-subtle: rgba(80, 180, 145, 0.22);
+      --border-active: rgba(90, 200, 155, 0.65);
+      --card-bg: rgba(8, 16, 14, 0.8);
+      --blur-strong: blur(24px);
+      --transition-smooth: cubic-bezier(0.25, 0.8, 0.25, 1.2);
+      --navbar-height: 85px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-top: var(--navbar-height);
+    }
+
+    /* Ambient Background */
+    .ambient-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 30% 20%, #13251e 0%, #020403 85%);
+      z-index: -3;
+    }
+    .grain-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.045'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: -2;
+    }
+    .glow-aura-left, .glow-aura-right {
+      position: fixed;
+      filter: blur(90px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .glow-aura-left {
+      top: 10%;
+      left: -12%;
+      width: 65%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(55, 145, 110, 0.32) 0%, transparent 75%);
+    }
+    .glow-aura-right {
+      bottom: 5%;
+      right: -8%;
+      width: 55%;
+      height: 65%;
+      background: radial-gradient(circle, rgba(68, 165, 128, 0.28) 0%, transparent 75%);
+    }
+
+    /* Navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 60px;
+      height: var(--navbar-height);
+      background: rgba(10, 16, 14, 0.45);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(70, 170, 130, 0.3);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+    .navbar.scrolled {
+      height: 70px;
+      background: rgba(6, 12, 10, 0.88);
+      border-bottom-color: rgba(90, 200, 150, 0.65);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 2rem;
+      letter-spacing: -0.3px;
+    }
+    .brand-serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-style: italic;
+      background: linear-gradient(135deg, #f7f3ea, #c1b7a4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-sans {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, #3eb896, #7ce6bf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      color: #e8e2d6;
+      transition: 0.3s;
+      position: relative;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #5ed3b0;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #a3f0d2;
+    }
+    .menu-icon {
+      display: none;
+      font-size: 1.7rem;
+      color: #8de9cc;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100vh - var(--navbar-height));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+      position: relative;
+      z-index: 5;
+    }
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 6.5vw, 4.2rem);
+      line-height: 1.15;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: #fcf9f3;
+      margin-bottom: 18px;
+    }
+    .emerald-highlight {
+      background: linear-gradient(135deg, #3cb88a, #7de6bc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+      font-style: italic;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: #dcd6ca;
+      margin-bottom: 36px;
+      font-weight: 400;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-group {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #3aae8c;
+      color: #0a0b0f;
+      border: none;
+      padding: 13px 34px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 24px rgba(48, 160, 120, 0.45);
+    }
+    .btn-primary:hover {
+      background: #58cba5;
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(55, 180, 130, 0.7);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #4ebc99;
+      color: #7adbbc;
+      padding: 13px 34px;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover {
+      background: rgba(70, 190, 145, 0.18);
+      transform: translateY(-4px);
+      border-color: #7ce6bf;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 55px;
+      margin-top: 55px;
+      justify-content: center;
+    }
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #5bc4a3;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: #b7af9c;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Sections & Cards */
+    section {
+      padding: 60px 60px 80px;
+      position: relative;
+      z-index: 3;
+    }
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 2.6rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      color: #f9f5ec;
+    }
+    .section-sub {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 52px;
+      color: #cdc6b7;
+    }
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .service-card, .team-card, .mission-card {
+      background: rgba(12, 20, 17, 0.7);
+      backdrop-filter: blur(14px);
+      border-radius: 44px;
+      padding: 38px 24px;
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.4s var(--transition-smooth);
+      cursor: pointer;
+    }
+    .service-card:hover, .team-card:hover, .mission-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--border-active);
+      background: rgba(22, 36, 30, 0.8);
+    }
+    .service-card i, .mission-card i {
+      font-size: 2.6rem;
+      color: #5bc4a3;
+      margin-bottom: 20px;
+    }
+    .service-card h3, .mission-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #f3efe6;
+    }
+    .team-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2f4b3c, #142f24);
+      margin: 0 auto 18px;
+      border: 2.5px solid #5bc4a3;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s ease;
+    }
+    .team-card:hover .team-avatar {
+      transform: scale(1.02);
+      border-color: #7ce6bf;
+    }
+    .team-role {
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      color: #7adbbc;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .newsletter-block {
+      background: rgba(5, 15, 11, 0.9);
+      border-radius: 56px;
+      padding: 50px 40px;
+      text-align: center;
+      border: 1px solid rgba(75, 190, 155, 0.5);
+    }
+    .form-inline {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      max-width: 460px;
+      margin: 28px auto 0;
+    }
+    .form-inline input {
+      flex: 1;
+      padding: 13px 22px;
+      border-radius: 60px;
+      background: #192520;
+      border: 1px solid rgba(80, 200, 150, 0.6);
+      color: #edeae3;
+    }
+    footer {
+      background: #030505;
+      padding: 50px 60px 35px;
+      border-top: 1px solid rgba(75, 190, 155, 0.3);
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 46px;
+      height: 46px;
+      background: #3aae8c;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      z-index: 99;
+      cursor: pointer;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    /* Enhanced Modal for Team Member Details */
+    .modal-luxe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+    .modal-luxe.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-inner {
+      background: #1a2822;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 48px;
+      padding: 44px 36px;
+      text-align: center;
+      border: 1px solid rgba(90, 200, 155, 0.7);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+      animation: modalGlow 0.4s ease;
+    }
+    @keyframes modalGlow {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-inner i {
+      font-size: 3rem;
+      color: #5bc4a3;
+      margin-bottom: 12px;
+    }
+    .modal-inner h3 {
+      font-size: 1.9rem;
+      font-family: 'Playfair Display', serif;
+      margin: 8px 0 8px;
+    }
+    .modal-bio {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #dbd5c8;
+      margin: 20px 0 16px;
+      text-align: center;
+    }
+    .modal-role-badge {
+      display: inline-block;
+      background: rgba(90, 200, 155, 0.2);
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #9ce6c8;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 900px) {
+      :root { --navbar-height: 75px; }
+      .navbar { padding: 0 30px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(2, 6, 5, 0.95);
+        flex-direction: column;
+        padding: 28px;
+        backdrop-filter: blur(28px);
+      }
+      .nav-links.show { display: flex; }
+      .menu-icon { display: block; }
+      .hero-title { font-size: 2.4rem; }
+      .section-title { font-size: 2rem; }
+      section { padding: 50px 30px 70px; }
+      .modal-inner { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas"></div>
+  <div class="grain-overlay"></div>
+  <div class="glow-aura-left"></div>
+  <div class="glow-aura-right"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="brand">
+      <span class="brand-serif">Elegant</span><span class="brand-sans">Studios</span>
+    </div>
+    <div class="menu-icon" id="mobileMenuToggle"><i class="fas fa-gem"></i></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-page="home" class="nav-item active">Home</a></li>
+      <li><a href="#" data-page="services" class="nav-item">Services</a></li>
+      <li><a href="#" data-page="studio" class="nav-item">Studio</a></li>
+      <li><a href="#" data-page="team" class="nav-item">Team</a></li>
+      <li><a href="#" data-page="contact" class="nav-item">Inquire</a></li>
+    </ul>
+  </nav>
+
+  <main id="appRoot"></main>
+
+  <footer>
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; max-width: 1300px; margin: 0 auto;">
+      <div>
+        <h3 style="color:#5bc4a3;">Elegant Studios</h3>
+        <p><i class="fas fa-map-pin" style="color:#5bc4a3;"></i> Bole ABENI Mall, Addis Ababa</p>
+        <p><i class="fas fa-phone-alt" style="color:#5bc4a3;"></i> +251 974111515</p>
+      </div>
+      <div>
+        <div style="display: flex; gap: 24px; font-size: 1.4rem;">
+          <i class="fab fa-instagram" style="color:#b0aa9a; cursor:pointer;"></i>
+          <i class="fab fa-vimeo-v" style="color:#b0aa9a; cursor:pointer;"></i>
+          <i class="fab fa-youtube" style="color:#b0aa9a; cursor:pointer;"></i>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:38px; font-size:0.7rem; color:#8b8578;">© 2025 ELEGANT STUDIOS — WEDDING CINEMA · HEIRLOOM FILMS</div>
+  </footer>
+
+  <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+  <!-- Enhanced Modal for Team Details -->
+  <div class="modal-luxe" id="teamModal">
+    <div class="modal-inner">
+      <i id="modalIcon" class="fas fa-user-circle"></i>
+      <h3 id="modalName">Team Member</h3>
+      <div id="modalRoleBadge" class="modal-role-badge"></div>
+      <p id="modalBio" class="modal-bio"></p>
+      <button class="btn-primary" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Lenis smooth scroll
+      const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+
+      // Navbar scroll & back to top
+      window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 45);
+        document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+      });
+      document.getElementById('backToTop').onclick = () => lenis.scrollTo(0, { immediate: true });
+
+      // Modal handling (dedicated team modal)
+      const teamModal = document.getElementById('teamModal');
+      function openTeamModal(memberName, role, fullBio, iconClass = 'fas fa-star-of-life') {
+        document.getElementById('modalName').innerText = memberName;
+        document.getElementById('modalRoleBadge').innerText = role;
+        document.getElementById('modalBio').innerHTML = fullBio;
+        document.getElementById('modalIcon').className = iconClass;
+        teamModal.classList.add('active');
+      }
+      document.getElementById('closeModalBtn').onclick = () => teamModal.classList.remove('active');
+      teamModal.addEventListener('click', (e) => { if(e.target === teamModal) teamModal.classList.remove('active'); });
+
+      // Enhanced Team Data with detailed bios, roles, unique icons
+      const teamDetailed = {
+        'Abenezer Dejene': {
+          role: 'Director & Lead Cinematographer',
+          bio: `With over a decade of visual storytelling, Abenezer crafts poetic cinematography that captures the soul of every ceremony. His work is defined by an instinct for authentic emotion and the interplay of light and shadow. He has directed 150+ luxury wedding films across Ethiopia and beyond, earning recognition for his immersive, documentary-style approach.`,
+          icon: 'fas fa-video',
+          shortLine: 'Visual poet. Cinematic soul.'
+        },
+        'Kirubel Getinet': {
+          role: 'Creative Director / Colorist',
+          bio: `Kirubel is the visionary behind Elegant Studios' signature emerald and charcoal aesthetic. As senior colorist, he infuses each frame with warmth, depth, and timeless elegance. His background in fine arts and digital grading brings a painterly quality to wedding films, making every moment resonate with emotional weight.`,
+          icon: 'fas fa-palette',
+          shortLine: 'Master of color and mood.'
+        },
+        'Hawi Kassahun': {
+          role: 'Producer & Story Editor',
+          bio: `Hawi weaves together narratives that honor family legacy and sacred traditions. She collaborates closely with couples to understand their journey, ensuring each edit reflects genuine intimacy. Hawi's editorial instinct has shaped some of Ethiopia's most moving wedding cinema — blending ritual, laughter, and tender pauses.`,
+          icon: 'fas fa-feather-alt',
+          shortLine: 'Architect of emotional narratives.'
+        },
+        'Daniel Mulugeta': {
+          role: 'Lead Editor & Motion Designer',
+          bio: `Daniel brings rhythm and cinematic ceremony flow to every production. With expertise in sound design and seamless transitions, he elevates raw footage into breathtaking visual symphonies. His passion for pacing ensures that each film breathes naturally, from the first glance to the final dance.`,
+          icon: 'fas fa-film',
+          shortLine: 'Cinematic rhythm architect.'
+        }
+      };
+
+      // Services info (still used for services modals if needed)
+      const serviceInfo = {
+        'Pre Wedding': { icon: 'fas fa-ring', desc: 'Cinematic prelude sessions capturing anticipation and romance in emerald tones.' },
+        'Wedding': { icon: 'fas fa-heart', desc: 'Luxury wedding films — from sacred vows to celebration, timelessly preserved.' },
+        'Maternity': { icon: 'fas fa-baby-carriage', desc: 'Ethereal maternity portraits celebrating new life and radiant motherhood.' },
+        'Kids & Family': { icon: 'fas fa-users', desc: 'Heirloom family chronicles: unscripted joy and generational love stories.' },
+        'Teklil & Kurban': { icon: 'fas fa-church', desc: 'Reverent coverage of Teklil and Kurban ceremonies, honoring tradition.' },
+        'Landscape': { icon: 'fas fa-mountain', desc: 'Epic Ethiopian landscapes — cinematic poetry of light and terrain.' }
+      };
+
+      // Page templates
+      const templates = {
+        home: `
+          <div class="hero">
+            <div class="hero-content">
+              <h1 class="hero-title">Your <span class="emerald-highlight">sacred story</span>,<br>immortalized on film</h1>
+              <p class="hero-desc">Luxury wedding cinema for discerning families. Timeless, emotive, breathtaking.</p>
+              <div class="btn-group">
+                <button class="btn-primary" id="exploreBtn">Explore Collections</button>
+                <button class="btn-outline" id="inquireBtn">Reserve Your Date</button>
+              </div>
+              <div class="hero-stats">
+                <div><div class="stat-number" id="weddingsCount">0</div><div class="stat-label">Weddings</div></div>
+                <div><div class="stat-number" id="familiesCount">0</div><div class="stat-label">Families</div></div>
+                <div><div class="stat-number">8+</div><div class="stat-label">Years</div></div>
+              </div>
+            </div>
+          </div>
+          <section><div class="container"><h2 class="section-title">Signature Collections</h2><div class="grid-3col" id="homeServicesGrid"></div></div></section>
+          <section><div class="container"><div class="newsletter-block"><h2 style="font-family:'Playfair Display'; color:#6ed4b5;">The Legacy Circle</h2><p>Receive wedding film inspiration & exclusive insights.</p><div class="form-inline"><input type="email" placeholder="Your email" id="newsEmail"><button class="btn-primary" id="newsBtn">Subscribe</button></div></div></div></section>
+        `,
+        services: `<section><div class="container"><h2 class="section-title">Our Collections</h2><div class="grid-3col" id="servicesGrid"></div></div></section>`,
+        studio: `<section><div class="container"><h2 class="section-title">The Studio</h2><p class="section-sub">We craft emotional archives — where laughter, incense, and golden light become eternal frames.</p><div class="grid-3col"><div class="mission-card"><i class="fas fa-bullseye"></i><h3>Our Aim</h3><p>Ethiopia's most revered wedding cinema atelier, preserving love and heritage.</p></div><div class="mission-card"><i class="fas fa-chart-line"></i><h3>Our Goal</h3><p>500+ sacred unions documented by 2028 with uncompromised artistic depth.</p></div><div class="mission-card"><i class="fas fa-heartbeat"></i><h3>What Concerns Us</h3><p>The erosion of memory. We create films that breathe across generations.</p></div></div></div></section>`,
+        team: `<section><div class="container"><h2 class="section-title">The Filmmakers</h2><p class="section-sub">Meet the artisans behind your heirloom film — each touch, a brushstroke of legacy.</p><div class="grid-3col" id="teamGrid"></div></div></section>`,
+        contact: `<section><div class="container"><h2 class="section-title">Inquire</h2><div style="max-width:520px; margin:0 auto; background:#14231e; border-radius:52px; padding:42px;"><form id="contactForm"><input type="text" placeholder="Your name" style="width:100%; margin-bottom:18px; padding:12px 20px; border-radius:50px; background:#1a2924; border:1px solid #5bc4a3; color:#fff;"><input type="email" placeholder="Email" style="width:100%; margin-bottom:18px; padding:12px 20px; border-radius:50px; background:#1a2924; border:1px solid #5bc4a3; color:#fff;"><textarea rows="3" placeholder="Wedding date, ceremony..." style="width:100%; margin-bottom:24px; padding:12px 20px; border-radius:28px; background:#1a2924; border:1px solid #5bc4a3; color:#fff;"></textarea><button type="submit" class="btn-primary" style="width:100%;">Send Inquiry</button></form></div></div></section>`
+      };
+
+      const app = document.getElementById('appRoot');
+      let currentPage = 'home';
+
+      function renderServiceCards(containerId) {
+        const container = document.getElementById(containerId);
+        if(!container) return;
+        container.innerHTML = Object.entries(serviceInfo).map(([name, info]) => 
+          `<div class="service-card" data-service="${name}"><i class="${info.icon}"></i><h3>${name}</h3><p>${info.desc.substring(0,45)}…</p></div>`
+        ).join('');
+      }
+
+      // Enhanced team cards: each card shows avatar (initial), name + role, and on click opens full bio in modal
+      function renderTeamCards() {
+        const grid = document.getElementById('teamGrid');
+        if(!grid) return;
+        grid.innerHTML = Object.keys(teamDetailed).map(name => {
+          const member = teamDetailed[name];
+          const initial = name.charAt(0);
+          // using a subtle gradient placeholder with initial as background representation
+          const bgGradient = `linear-gradient(135deg, #2e5e4a, #1c3f32)`;
+          return `
+            <div class="team-card" data-team-member="${name}">
+              <div class="team-avatar" style="background: ${bgGradient}, url('https://placehold.co/110x110/2a4c3e/ffffff?text=${encodeURIComponent(initial)}'); background-blend-mode: overlay; background-size: cover; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; font-weight: 600; color: #caf5e4;">${initial}</div>
+              <h3>${name}</h3>
+              <div class="team-role">${member.role}</div>
+              <p style="margin-top: 12px; font-size:0.85rem; color:#bcb6a6;">${member.shortLine}</p>
+            </div>
+          `;
+        }).join('');
+        
+        // Attach click event to each team card individually for detailed modal
+        document.querySelectorAll('.team-card[data-team-member]').forEach(card => {
+          card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const memberName = card.getAttribute('data-team-member');
+            if(memberName && teamDetailed[memberName]) {
+              const m = teamDetailed[memberName];
+              openTeamModal(memberName, m.role, m.bio, m.icon);
+            }
+          });
+        });
+      }
+
+      function attachGlobalEvents() {
+        // Service cards modals (legacy)
+        document.querySelectorAll('.service-card[data-service]').forEach(card => {
+          card.onclick = () => {
+            const srv = card.dataset.service;
+            if(serviceInfo[srv]) {
+              // use same modal? but we'll repurpose quickly: just show service details using separate modal? but we can open generic modal? 
+              // for consistency, use a separate quick alert? But better to open teamModal? No, we'll create a small function for services
+              // For simplicity, maintain similar style but via small alert? No, we make service modal too:
+              const service = serviceInfo[srv];
+              openTeamModal(srv, 'Signature Service', service.desc, service.icon);
+            }
+          };
+        });
+        
+        // Home specific buttons
+        document.getElementById('exploreBtn')?.addEventListener('click', () => navigateTo('services'));
+        document.getElementById('inquireBtn')?.addEventListener('click', () => navigateTo('contact'));
+        document.getElementById('newsBtn')?.addEventListener('click', () => {
+          const email = document.getElementById('newsEmail')?.value;
+          alert(email ? 'Welcome to the Legacy Circle. You’ll receive exclusive cinematic insights.' : 'Please enter your email address.');
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Inquiry received. Our team will respond within 24 hours.');
+          e.target.reset();
+        });
+        
+        // Animate stats on home
+        if(currentPage === 'home') {
+          gsap.fromTo('#weddingsCount', { innerText: 0 }, { duration: 2.2, innerText: 342, snap: { innerText: 1 } });
+          gsap.fromTo('#familiesCount', { innerText: 0 }, { duration: 2.4, innerText: 189, snap: { innerText: 1 } });
+        }
+        
+        // Scroll reveals
+        gsap.utils.toArray('.service-card, .team-card, .mission-card').forEach(el => {
+          gsap.fromTo(el, { opacity:0, y:40 }, { opacity:1, y:0, duration:0.7, scrollTrigger:{ trigger:el, start:'top 88%' } });
+        });
+      }
+
+      function navigateTo(page) {
+        if(!templates[page]) return;
+        app.innerHTML = templates[page];
+        currentPage = page;
+        document.querySelectorAll('.nav-item').forEach(link => {
+          link.classList.toggle('active', link.dataset.page === page);
+        });
+        if(page === 'home' || page === 'services') renderServiceCards(page==='home' ? 'homeServicesGrid' : 'servicesGrid');
+        if(page === 'team') renderTeamCards();
+        attachGlobalEvents();
+        lenis.scrollTo(0, { immediate: true });
+        document.getElementById('navLinks')?.classList.remove('show');
+      }
+
+      // Navigation event handlers
+      document.querySelectorAll('.nav-item').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigateTo(link.dataset.page);
+        });
+      });
+      document.getElementById('mobileMenuToggle').onclick = () => {
+        document.getElementById('navLinks').classList.toggle('show');
+      };
+      
+      // initial load
+      navigateTo('home');
+    })();
+  </script>
+</body>
+</html>

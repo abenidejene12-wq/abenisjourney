@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Elegant Studios | Cinematic Storytellers | Wedding · Maternity · Church · Landscape</title>
+  <!-- Premium Fonts: Cinematic Serif + Modern Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: #0C0A08;
+      color: #E8E2D9;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* DARK TEAL MOODY ABSTRACT BACKGROUND (restored) */
+    #dark-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+    
+    .dark-atmo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(12, 10, 8, 0.65) 0%, rgba(0, 0, 0, 0.88) 100%);
+      z-index: -2;
+      pointer-events: none;
+    }
+    
+    .deep-grain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Motion Graphics Layer */
+    .motion-graphics {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .dark-orb {
+      position: absolute;
+      background: rgba(42, 111, 111, 0.12);
+      border-radius: 50%;
+      filter: blur(45px);
+    }
+    .smoke-trail {
+      position: absolute;
+      width: 200px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(42, 111, 111, 0.25), transparent);
+      border-radius: 4px;
+    }
+    .ember {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #2A6F6F;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(42, 111, 111, 0.6);
+    }
+
+    /* Custom Cursor - Refined */
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: #2A6F6F;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s;
+    }
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(42, 111, 111, 0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1), height 0.25s;
+    }
+    .cursor-ring.hover-active {
+      width: 56px;
+      height: 56px;
+      border-color: #2A6F6F;
+      background: rgba(42, 111, 111, 0.08);
+    }
+    .cursor-dot.hover-active {
+      width: 10px;
+      height: 10px;
+      background: #2A6F6F;
+    }
+
+    /* Typography - High End Hierarchy */
+    .logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-elegant {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-style: italic;
+      background: linear-gradient(135deg, #2A6F6F, #3A9F9F);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo-studios {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ECE4DB, #C5B8A8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h1, h2, .hero-title, .section-title, .hero-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+    
+    .hero-sub, .section-sub, .card p, .stat-label, .floating-quote, .newsletter p, .philosophy-card p {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 300;
+    }
+    
+    .card h3, .stat-number, .btn-primary, .btn-outline, .nav-links a, .member-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 5rem;
+    }
+    .section-title {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-size: 3rem;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Navigation - Glassmorphic Premium */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 56px;
+      background: rgba(12, 10, 8, 0.55);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(42, 111, 111, 0.25);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.45s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .navbar.scrolled {
+      padding: 18px 56px;
+      background: rgba(12, 10, 8, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom-color: rgba(42, 111, 111, 0.4);
+    }
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #DDD2C8;
+      transition: 0.3s;
+      position: relative;
+      font-weight: 500;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: #2A6F6F;
+      transition: width 0.35s ease-out;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active { color: #2A6F6F; }
+    .menu-icon {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #2A6F6F;
+    }
+
+    /* Hero Section - Grand cinematic centered */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 140px 40px 80px;
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(42, 111, 111, 0.12);
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(42, 111, 111, 0.4);
+      color: #2A6F6F;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+    .hero-title {
+      margin-bottom: 28px;
+      color: #ECE4DB;
+      line-height: 1.1;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, #2A6F6F, #5AB0B0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: #B8A99A;
+      margin-bottom: 40px;
+      line-height: 1.7;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 300;
+    }
+    .btn-group {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+    .btn-primary, .btn-outline {
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+    }
+    .btn-primary {
+      background: #2A6F6F;
+      color: #0C0A08;
+      box-shadow: 0 8px 20px rgba(42, 111, 111, 0.25);
+    }
+    .btn-primary:hover { background: #3A8F8F; transform: translateY(-3px); box-shadow: 0 12px 28px rgba(42, 111, 111, 0.4); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #2A6F6F;
+      color: #2A6F6F;
+    }
+    .btn-outline:hover { background: rgba(42, 111, 111, 0.1); transform: translateY(-3px); }
+    .hero-stats {
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #2A6F6F;
+      letter-spacing: -0.01em;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: #9E8E7E;
+      text-transform: uppercase;
+    }
+    .hero-visual {
+      position: relative;
+      max-width: 680px;
+      margin: 56px auto 0;
+    }
+    .cinematic-frame {
+      background: rgba(30, 26, 22, 0.5);
+      border-radius: 48px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(42, 111, 111, 0.25);
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5);
+    }
+    .cinematic-image {
+      background: linear-gradient(145deg, #1A2A2A, #0E1C1C);
+      border-radius: 36px;
+      height: 420px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cinematic-image i {
+      font-size: 6rem;
+      color: rgba(42, 111, 111, 0.3);
+      transition: all 0.5s;
+    }
+    .floating-quote {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(12, 10, 8, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 12px 22px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      color: #2A6F6F;
+      border-left: 3px solid #2A6F6F;
+      letter-spacing: 0.3px;
+    }
+
+    section {
+      padding: 110px 32px;
+      position: relative;
+      z-index: 2;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 18px;
+      color: #ECE4DB;
+    }
+    .section-sub {
+      text-align: center;
+      color: #A39484;
+      max-width: 660px;
+      margin: 0 auto 64px;
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    /* Premium Cards - Teal tones */
+    .grid-3, .services-grid, .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 38px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(30, 26, 22, 0.7);
+      backdrop-filter: blur(14px);
+      border-radius: 36px;
+      padding: 44px 32px;
+      text-align: center;
+      border: 1px solid rgba(42, 111, 111, 0.2);
+      transition: all 0.4s cubic-bezier(0.2, 0.8, 0.4, 1);
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(42, 111, 111, 0.6);
+      background: rgba(40, 35, 30, 0.85);
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.6);
+    }
+    .card i { font-size: 3rem; color: #2A6F6F; margin-bottom: 24px; transition: transform 0.2s; }
+    .card:hover i { transform: scale(1.05);}
+    .card h3 { font-size: 1.55rem; margin-bottom: 14px; color: #ECE4DB; font-weight: 600; }
+    .card p { color: #B8A99A; font-size: 0.9rem; line-height: 1.5; }
+    
+    .member-photo {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(145deg, #1A3A3A, #0E2A2A);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      border: 2px solid #2A6F6F;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s;
+    }
+    .card:hover .member-photo { transform: scale(1.02);}
+    
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 48px auto 0;
+    }
+    .philosophy-card {
+      background: rgba(30, 26, 22, 0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 36px;
+      padding: 44px 30px;
+      text-align: center;
+      border: 1px solid rgba(42, 111, 111, 0.3);
+      transition: all 0.3s;
+    }
+    .philosophy-card:hover { border-color: #2A6F6F; background: rgba(40, 35, 30, 0.85);}
+    .philosophy-card i { font-size: 2.5rem; color: #2A6F6F; margin-bottom: 20px; }
+    .philosophy-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; margin-bottom: 18px; color: #ECE4DB; }
+    .philosophy-card p { color: #B8A99A; line-height: 1.6; }
+    
+    .newsletter {
+      background: rgba(20, 17, 14, 0.8);
+      backdrop-filter: blur(20px);
+      border-radius: 56px;
+      padding: 68px 48px;
+      text-align: center;
+      margin: 40px 32px;
+      border: 1px solid rgba(42, 111, 111, 0.25);
+    }
+    .newsletter h2 { font-size: 2.4rem; margin-bottom: 16px; color: #2A6F6F; font-family: 'Cormorant Garamond', serif; }
+    .newsletter-form input {
+      flex: 1;
+      padding: 15px 26px;
+      border-radius: 60px;
+      border: 1px solid rgba(42, 111, 111, 0.4);
+      background: #1A1613;
+      color: #ECE4DB;
+      font-family: 'Manrope', sans-serif;
+    }
+    .newsletter-form input:focus { outline: none; border-color: #2A6F6F; box-shadow: 0 0 12px rgba(42,111,111,0.2);}
+    .newsletter-form {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 550px;
+      margin: 40px auto 0;
+    }
+    footer {
+      background: #0A0806;
+      padding: 70px 40px 44px;
+      border-top: 1px solid rgba(42, 111, 111, 0.2);
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 48px;
+      max-width: 1250px;
+      margin: 0 auto;
+    }
+    .social-icons i {
+      font-size: 1.5rem;
+      margin-right: 28px;
+      transition: 0.25s;
+      cursor: pointer;
+      color: #9E8E7E;
+    }
+    .social-icons i:hover { color: #2A6F6F; transform: translateY(-3px); }
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 48px;
+      height: 48px;
+      background: #2A6F6F;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s;
+      z-index: 100;
+      color: #0C0A08;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; }
+    .back-to-top:hover { background: #3A8F8F; transform: translateY(-4px);}
+    
+    /* Two separate modals: one for services, one for team bio */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-content {
+      background: #1A1613;
+      max-width: 520px;
+      width: 90%;
+      border-radius: 48px;
+      padding: 54px 44px;
+      text-align: center;
+      transform: scale(0.94);
+      transition: transform 0.3s;
+      border: 1px solid rgba(42, 111, 111, 0.5);
+    }
+    .modal-overlay.active .modal-content { transform: scale(1); }
+    .modal-content i { font-size: 3rem; color: #2A6F6F; margin-bottom: 20px; }
+    .modal-content .member-role { color: #2A6F6F; font-size: 0.9rem; letter-spacing: 1px; margin-top: 8px; font-weight: 400; }
+    .modal-bio-text { margin: 24px 0 16px; line-height: 1.6; color: #CEC0B0; }
+    @media (max-width: 900px) { .hero-title { font-size: 3.4rem; } .section-title { font-size: 2.4rem; } .cinematic-image { height: 300px; } }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #0C0A08f2; flex-direction: column; padding: 30px; gap: 24px; backdrop-filter: blur(20px); }
+      .nav-links.show { display: flex; }
+      .menu-icon { display: block; }
+      .hero-title { font-size: 2.5rem; }
+      .container { padding: 0 24px; }
+      .stat-number { font-size: 1.8rem; }
+      .hero-stats { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="dark-canvas"></canvas>
+<div class="dark-atmo"></div>
+<div class="deep-grain"></div>
+
+<div class="motion-graphics" id="motionContainer"></div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="navbar" id="navbar">
+  <div class="logo">
+    <span class="logo-elegant">Elegant</span>
+    <span class="logo-studios">Studios</span>
+  </div>
+  <div class="menu-icon" id="menuToggle"><i class="fas fa-film"></i></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" data-page="home" class="nav-link-item active">Home</a></li>
+    <li><a href="#" data-page="services" class="nav-link-item">Services</a></li>
+    <li><a href="#" data-page="studio" class="nav-link-item">Studio</a></li>
+    <li><a href="#" data-page="team" class="nav-link-item">Team</a></li>
+    <li><a href="#" data-page="contact" class="nav-link-item">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="app-root"></main>
+
+<footer id="global-footer">
+  <div class="footer-grid">
+    <div><h3 style="color:#2A6F6F; margin-bottom:20px; font-family:'Cormorant Garamond'; font-size:1.8rem;">Elegant Studios</h3>
+      <p style="margin-bottom:10px;"><i class="fas fa-map-marker-alt" style="color:#2A6F6F;"></i> Bole ABENI Mall, Addis Ababa</p>
+      <p style="margin-bottom:10px;"><i class="fas fa-phone-alt" style="color:#2A6F6F;"></i> +251 974111515</p>
+      <p><i class="fas fa-envelope" style="color:#2A6F6F;"></i> hello@elegantstudios.com</p>
+    </div>
+    <div><h3 style="color:#2A6F6F; margin-bottom:20px;">Cinematic Noir</h3><div class="social-icons"><i class="fab fa-instagram"></i><i class="fab fa-vimeo-v"></i><i class="fab fa-youtube"></i><i class="fab fa-behance"></i></div></div>
+  </div>
+  <div style="text-align:center; margin-top:55px; color:#9E8E7E; font-size:0.7rem; letter-spacing:1px;">© 2025 Elegant Studios — Premium video production | Cinematic visual storytelling</div>
+</footer>
+
+<div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+<!-- Service Modal (for service details) -->
+<div class="modal-overlay" id="serviceModal"><div class="modal-content"><i id="serviceModalIcon" class="fas fa-video"></i><h3 id="serviceModalTitle" style="font-family:'Cormorant Garamond'; font-size:1.8rem;">Service</h3><p id="serviceModalDesc" style="margin:16px 0;">Cinematic narratives with soul.</p><div style="display:flex; gap:16px; justify-content:center; margin-top:26px;"><button class="btn-primary" id="serviceModalCloseBtn">Close</button><button class="btn-outline" id="serviceInquireBtn">Inquire</button></div></div></div>
+
+<!-- Team Bio Modal (shows detailed info, no inquiry) -->
+<div class="modal-overlay" id="teamModal"><div class="modal-content"><i id="teamModalIcon" class="fas fa-user-circle"></i><h3 id="teamModalName" style="font-family:'Cormorant Garamond'; font-size:1.8rem;">Team Member</h3><div id="teamModalRole" class="member-role"></div><p id="teamModalBio" class="modal-bio-text"></p><div style="display:flex; gap:16px; justify-content:center; margin-top:20px;"><button class="btn-primary" id="teamModalCloseBtn">Close</button></div></div></div>
+
+<script>
+  // ========== DARK TEAL CANVAS BACKGROUND (restored) ==========
+  const canvas = document.getElementById('dark-canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height, time = 0;
+  function resizeCanvas() { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+  function drawDarkBackground() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = '#0C0A08';
+    ctx.fillRect(0, 0, width, height);
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      const offset = time * 0.0001 + i * 1.2;
+      let startY = height * (0.2 + i * 0.18) + Math.sin(offset) * 8;
+      ctx.moveTo(0, startY);
+      for (let x = 0; x <= width; x += 55) {
+        const y = startY + Math.sin(x * 0.0028 + offset) * 12 + Math.cos(x * 0.0042 + time * 0.00006) * 6;
+        ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = `rgba(42, 111, 111, 0.08)`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    for (let i = 0; i < 18; i++) {
+      const px = width * (0.2 + 0.6 * Math.sin(time * 0.00008 + i * 0.9));
+      const py = height * (0.3 + 0.5 * Math.cos(time * 0.00007 + i * 1.2));
+      const radius = 80 + Math.sin(time * 0.00014 + i) * 18;
+      const grd = ctx.createRadialGradient(px, py, 0, px, py, radius);
+      grd.addColorStop(0, `rgba(42, 111, 111, 0.06)`);
+      grd.addColorStop(1, `rgba(20, 60, 60, 0)`);
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.arc(px, py, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(() => { time += 9; drawDarkBackground(); });
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+  drawDarkBackground();
+
+  // Motion graphics setup (unchanged)
+  const motionContainer = document.getElementById('motionContainer');
+  for (let i = 0; i < 14; i++) {
+    const orb = document.createElement('div');
+    orb.classList.add('dark-orb');
+    const size = 100 + Math.random() * 150;
+    orb.style.width = size + 'px';
+    orb.style.height = size + 'px';
+    orb.style.left = Math.random() * 100 + '%';
+    orb.style.top = Math.random() * 100 + '%';
+    motionContainer.appendChild(orb);
+    gsap.to(orb, { x: (Math.random() - 0.5) * 180, y: (Math.random() - 0.5) * 140, duration: 28 + Math.random() * 25, repeat: -1, yoyo: true, ease: "sine.inOut" });
+  }
+  for (let i = 0; i < 45; i++) {
+    const ember = document.createElement('div');
+    ember.classList.add('ember');
+    motionContainer.appendChild(ember);
+    gsap.set(ember, { x: Math.random() * width, y: Math.random() * height });
+    gsap.to(ember, { x: (Math.random() - 0.5) * 400, y: (Math.random() - 0.5) * 300, duration: 6 + Math.random() * 10, repeat: -1, yoyo: true, ease: "sine.inOut", modifiers: { x: (x) => parseFloat(x) % width, y: (y) => parseFloat(y) % height } });
+  }
+  for (let i = 0; i < 12; i++) {
+    const trail = document.createElement('div');
+    trail.classList.add('smoke-trail');
+    trail.style.left = Math.random() * 100 + '%';
+    trail.style.top = Math.random() * 100 + '%';
+    motionContainer.appendChild(trail);
+    gsap.to(trail, { rotation: 360, duration: 22 + i * 2, repeat: -1, ease: "none" });
+  }
+  document.addEventListener('mousemove', (e) => {
+    const mx = (e.clientX / window.innerWidth) * 2 - 1;
+    const my = (e.clientY / window.innerHeight) * 2 - 1;
+    gsap.to('.dark-orb', { duration: 1.5, x: mx * 25, y: my * 18, stagger: 0.02, ease: "power2.out" });
+    gsap.to('.ember', { duration: 0.8, x: (x) => parseFloat(gsap.getProperty(x, "x")) + mx * 4, y: (y) => parseFloat(gsap.getProperty(y, "y")) + my * 4, stagger: 0.01 });
+  });
+
+  // Smooth Lenis
+  const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  // Custom cursor + interactive
+  const dot = document.getElementById('cursorDot'), ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', (e) => { gsap.to(dot, { duration: 0.05, x: e.clientX, y: e.clientY }); gsap.to(ring, { duration: 0.18, x: e.clientX, y: e.clientY }); });
+  function bindHoverEffects() { document.querySelectorAll('button, .card, .nav-links a, .social-icons i, .back-to-top, .philosophy-card').forEach(el => { el.addEventListener('mouseenter', () => { ring.classList.add('hover-active'); dot.classList.add('hover-active'); }); el.addEventListener('mouseleave', () => { ring.classList.remove('hover-active'); dot.classList.remove('hover-active'); }); }); }
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => { const nav = document.getElementById('navbar'); const backBtn = document.getElementById('backToTop'); if (window.scrollY > 60) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); if (window.scrollY > 500) backBtn.classList.add('visible'); else backBtn.classList.remove('visible'); });
+  document.getElementById('backToTop').onclick = () => lenis.scrollTo(0);
+
+  // Modals handling
+  const serviceModal = document.getElementById('serviceModal');
+  const teamModal = document.getElementById('teamModal');
+  const serviceIcon = document.getElementById('serviceModalIcon'), serviceTitle = document.getElementById('serviceModalTitle'), serviceDesc = document.getElementById('serviceModalDesc');
+  const teamIcon = document.getElementById('teamModalIcon'), teamName = document.getElementById('teamModalName'), teamRoleSpan = document.getElementById('teamModalRole'), teamBioSpan = document.getElementById('teamModalBio');
+  
+  function openServiceModal(icon, title, desc) { serviceIcon.className = icon; serviceTitle.innerText = title; serviceDesc.innerText = desc; serviceModal.classList.add('active'); }
+  function openTeamModal(name, role, bio, iconClass) { teamIcon.className = iconClass || 'fas fa-user-circle'; teamName.innerText = name; teamRoleSpan.innerText = role; teamBioSpan.innerText = bio; teamModal.classList.add('active'); }
+  function closeModals() { serviceModal.classList.remove('active'); teamModal.classList.remove('active'); }
+  
+  document.getElementById('serviceModalCloseBtn').onclick = closeModals;
+  document.getElementById('teamModalCloseBtn').onclick = closeModals;
+  document.getElementById('serviceInquireBtn').onclick = () => { closeModals(); renderPage('contact'); };
+  serviceModal.onclick = (e) => { if(e.target === serviceModal) closeModals(); };
+  teamModal.onclick = (e) => { if(e.target === teamModal) closeModals(); };
+
+  // Services Data
+  const servicesData = { 
+    'Pre Wedding': { icon: 'fas fa-ring', desc: 'Cinematic love letters. Timeless pre-wedding narratives that capture anticipation and intimacy in ethereal locations.' }, 
+    'Wedding': { icon: 'fas fa-heart', desc: 'Epic wedding cinematography. From sacred vows to euphoric dance, we preserve your legacy with uncompromising artistry.' }, 
+    'Maternity': { icon: 'fas fa-baby-carriage', desc: 'Honoring motherhood. Radiant portraits and short films celebrating the glow of new life with dreamlike visuals.' }, 
+    'Kids & Family': { icon: 'fas fa-users', desc: 'Legacy family films. Unscripted heirlooms capturing childhood wonder and generational bonds.' }, 
+    'Church': { icon: 'fas fa-church', desc: 'Sacred ceremonies. Reverent documentation of baptisms, masses, and religious celebrations with profound respect.' }, 
+    'Landscape': { icon: 'fas fa-tree', desc: 'Earth’s poetry. Cinematic odysseys across Ethiopia’s highlands, valleys, and dramatic horizons.' } 
+  };
+  
+  // Enhanced Team Data with detailed bios (no inquiry, just info)
+  const teamData = { 
+    'Abenezer Dejene': { 
+      icon: 'fas fa-video', 
+      role: 'Director of Photography / Founder', 
+      bio: 'Abenezer brings over 12 years of cinematic experience, weaving visual poetry that honors Ethiopian heritage and contemporary elegance. His signature style blends natural light with emotional depth, creating timeless heirlooms for weddings, ceremonies, and family sagas.' 
+    },
+    'Kirubel Getinet': { 
+      icon: 'fas fa-palette', 
+      role: 'Creative Director & Master Colorist', 
+      bio: 'Kirubel is the architect of our distinctive teal-noir aesthetic. With an obsessive eye for mood and tone, he transforms raw footage into emotive masterpieces. His color grading evokes nostalgia, warmth, and cinematic grandeur.' 
+    },
+    'Hawi Kassahun': { 
+      icon: 'fas fa-feather-alt', 
+      role: 'Lead Producer & Story Architect', 
+      bio: 'Hawi crafts narrative arcs that resonate deeply. She works closely with families to ensure every cultural nuance, spiritual moment, and personal detail is captured authentically. Her productions are seamless, heartfelt, and profoundly respectful.' 
+    },
+    'Daniel Mulugeta': { 
+      icon: 'fas fa-film', 
+      role: 'Editor & Motion Design Virtuoso', 
+      bio: 'Daniel orchestrates rhythm and emotion in the edit suite. His background in motion graphics and sound design brings landscapes, celebrations, and intimate moments to life with breathtaking pacing and auditory poetry.' 
+    }
+  };
+
+  // Page templates (unchanged content)
+  const pages = {
+    home: `<section class="hero"><div class="hero-grid"><div class="hero-content"><div class="hero-badge">PREMIUM VIDEO PRODUCTION | ETHIOPIAN CINEMA</div><h1 class="hero-title">Stories <span>etched</span> in light</h1><p class="hero-sub">From sacred weddings & maternity to majestic landscapes and church traditions — we transform life's milestones into timeless visual poetry. Based in Addis Ababa, serving the world.</p><div class="btn-group"><button class="btn-primary" id="exploreBtn">Explore Films →</button><button class="btn-outline" id="contactBtn">Start Journey</button></div><div class="hero-stats"><div class="stat-item"><div class="stat-number" id="stat1">0</div><div class="stat-label">YEARS</div></div><div class="stat-item"><div class="stat-number" id="stat2">0</div><div class="stat-label">STORIES</div></div><div class="stat-item"><div class="stat-number" id="stat3">0</div><div class="stat-label">FAMILIES</div></div></div></div><div class="hero-visual"><div class="cinematic-frame"><div class="cinematic-image"><i class="fas fa-camera-retro"></i><div class="floating-quote">"Where every frame honors your chapter"</div></div></div></div></div></section><section><div class="container"><h2 class="section-title">Cinematic services</h2><p class="section-sub">Bespoke visual narratives for your most meaningful moments</p><div class="grid-3"><div class="card" data-service="Pre Wedding"><i class="fas fa-ring"></i><h3>Pre Wedding</h3><p>Romantic anticipation & chemistry</p></div><div class="card" data-service="Wedding"><i class="fas fa-heart"></i><h3>Wedding</h3><p>Timeless love story films</p></div><div class="card" data-service="Maternity"><i class="fas fa-baby-carriage"></i><h3>Maternity</h3><p>Ethereal motherhood portraits</p></div><div class="card" data-service="Kids & Family"><i class="fas fa-users"></i><h3>Kids & Family</h3><p>Joyful legacy films</p></div><div class="card" data-service="Church"><i class="fas fa-church"></i><h3>Church</h3><p>Sacred ceremony films</p></div><div class="card" data-service="Landscape"><i class="fas fa-tree"></i><h3>Landscape</h3><p>Epic natural world cinema</p></div></div></div></section><div class="newsletter"><h2>Immerse in our cinematic universe</h2><p>Join our inner circle for exclusive reels, behind-the-scenes & updates</p><div class="newsletter-form"><input type="email" id="newsEmail" placeholder="Your email address"><button class="btn-primary" id="subscribeBtn">Subscribe →</button></div></div>`,
+    services: `<section><div class="container"><h2 class="section-title">Our filmmaking services</h2><p class="section-sub">Tailored visual narratives for every life chapter</p><div class="services-grid"><div class="card" data-service="Pre Wedding"><i class="fas fa-ring"></i><h3>Pre Wedding</h3><p>Cinematic prelude to your union</p></div><div class="card" data-service="Wedding"><i class="fas fa-heart"></i><h3>Wedding</h3><p>Luxury wedding cinematography</p></div><div class="card" data-service="Maternity"><i class="fas fa-baby-carriage"></i><h3>Maternity</h3><p>Glow of motherhood on film</p></div><div class="card" data-service="Kids & Family"><i class="fas fa-users"></i><h3>Kids & Family</h3><p>Unforgettable family chronicles</p></div><div class="card" data-service="Church"><i class="fas fa-church"></i><h3>Church</h3><p>Devotional & spiritual ceremonies</p></div><div class="card" data-service="Landscape"><i class="fas fa-tree"></i><h3>Landscape</h3><p>Breathtaking outdoor cinematography</p></div></div></div></section>`,
+    studio: `<section><div class="container"><h2 class="section-title">Our approach</h2><p class="section-sub">Where Ethiopian soul meets cinematic craft</p><div style="max-width:800px; margin:0 auto; text-align:center; margin-bottom:40px;"><p style="font-size:1.15rem; line-height:1.75; color:#B8A99A;">Based in Addis Ababa, we specialize in authentic storytelling that honors both modern elegance and deep-rooted traditions. Whether documenting a church ceremony, a mountain landscape, or a family's legacy — we blend poetic visuals with unobtrusive direction. Every film is a collaboration, celebrating joy, faith, and nature.</p><div style="display:flex; gap:50px; justify-content:center; margin-top:52px;"><div><div style="font-size:2.5rem; color:#2A6F6F; font-weight:700;">8+</div><div>Awards</div></div><div><div style="font-size:2.5rem; color:#2A6F6F; font-weight:700;">210+</div><div>Ceremonies</div></div><div><div style="font-size:2.5rem; color:#2A6F6F; font-weight:700;">100%</div><div>Heart</div></div></div></div><div class="philosophy-grid"><div class="philosophy-card"><i class="fas fa-bullseye"></i><h3>Aim</h3><p>To craft timeless, cinematic heirlooms that honor the depth of human connection — from weddings and family bonds to sacred church traditions and Ethiopia's majestic landscapes.</p></div><div class="philosophy-card"><i class="fas fa-chart-line"></i><h3>Goal</h3><p>To become East Africa’s most revered visual storyteller by merging technical excellence with genuine emotional resonance, setting new standards for documentary-style elegance.</p></div><div class="philosophy-card"><i class="fas fa-hand-holding-heart"></i><h3>Concern</h3><p>Preserving authenticity over trends. We are deeply concerned with ethical representation, cultural sensitivity, and ensuring every family, ceremony, and landscape is portrayed with dignity and artistry.</p></div></div></div></section>`,
+    team: `<section><div class="container"><h2 class="section-title">The filmmakers</h2><p class="section-sub">Creative visionaries behind the lens</p><div class="team-grid"><div class="card" data-team="Abenezer Dejene"><div class="member-photo" style="background-image: url('https://placehold.co/160x160/1A3A3A/2A6F6F?text=AD');"></div><h3>Abenezer Dejene</h3><p class="member-title">Director / DoP</p></div><div class="card" data-team="Kirubel Getinet"><div class="member-photo" style="background-image: url('https://placehold.co/160x160/1A3A3A/2A6F6F?text=KG');"></div><h3>Kirubel Getinet</h3><p class="member-title">Creative Director / Colorist</p></div><div class="card" data-team="Hawi Kassahun"><div class="member-photo" style="background-image: url('https://placehold.co/160x160/1A3A3A/2A6F6F?text=HK');"></div><h3>Hawi Kassahun</h3><p class="member-title">Producer / Story Editor</p></div><div class="card" data-team="Daniel Mulugeta"><div class="member-photo" style="background-image: url('https://placehold.co/160x160/1A3A3A/2A6F6F?text=DM');"></div><h3>Daniel Mulugeta</h3><p class="member-title">Editor / Motion Designer</p></div></div></div></section>`,
+    contact: `<section><div class="container"><h2 class="section-title">Let's create something unforgettable</h2><p class="section-sub">Tell us about your wedding, family story, or landscape project</p><div style="max-width:600px; margin:0 auto;"><div style="background:rgba(26, 22, 19, 0.7); border-radius:56px; padding:52px; border:1px solid rgba(42,111,111,0.3);"><form id="contactForm"><div style="margin-bottom:24px;"><input type="text" placeholder="Your name / Family name" style="width:100%; padding:14px 20px; border-radius:50px; background:#1A1613; border:1px solid rgba(42,111,111,0.4); color:#ECE4DB;"></div><div style="margin-bottom:24px;"><input type="email" placeholder="Email address" style="width:100%; padding:14px 20px; border-radius:50px; background:#1A1613; border:1px solid rgba(42,111,111,0.4); color:#ECE4DB;"></div><div style="margin-bottom:28px;"><textarea rows="5" placeholder="Tell us about your project (wedding date, church celebration, maternity session, landscape location...)" style="width:100%; padding:16px; border-radius:32px; background:#1A1613; border:1px solid rgba(42,111,111,0.4); color:#ECE4DB;"></textarea></div><button type="submit" class="btn-primary" style="width:100%;">Inquire now →</button></form></div></div></div></section>`
+  };
+
+  let currentPage = "home";
+  const appRoot = document.getElementById("app-root");
+
+  function attachCardEvents() {
+    // Service cards
+    document.querySelectorAll('.card[data-service]').forEach(card => { 
+      card.onclick = (e) => { 
+        e.stopPropagation();
+        const name = card.getAttribute('data-service'); 
+        if(servicesData[name]) openServiceModal(servicesData[name].icon, name, servicesData[name].desc); 
+      }; 
+    });
+    // Team cards - open detailed bio modal with no inquiry option
+    document.querySelectorAll('.card[data-team]').forEach(card => { 
+      card.onclick = (e) => { 
+        e.stopPropagation();
+        const name = card.getAttribute('data-team'); 
+        if(teamData[name]) {
+          const member = teamData[name];
+          openTeamModal(name, member.role, member.bio, member.icon);
+        }
+      }; 
+    });
+  }
+
+  function attachPageEvents() {
+    document.getElementById('exploreBtn')?.addEventListener('click', () => renderPage('services'));
+    document.getElementById('contactBtn')?.addEventListener('click', () => renderPage('contact'));
+    document.getElementById('subscribeBtn')?.addEventListener('click', () => { const email = document.getElementById('newsEmail')?.value; alert(email ? `✨ Thank you! Welcome to our cinematic family.` : 'Please enter email.'); });
+    const contactForm = document.getElementById('contactForm');
+    if(contactForm) contactForm.onsubmit = (e) => { e.preventDefault(); alert('📽️ Message received. We\'ll reach out within 24 hours to craft your film.'); contactForm.reset(); };
+    attachCardEvents();
+    if(currentPage === 'home') {
+      gsap.fromTo('#stat1', { innerText: 0 }, { duration: 2, innerText: 8, snap: { innerText: 1 } });
+      gsap.fromTo('#stat2', { innerText: 0 }, { duration: 2.2, innerText: 187, snap: { innerText: 1 } });
+      gsap.fromTo('#stat3', { innerText: 0 }, { duration: 2.4, innerText: 146, snap: { innerText: 1 } });
+    }
+    gsap.fromTo('.card, .philosophy-card', { opacity: 0, y: 35 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.09, scrollTrigger: { trigger: '.grid-3, .services-grid, .team-grid, .philosophy-grid', start: "top 85%" } });
+    bindHoverEffects();
+  }
+
+  function renderPage(pageId) {
+    if(!pages[pageId]) return;
+    appRoot.innerHTML = pages[pageId];
+    currentPage = pageId;
+    document.querySelectorAll('.nav-link-item').forEach(link => { if(link.getAttribute('data-page') === pageId) link.classList.add('active'); else link.classList.remove('active'); });
+    attachPageEvents();
+    lenis.scrollTo(0, { immediate: true });
+  }
+
+  document.querySelectorAll('.nav-link-item').forEach(link => { link.onclick = (e) => { e.preventDefault(); renderPage(link.getAttribute('data-page')); document.getElementById('navLinks')?.classList.remove('show'); }; });
+  document.getElementById('menuToggle').onclick = () => document.getElementById('navLinks').classList.toggle('show');
+  renderPage('home');
+  bindHoverEffects();
+</script>
+</body>
+</html>

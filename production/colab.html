@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Elegant Studios | Wedding & Ceremony Cinema | Studio · Aims · Legacy</title>
+  <!-- Premium Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:opsz,wght@14..32,200;14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #030305;
+      color: #EDEAE3;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    .bg-void {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, #142822 0%, #0A0B0F 90%);
+      z-index: -3;
+    }
+    .film-grain-static {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: -2;
+    }
+    .emerald-glow-left, .emerald-glow-right {
+      position: fixed;
+      filter: blur(80px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .emerald-glow-left { top: 15%; left: -15%; width: 70%; height: 70%; background: radial-gradient(ellipse, rgba(56, 140, 110, 0.28) 0%, rgba(0, 0, 0, 0) 70%); }
+    .emerald-glow-right { bottom: 0; right: -10%; width: 60%; height: 60%; background: radial-gradient(ellipse, rgba(64, 155, 125, 0.22) 0%, rgba(0, 0, 0, 0) 70%); }
+    .cursor-core { width: 8px; height: 8px; background: #5bc4a3; border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.1s; box-shadow: 0 0 14px #3aac8c; }
+    .cursor-orb { width: 44px; height: 44px; border: 1.2px solid rgba(75, 190, 155, 0.6); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+    .cursor-orb.hover-active { width: 68px; height: 68px; border-color: #6ed4b5; background: rgba(75, 190, 155, 0.12); }
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center; padding: 28px 64px;
+      background: rgba(18, 18, 28, 0.5); backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(75, 190, 155, 0.3); position: fixed; width: 100%; top: 0; z-index: 1000; transition: all 0.4s ease;
+    }
+    .navbar.scrolled { padding: 16px 64px; background: rgba(16, 16, 25, 0.92); backdrop-filter: blur(24px); border-bottom-color: rgba(75, 190, 155, 0.55); }
+    .logo { display: flex; align-items: baseline; gap: 6px; font-size: 2rem; }
+    .logo-serif { font-family: 'Playfair Display', serif; font-weight: 800; font-style: italic; background: linear-gradient(130deg, #F2EFE8, #CDC6B6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .logo-sans { font-family: 'Space Grotesk', sans-serif; font-weight: 600; background: linear-gradient(130deg, #3aae8c, #6ed4b5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-links { display: flex; gap: 2.8rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 0.85rem; letter-spacing: 0.1em; color: #E8E3D8; transition: 0.25s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 1.5px; background: #4ebc99; transition: width 0.3s; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active { color: #8de9cc; }
+    .menu-icon { display: none; font-size: 1.7rem; color: #8de9cc; cursor: pointer; }
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 140px 64px 80px; z-index: 4; position: relative; }
+    .hero-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; }
+    .hero-badge { display: inline-block; background: rgba(75, 190, 155, 0.18); padding: 5px 18px; border-radius: 40px; font-size: 0.7rem; letter-spacing: 3px; margin-bottom: 28px; border: 0.5px solid rgba(75, 190, 155, 0.6); color: #7adbbc; }
+    .hero-title { font-size: 4.8rem; line-height: 1.05; font-family: 'Playfair Display', serif; font-weight: 800; margin-bottom: 24px; color: #FCF9F2; }
+    .hero-title .emerald-text { background: linear-gradient(135deg, #3aae8c, #7adbbc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-desc { font-size: 1rem; line-height: 1.65; color: #CDC8BC; margin-bottom: 36px; max-width: 85%; font-weight: 300; }
+    .btn-group { display: flex; gap: 20px; flex-wrap: wrap; }
+    .btn-primary { background: #3aae8c; color: #0A0B0F; border: none; padding: 12px 34px; border-radius: 60px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; cursor: pointer; transition: 0.25s; box-shadow: 0 8px 20px rgba(58, 174, 140, 0.4); }
+    .btn-primary:hover { background: #5cc7a5; transform: translateY(-3px); }
+    .btn-outline { background: transparent; border: 1.2px solid #4ebc99; color: #7adbbc; padding: 12px 34px; border-radius: 60px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; cursor: pointer; transition: 0.25s; }
+    .btn-outline:hover { background: rgba(75, 190, 155, 0.18); transform: translateY(-3px); }
+    .hero-stats { display: flex; gap: 48px; margin-top: 52px; }
+    .stat-figure { font-size: 2.3rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: #5bc4a3; line-height: 1; }
+    .stat-label { font-size: 0.7rem; letter-spacing: 1px; color: #A8A294; margin-top: 5px; }
+    .hero-visual { background: rgba(25, 30, 28, 0.5); border-radius: 44px; padding: 20px; backdrop-filter: blur(12px); border: 1px solid rgba(75, 190, 155, 0.4); }
+    .hero-film { background: linear-gradient(145deg, #1A3A30, #0A1F18); border-radius: 32px; height: 440px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .hero-film i { font-size: 5rem; color: rgba(75, 190, 155, 0.5); }
+    .film-quote { position: absolute; bottom: 24px; right: 24px; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 40px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.85rem; color: #6ed4b5; border-left: 2px solid #6ed4b5; }
+    section { padding: 100px 64px; position: relative; z-index: 3; }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .section-title { font-size: 3.2rem; font-family: 'Playfair Display', serif; font-weight: 700; text-align: center; margin-bottom: 16px; color: #FCF9F2; }
+    .section-sub { text-align: center; max-width: 650px; margin: 0 auto 56px; color: #CDC8BC; font-weight: 300; font-size: 1rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px; }
+    .service-card { background: rgba(18, 24, 22, 0.75); backdrop-filter: blur(10px); border-radius: 40px; padding: 42px 28px; text-align: center; border: 1px solid rgba(75, 190, 155, 0.3); transition: all 0.35s cubic-bezier(0.2, 0.8, 0.4, 1); cursor: pointer; }
+    .service-card:hover { transform: translateY(-8px); border-color: rgba(75, 190, 155, 0.85); background: rgba(30, 40, 36, 0.85); }
+    .service-card i { font-size: 2.6rem; color: #5bc4a3; margin-bottom: 24px; }
+    .service-card h3 { font-size: 1.6rem; margin-bottom: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: #F0EBE2; }
+    .service-card p { color: #D0CBBE; font-size: 0.9rem; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+    .team-card { background: rgba(15, 22, 20, 0.7); backdrop-filter: blur(8px); border-radius: 48px; padding: 36px 20px; text-align: center; border: 1px solid rgba(75, 190, 155, 0.3); transition: 0.3s; cursor: pointer; }
+    .team-avatar { width: 130px; height: 130px; border-radius: 50%; background: linear-gradient(145deg, #2A4C3E, #16332A); margin: 0 auto 20px; border: 2px solid #5bc4a3; background-size: cover; background-position: center; }
+    .newsletter-block { background: rgba(10, 18, 15, 0.92); border-radius: 56px; padding: 64px 48px; text-align: center; border: 1px solid rgba(75, 190, 155, 0.45); margin: 40px 0; }
+    .form-inline { display: flex; gap: 16px; justify-content: center; max-width: 480px; margin: 32px auto 0; flex-wrap: wrap; }
+    .form-inline input { flex: 1; padding: 14px 24px; border-radius: 60px; background: #1A2420; border: 1px solid rgba(75, 190, 155, 0.6); color: #EDEAE3; font-family: 'Inter', sans-serif; }
+    .form-inline input:focus { outline: none; border-color: #5bc4a3; }
+    footer { background: #050708; padding: 56px 64px 40px; border-top: 1px solid rgba(75, 190, 155, 0.3); }
+    .footer-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 48px; max-width: 1400px; margin: 0 auto; }
+    .social-icons i { font-size: 1.4rem; margin-right: 28px; color: #B0AA9A; transition: 0.2s; cursor: pointer; }
+    .social-icons i:hover { color: #5bc4a3; transform: translateY(-3px); }
+    .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: #3aae8c; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transition: 0.25s; z-index: 100; color: #0A0B0F; box-shadow: 0 4px 12px rgba(58, 174, 140, 0.4); }
+    .back-to-top.visible { opacity: 1; visibility: visible; }
+    .modal-luxe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.96); backdrop-filter: blur(22px); display: flex; align-items: center; justify-content: center; z-index: 3000; opacity: 0; visibility: hidden; transition: 0.25s; }
+    .modal-luxe.active { opacity: 1; visibility: visible; }
+    .modal-inner { background: #18221E; max-width: 480px; width: 90%; border-radius: 48px; padding: 48px 36px; text-align: center; border: 1px solid rgba(75, 190, 155, 0.7); transform: scale(0.96); transition: transform 0.3s; }
+    .modal-luxe.active .modal-inner { transform: scale(1); }
+    
+    /* Studio Aims & Goals Specific Styles - Brightened versions */
+    .studio-mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .mission-card {
+      background: rgba(22, 30, 28, 0.78);
+      backdrop-filter: blur(10px);
+      border-radius: 48px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(90, 190, 160, 0.4);
+      transition: all 0.4s ease;
+    }
+    .mission-card:hover { transform: translateY(-8px); border-color: #6ed4b5; background: rgba(35, 50, 44, 0.85); }
+    .mission-card i { font-size: 2.8rem; color: #5bc4a3; margin-bottom: 1.5rem; }
+    .mission-card h3 { font-family: 'Playfair Display', serif; font-size: 1.7rem; margin-bottom: 1rem; color: #F0EBE2; }
+    .mission-card p { color: #D8D2C4; line-height: 1.6; }
+    .studio-core-values { background: linear-gradient(135deg, #14261E, #0A1813); border-radius: 56px; padding: 3rem; margin-top: 3rem; text-align: center; border: 1px solid rgba(75, 190, 155, 0.5); }
+    .values-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem; }
+    .value-item { flex: 1; min-width: 180px; padding: 1rem; }
+    .value-item .value-number { font-size: 2.5rem; font-weight: 800; color: #6ed4b5; font-family: 'Space Grotesk', monospace; }
+    .value-item p { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 0.5rem; color: #E0D9CC; }
+    .value-item small { color: #B0AA9A; }
+    @media (max-width: 1000px) { .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; } .hero-desc { max-width: 100%; } .hero-stats { justify-content: center; } .hero-title { font-size: 3.6rem; } section { padding: 70px 32px; } .navbar { padding: 20px 32px; } }
+    @media (max-width: 768px) { .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #07090ce6; flex-direction: column; padding: 24px; gap: 20px; backdrop-filter: blur(20px); } .nav-links.show { display: flex; } .menu-icon { display: block; } .hero-title { font-size: 2.6rem; } .section-title { font-size: 2.2rem; } .studio-core-values { padding: 2rem 1rem; } }
+  </style>
+</head>
+<body>
+<div class="bg-void"></div><div class="film-grain-static"></div><div class="emerald-glow-left"></div><div class="emerald-glow-right"></div>
+<div class="cursor-core" id="coreCursor"></div><div class="cursor-orb" id="orbCursor"></div>
+
+<nav class="navbar" id="navbarNav">
+  <div class="logo"><span class="logo-serif">Elegant</span><span class="logo-sans">Studios</span></div>
+  <div class="menu-icon" id="mobileMenuIcon"><i class="fas fa-camera-retro"></i></div>
+  <ul class="nav-links" id="navList">
+    <li><a href="#" data-nav="home" class="nav-item active">HOME</a></li>
+    <li><a href="#" data-nav="services" class="nav-item">SERVICES</a></li>
+    <li><a href="#" data-nav="studio" class="nav-item">STUDIO</a></li>
+    <li><a href="#" data-nav="team" class="nav-item">TEAM</a></li>
+    <li><a href="#" data-nav="contact" class="nav-item">INQUIRE</a></li>
+  </ul>
+</nav>
+
+<main id="mainApp"></main>
+
+<footer>
+  <div class="footer-flex">
+    <div><h3 style="color:#5bc4a3; margin-bottom:12px;">Elegant Studios</h3><p><i class="fas fa-map-marker-alt" style="color:#5bc4a3;"></i> Bole ABENI Mall, Addis Ababa</p><p><i class="fas fa-phone-alt" style="color:#5bc4a3;"></i> +251 974111515</p><p><i class="fas fa-envelope" style="color:#5bc4a3;"></i> abenidejene41@gmail.com</p></div>
+    <div><h3 style="color:#5bc4a3;">Wedding & Ceremony Atelier</h3><div class="social-icons"><i class="fab fa-instagram"></i><i class="fab fa-vimeo-v"></i><i class="fab fa-youtube"></i><i class="fab fa-behance"></i></div></div>
+  </div>
+  <div style="text-align:center; margin-top:48px; font-size:0.7rem; letter-spacing:1px; color:#9B9586;">© 2025 ELEGANT STUDIOS — WEDDING CINEMA · FAMILY LEGACIES · SACRED CEREMONIES · LANDSCAPE</div>
+</footer>
+<div class="back-to-top" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></div>
+<div class="modal-luxe" id="globalModal"><div class="modal-inner"><i id="modalIcon" class="fas fa-film" style="font-size: 3rem; color:#5bc4a3;"></i><h3 id="modalTitle" style="margin: 16px 0 10px; color:#F0EBE2;">Collection</h3><p id="modalDesc" style="margin-bottom: 24px; color:#D0CBBE;"></p><div style="display:flex; gap:14px; justify-content:center;"><button class="btn-primary" id="modalCloseBtn">Close</button><button class="btn-outline" id="modalInquireBtn">Inquire</button></div></div></div>
+
+<script>
+  (function() {
+    // Cursor
+    const core = document.getElementById('coreCursor'), orb = document.getElementById('orbCursor');
+    if(core && orb) {
+      document.addEventListener('mousemove', (e) => { gsap.to(core, { duration: 0.08, x: e.clientX, y: e.clientY }); gsap.to(orb, { duration: 0.2, x: e.clientX, y: e.clientY }); });
+    }
+    function attachHover() {
+      document.querySelectorAll('button, .service-card, .team-card, .nav-item, .social-icons i, .back-to-top, .mission-card').forEach(el => {
+        el.addEventListener('mouseenter', () => orb.classList.add('hover-active'));
+        el.addEventListener('mouseleave', () => orb.classList.remove('hover-active'));
+      });
+    }
+    // Lenis
+    const lenis = new Lenis({ duration: 1.1 });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbarNav');
+      const topBtn = document.getElementById('scrollTopBtn');
+      if (window.scrollY > 60) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+      if (window.scrollY > 450) topBtn.classList.add('visible'); else topBtn.classList.remove('visible');
+    });
+    document.getElementById('scrollTopBtn').onclick = () => lenis.scrollTo(0, { immediate: true });
+    // Modal
+    const modal = document.getElementById('globalModal');
+    function openModal(icon, title, desc) {
+      document.getElementById('modalIcon').className = icon;
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalDesc').innerText = desc;
+      modal.classList.add('active');
+    }
+    function closeModal() { modal.classList.remove('active'); }
+    document.getElementById('modalCloseBtn').onclick = closeModal;
+    document.getElementById('modalInquireBtn').onclick = () => { closeModal(); renderPage('contact'); };
+    modal.onclick = (e) => { if(e.target === modal) closeModal(); };
+    
+    const serviceCatalog = {
+      'Pre Wedding': { icon: 'fas fa-ring', desc: 'Intimate pre-wedding cinematic sessions. Anticipation, romance and timeless chemistry.' },
+      'Wedding': { icon: 'fas fa-heart', desc: 'Legacy wedding cinematography. From vows to celebration — preserved in emerald light.' },
+      'Maternity': { icon: 'fas fa-baby-carriage', desc: 'Ethereal maternity portraits. Celebrating new life and motherhood\'s radiance.' },
+      'Kids & Family': { icon: 'fas fa-people-group', desc: 'Heirloom family films. Unscripted joy and generational love stories.' },
+      'Teklil & Kurban': { icon: 'fas fa-church', desc: 'Sacred ceremony films. Reverent coverage of Teklil and Kurban traditions.' },
+      'Landscape': { icon: 'fas fa-mountain', desc: 'Epic landscape cinematography. Ethiopia’s dramatic skies and natural poetry.' }
+    };
+    const teamCatalog = {
+      'Abenezer Dejene': { icon: 'fas fa-video', desc: 'Director & Wedding Cinematographer — visual poetry and emotional truth.' },
+      'Kirubel Getinet': { icon: 'fas fa-palette', desc: 'Creative Director / Colorist — signature emerald & charcoal aesthetic.' },
+      'Hawi Kassahun': { icon: 'fas fa-feather-alt', desc: 'Producer & Story Editor — weaving family legacy into each frame.' },
+      'Daniel Mulugeta': { icon: 'fas fa-film', desc: 'Editor & Motion Designer — rhythm and cinematic flow for ceremonies.' }
+    };
+    
+    // STUDIO PAGE: Dedicated to studio aim, goal, and concerns (brightened text and backgrounds)
+    const studioPageHtml = `
+    <section>
+      <div class="container">
+        <h2 class="section-title">The Studio — Vision & Devotion</h2>
+        <p class="section-sub">Elegant Studios exists to safeguard legacies. Our purpose, craft, and commitment to families who trust us with their most sacred celebrations.</p>
+        
+        <div class="studio-mission-grid">
+          <div class="mission-card"><i class="fas fa-bullseye"></i><h3>Our Aim</h3><p>To become Ethiopia’s most revered wedding & ceremony cinema atelier — where every film is a timeless archive of love, faith, and heritage. We aim to elevate visual storytelling into an ancestral treasure.</p></div>
+          <div class="mission-card"><i class="fas fa-chart-line"></i><h3>Our Goal</h3><p>To document over 500 sacred unions and family ceremonies by 2028, while maintaining an uncompromised artistic signature: emerald depth, poetic framing, and emotional authenticity. We strive for every couple and family to feel seen, honored, and preserved.</p></div>
+          <div class="mission-card"><i class="fas fa-heartbeat"></i><h3>What Concerns Us</h3><p>We care deeply about the erosion of memory in a fast-paced world. Our concern is the fleeting nature of moments — the unspoken tears, the elders' blessings, the silent vows. We exist to counteract forgetfulness with cinema that breathes across generations.</p></div>
+        </div>
+        
+        <div class="studio-core-values">
+          <i class="fas fa-gem" style="font-size: 2.5rem; color: #6ed4b5; margin-bottom: 1rem; display: inline-block;"></i>
+          <h3 style="font-family: 'Playfair Display'; font-size: 2rem; color:#FCF9F2;">Core Commitments</h3>
+          <div class="values-list">
+            <div class="value-item"><div class="value-number">01</div><p>Reverence for Ritual</p><small>Respect for Teklil, Kurban & all traditions</small></div>
+            <div class="value-item"><div class="value-number">02</div><p>Cinematic Eternity</p><small>Heirloom-grade color & archival quality</small></div>
+            <div class="value-item"><div class="value-number">03</div><p>Discretion & Warmth</p><small>Invisible storytelling, profound results</small></div>
+            <div class="value-item"><div class="value-number">04</div><p>Ethiopian Soul</p><small>Honoring landscapes, languages & identity</small></div>
+          </div>
+        </div>
+        
+        <div style="background: rgba(18, 30, 26, 0.85); border-radius: 48px; padding: 2.5rem; margin-top: 3rem; text-align: center; border-left: 4px solid #6ed4b5;">
+          <p style="font-size: 1.2rem; font-style: italic; max-width: 800px; margin: 0 auto; color:#E0D9CC;">"Our studio does not simply record events. We weave emotional archives — where the laughter of a wedding party, the incense of a Kurban ceremony, and the golden light over Addis become eternal frames. This is our purpose."</p>
+          <p style="margin-top: 1.5rem; letter-spacing: 2px; color:#B0AA9A;">— The Elegant Studios Collective</p>
+        </div>
+      </div>
+    </section>`;
+    
+    const templates = {
+      home: `
+      <div class="hero"><div class="hero-grid"><div class="hero-left"><div class="hero-badge">BESPOKE WEDDING & CEREMONY CINEMA</div><h1 class="hero-title">Preserving your <span class="emerald-text">most sacred chapter</span> on film</h1><p class="hero-desc">We craft visual elegies for weddings, family legacies, Teklil & Kurban ceremonies, and the majestic Ethiopian landscape. Every frame is an heirloom — composed with light, shadow, and profound emotion.</p><div class="btn-group"><button class="btn-primary" id="exploreServicesBtn">View collections →</button><button class="btn-outline" id="contactHeroBtn">Reserve your date</button></div><div class="hero-stats"><div><div class="stat-figure">8+</div><div class="stat-label">YEARS</div></div><div><div class="stat-figure" id="statCounterFilms">0</div><div class="stat-label">WEDDINGS & CEREMONIES</div></div><div><div class="stat-figure" id="statCounterClients">0</div><div class="stat-label">FAMILIES TRUSTED</div></div></div></div><div class="hero-visual"><div class="hero-film"><i class="fas fa-camera"></i><div class="film-quote">"Where your legacy meets cinematic artistry"</div></div></div></div></div>
+      <section><div class="container"><h2 class="section-title">Cinematic collections</h2><p class="section-sub">Tailored visual narratives for life's most profound milestones</p><div class="services-grid"><div class="service-card" data-srv="Pre Wedding"><i class="fas fa-ring"></i><h3>Pre Wedding</h3><p>Romantic cinematic preludes</p></div><div class="service-card" data-srv="Wedding"><i class="fas fa-heart"></i><h3>Wedding</h3><p>Timeless love stories</p></div><div class="service-card" data-srv="Maternity"><i class="fas fa-baby-carriage"></i><h3>Maternity</h3><p>Ethereal motherhood portraits</p></div><div class="service-card" data-srv="Kids & Family"><i class="fas fa-people-group"></i><h3>Kids & Family</h3><p>Joyful legacy films</p></div><div class="service-card" data-srv="Teklil & Kurban"><i class="fas fa-church"></i><h3>Teklil & Kurban</h3><p>Sacred ceremony films</p></div><div class="service-card" data-srv="Landscape"><i class="fas fa-mountain"></i><h3>Landscape</h3><p>Epic natural world cinema</p></div></div></div></section>
+      <div class="container"><div class="newsletter-block"><h2 style="font-family:'Playfair Display'; color:#6ed4b5;">Join our cinematic circle</h2><p>Exclusive wedding films, behind the scenes, and ceremony inspiration.</p><div class="form-inline"><input type="email" id="newsEmailInput" placeholder="Your email address"><button class="btn-primary" id="newsSubscribeBtn">Subscribe →</button></div></div></div>`,
+      services: `<section><div class="container"><h2 class="section-title">Our wedding & ceremony collections</h2><p class="section-sub">From intimate elopements to grand celebrations, each film is a masterpiece of memory</p><div class="services-grid"><div class="service-card" data-srv="Pre Wedding"><i class="fas fa-ring"></i><h3>Pre Wedding</h3><p>Cinematic prelude to your union</p></div><div class="service-card" data-srv="Wedding"><i class="fas fa-heart"></i><h3>Wedding</h3><p>Luxury wedding cinematography</p></div><div class="service-card" data-srv="Maternity"><i class="fas fa-baby-carriage"></i><h3>Maternity</h3><p>The glow of new life</p></div><div class="service-card" data-srv="Kids & Family"><i class="fas fa-people-group"></i><h3>Kids & Family</h3><p>Family legacy chronicles</p></div><div class="service-card" data-srv="Teklil & Kurban"><i class="fas fa-church"></i><h3>Teklil & Kurban</h3><p>Reverent spiritual traditions</p></div><div class="service-card" data-srv="Landscape"><i class="fas fa-mountain"></i><h3>Landscape</h3><p>Ethiopia's majestic backdrops</p></div></div></div></section>`,
+      studio: studioPageHtml,
+      team: `<section><div class="container"><h2 class="section-title">The wedding filmmakers</h2><p class="section-sub">Artisans dedicated to your most precious moments</p><div class="team-grid"><div class="team-card" data-team="Abenezer Dejene"><div class="team-avatar" style="background-image: url('https://placehold.co/130x130/2A4C3E/6ed4b5?text=AD');"></div><h3>Abenezer Dejene</h3><p>Director / Wedding Cinematographer</p></div><div class="team-card" data-team="Kirubel Getinet"><div class="team-avatar" style="background-image: url('https://placehold.co/130x130/2A4C3E/6ed4b5?text=KG');"></div><h3>Kirubel Getinet</h3><p>Creative Director / Senior Colorist</p></div><div class="team-card" data-team="Hawi Kassahun"><div class="team-avatar" style="background-image: url('https://placehold.co/130x130/2A4C3E/6ed4b5?text=HK');"></div><h3>Hawi Kassahun</h3><p>Producer / Ceremony Story Editor</p></div><div class="team-card" data-team="Daniel Mulugeta"><div class="team-avatar" style="background-image: url('https://placehold.co/130x130/2A4C3E/6ed4b5?text=DM');"></div><h3>Daniel Mulugeta</h3><p>Lead Editor / Wedding Film Specialist</p></div></div></div></section>`,
+      contact: `<section><div class="container"><h2 class="section-title">Inquire about your wedding or ceremony film</h2><p class="section-sub">Tell us about your vision — whether a wedding, Teklil celebration, maternity story, or family legacy</p><div style="max-width:600px; margin:0 auto;"><div style="background:#14231E; border-radius:52px; padding:48px; border:1px solid rgba(75,190,155,0.55);"><form id="contactFormFinal"><input type="text" placeholder="Your name / Couple's names" style="width:100%; margin-bottom:18px; padding:14px 20px; border-radius:50px; background:#1A2924; border:1px solid #5bc4a3; color:#EDEAE3;"><input type="email" placeholder="Email address" style="width:100%; margin-bottom:18px; padding:14px 20px; border-radius:50px; background:#1A2924; border:1px solid #5bc4a3; color:#EDEAE3;"><textarea rows="4" placeholder="Tell us about your wedding date, ceremony type (Teklil, Kurban, traditional), location, or any special moments you want preserved..." style="width:100%; margin-bottom:24px; padding:14px 20px; border-radius:28px; background:#1A2924; border:1px solid #5bc4a3; color:#EDEAE3;"></textarea><button type="submit" class="btn-primary" style="width:100%;">Request availability →</button></form></div></div></div></section>`
+    };
+    
+    let activePage = "home";
+    const app = document.getElementById("mainApp");
+    function attachEvents() {
+      document.querySelectorAll('.service-card[data-srv]').forEach(c => c.onclick = () => { const k = c.dataset.srv; if(serviceCatalog[k]) openModal(serviceCatalog[k].icon, k, serviceCatalog[k].desc); });
+      document.querySelectorAll('.team-card[data-team]').forEach(c => c.onclick = () => { const k = c.dataset.team; if(teamCatalog[k]) openModal(teamCatalog[k].icon, k, teamCatalog[k].desc); });
+      const explore = document.getElementById('exploreServicesBtn');
+      const contactHero = document.getElementById('contactHeroBtn');
+      if(explore) explore.onclick = () => renderPage('services');
+      if(contactHero) contactHero.onclick = () => renderPage('contact');
+      const subscribe = document.getElementById('newsSubscribeBtn');
+      if(subscribe) subscribe.onclick = () => { const inp = document.getElementById('newsEmailInput'); alert(inp && inp.value ? '✨ Thank you. Wedding cinema inspiration awaits.' : 'Please enter your email.'); };
+      const contactForm = document.getElementById('contactFormFinal');
+      if(contactForm) contactForm.onsubmit = (e) => { e.preventDefault(); alert('✓ Inquiry received. We will respond within 24 hours.'); contactForm.reset(); };
+      if(activePage === 'home') {
+        gsap.fromTo('#statCounterFilms', { innerText: 0 }, { duration: 2, innerText: 342, snap: { innerText: 1 } });
+        gsap.fromTo('#statCounterClients', { innerText: 0 }, { duration: 2.2, innerText: 189, snap: { innerText: 1 } });
+      }
+      gsap.fromTo('.service-card, .team-card, .mission-card', { opacity: 0, y: 35 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, scrollTrigger: { trigger: '.services-grid, .team-grid, .studio-mission-grid', start: 'top 85%' } });
+      attachHover();
+    }
+    function renderPage(pageId) {
+      if(!templates[pageId]) return;
+      app.innerHTML = templates[pageId];
+      activePage = pageId;
+      document.querySelectorAll('.nav-item').forEach(link => {
+        if(link.dataset.nav === pageId) link.classList.add('active');
+        else link.classList.remove('active');
+      });
+      attachEvents();
+      lenis.scrollTo(0, { immediate: true });
+    }
+    document.querySelectorAll('.nav-item').forEach(link => {
+      link.onclick = (e) => { e.preventDefault(); renderPage(link.dataset.nav); document.getElementById('navList')?.classList.remove('show'); };
+    });
+    document.getElementById('mobileMenuIcon').onclick = () => document.getElementById('navList').classList.toggle('show');
+    renderPage('home');
+    attachHover();
+  })();
+</script>
+</body>
+</html>

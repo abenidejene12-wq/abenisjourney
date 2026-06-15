@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SAGACIOS | Video Editor & Post-Production — Cinematic Alchemy</title>
+    
+    <!-- Google Fonts: Lobster Two & Saira Stencil + support -->
+    <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Saira+Stencil+One&family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper for premium carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-void: #010101;
+            --bg-rich: #0D0B0A;
+            --gold-primary: #D4AF37;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --silver-lite: #EAEAEA;
+            --text-muted: #BBBBBB;
+            --card-bg: rgba(20, 18, 18, 0.75);
+            --border-dim: #2A2A2A;
+            --transition-lux: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--silver-lite);
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: var(--gold-primary); border-radius: 10px; }
+
+        /* headings with lobster / stencil */
+        h1, h2, .lobster-text {
+            font-family: 'Lobster Two', cursive;
+            font-weight: 700;
+        }
+        .stencil-text {
+            font-family: 'Saira Stencil One', cursive;
+            letter-spacing: 2px;
+        }
+
+        /* navigation */
+        .nav-lux {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 2000;
+            padding: 1.5rem 5%;
+            transition: var(--transition-lux);
+            background: transparent;
+        }
+        .nav-lux.scrolled {
+            background: rgba(1, 1, 1, 0.92);
+            backdrop-filter: blur(16px);
+            padding: 0.8rem 5%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-brand {
+            font-family: 'Saira Stencil One', cursive;
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #FFF, var(--gold-primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #eee;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold-primary); }
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gold-primary);
+        }
+
+        /* Hero Section — Cinematic Intensity */
+        .hero-glow {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 30% 10%, #0a0704 0%, #000000 100%);
+            overflow: hidden;
+        }
+        .hero-bg-video {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+            filter: brightness(0.6) contrast(1.2);
+            z-index: 0;
+        }
+        .hero-content {
+            text-align: center;
+            z-index: 3;
+            animation: cinematicAppear 1.2s ease-out;
+        }
+        @keyframes cinematicAppear {
+            0% { opacity: 0; transform: scale(0.96); letter-spacing: 8px; }
+            100% { opacity: 1; transform: scale(1); letter-spacing: normal; }
+        }
+        .hero-sub {
+            font-family: 'Saira Stencil One', cursive;
+            font-size: 0.8rem;
+            color: var(--gold-primary);
+            letter-spacing: 6px;
+            margin-bottom: 1rem;
+        }
+        .hero-content h1 {
+            font-size: clamp(3rem, 10vw, 6.5rem);
+            line-height: 1.1;
+            color: white;
+            text-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+        .hero-highlight {
+            color: var(--gold-primary);
+            font-family: 'Lobster Two', cursive;
+        }
+        .hero-desc {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin: 1.5rem 0;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn-cinema {
+            display: inline-block;
+            padding: 12px 36px;
+            border: 1.5px solid var(--gold-primary);
+            background: transparent;
+            color: white;
+            font-family: 'Saira Stencil One', cursive;
+            letter-spacing: 2px;
+            transition: var(--transition-lux);
+            text-decoration: none;
+            margin-top: 1rem;
+        }
+        .btn-cinema:hover {
+            background: var(--gold-primary);
+            color: black;
+            box-shadow: 0 0 25px var(--gold-glow);
+            transform: translateY(-3px);
+        }
+
+        /* section headers */
+        section {
+            padding: 110px 6%;
+        }
+        .section-tag {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-tag span {
+            font-family: 'Saira Stencil One', cursive;
+            background: rgba(212, 175, 55, 0.12);
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: var(--gold-primary);
+        }
+        .section-tag h2 {
+            font-size: 3rem;
+            margin-top: 1rem;
+            font-family: 'Lobster Two', cursive;
+        }
+
+        /* Stats ribbon */
+        .stats-ribbon {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        .stat-item {
+            text-align: center;
+            backdrop-filter: blur(4px);
+            padding: 0.8rem 1.8rem;
+            border-bottom: 2px solid var(--gold-primary);
+        }
+        .stat-number {
+            font-size: 2.4rem;
+            font-family: 'Saira Stencil One', cursive;
+            color: var(--gold-primary);
+        }
+
+        /* services / post-production specialties */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .service-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--border-dim);
+            border-radius: 28px;
+            padding: 2rem 1.5rem;
+            transition: var(--transition-lux);
+            text-align: center;
+        }
+        .service-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-12px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.2rem;
+        }
+        .service-card h3 {
+            font-family: 'Saira Stencil One', cursive;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* portfolio gallery (visuals) */
+        .portfolio-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            aspect-ratio: 16 / 9;
+            cursor: pointer;
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .portfolio-item:hover img { transform: scale(1.08); }
+        .portfolio-hover {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, #000000dd, transparent);
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: 0.4s;
+        }
+        .portfolio-item:hover .portfolio-hover { transform: translateY(0); }
+        .portfolio-hover span {
+            color: var(--gold-primary);
+            font-family: 'Saira Stencil One';
+            font-size: 0.7rem;
+        }
+
+        /* clients / testimonials swiper */
+        .testimonial-carousel {
+            background: #0C0A08;
+            border-radius: 48px;
+            padding: 3rem 1rem;
+        }
+        .testi-slide {
+            text-align: center;
+            padding: 1rem;
+        }
+        .testi-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .client-name {
+            margin-top: 1.5rem;
+            color: var(--gold-primary);
+            font-family: 'Saira Stencil One';
+        }
+
+        /* about & contact fusion */
+        .about-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: #050505;
+            border-radius: 38px;
+            overflow: hidden;
+        }
+        .about-text {
+            padding: 2.5rem;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #2e2e2e;
+            padding: 0.9rem;
+            margin: 0.8rem 0;
+            color: white;
+            border-radius: 14px;
+        }
+        .contact-form button {
+            background: var(--gold-primary);
+            border: none;
+            padding: 12px 28px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Saira Stencil One';
+        }
+
+        footer {
+            background: #010101;
+            padding: 3rem 6%;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .social-links a {
+            color: #aaa;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+        .social-links a:hover { color: var(--gold-primary); }
+
+        @media (max-width: 860px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.mobile-active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #000000dd;
+                backdrop-filter: blur(20px);
+                padding: 2rem;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            .about-panel { grid-template-columns: 1fr; }
+            .section-tag h2 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav-lux" id="masterNav">
+    <div class="nav-container">
+        <div class="logo-brand">SAGACIOS</div>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-cut"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#craft">EDITING SUITE</a></li>
+            <li><a href="#works">VISUAL WORKS</a></li>
+            <li><a href="#stories">VOICES</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero-glow" id="home">
+        <video autoplay muted loop playsinline class="hero-bg-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-filming-editing-process-35196-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <div class="hero-sub">POST-PRODUCTION ALCHEMY</div>
+            <h1>Edit the <span class="hero-highlight">Emotion</span><br>Frame by Frame</h1>
+            <div class="hero-desc">Cinematic color grading • VFX • Sound Design • Story Architecture</div>
+            <a href="#contact" class="btn-cinema">Collaborate →</a>
+        </div>
+    </section>
+
+    <!-- stats / milestones -->
+    <div class="stats-ribbon" data-aos="fade-up">
+        <div class="stat-item"><div class="stat-number" id="projectsCount">0+</div><div class="stat-label">PROJECTS FINISHED</div></div>
+        <div class="stat-item"><div class="stat-number" id="clientsCount">0+</div><div class="stat-label">HAPPY DIRECTORS</div></div>
+        <div class="stat-item"><div class="stat-number" id="hoursCount">0+</div><div class="stat-label">HOURS OF FOOTAGE</div></div>
+    </div>
+
+    <!-- Post-Production Specialties (services) -->
+    <section id="craft">
+        <div class="section-tag" data-aos="fade-down">
+            <span>EDITING SUITE</span>
+            <h2>Frame Architecture</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-aos="zoom-in-up">
+                <div class="service-icon"><i class="fas fa-fill-drip"></i></div>
+                <h3>COLOR GRADING</h3>
+                <p>Cinematic looks, HDR workflows, and signature LUTs that breathe life into every story.</p>
+            </div>
+            <div class="service-card" data-aos="zoom-in-up" data-aos-delay="100">
+                <div class="service-icon"><i class="fas fa-waveform"></i></div>
+                <h3>SOUND DESIGN</h3>
+                <p>Immersive audio mixing, foley, and spatial sound for films, commercials & music videos.</p>
+            </div>
+            <div class="service-card" data-aos="zoom-in-up" data-aos-delay="200">
+                <div class="service-icon"><i class="fas fa-magic"></i></div>
+                <h3>VFX + COMPOSITING</h3>
+                <p>From clean up to complex particle simulations, cinematic visual effects that elevate.</p>
+            </div>
+            <div class="service-card" data-aos="zoom-in-up" data-aos-delay="300">
+                <div class="service-icon"><i class="fas fa-scissors"></i></div>
+                <h3>CREATIVE EDITING</h3>
+                <p>Narrative cutting, trailer editing, and rhythm-driven montages for any genre.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio showcase with extra images (cinematic stills) -->
+    <section id="works" style="background: #060504;">
+        <div class="section-tag" data-aos="fade-right">
+            <span>VISUAL GALLERY</span>
+            <h2>Recent Alchemy</h2>
+        </div>
+        <div class="portfolio-showcase">
+            <div class="portfolio-item" data-aos="flip-left">
+                <img src="https://images.unsplash.com/photo-1536240474400-bd0c95ee1b1b?q=80&w=2070" alt="color grading">
+                <div class="portfolio-hover"><span>COLOR GRADING // FILM LOOK</span></div>
+            </div>
+            <div class="portfolio-item" data-aos="flip-left" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?q=80&w=2071" alt="vfx breakdown">
+                <div class="portfolio-hover"><span>VFX & COMPOSITING</span></div>
+            </div>
+            <div class="portfolio-item" data-aos="flip-left" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2070" alt="cinematic edit">
+                <div class="portfolio-hover"><span>CINEMATIC NARRATIVE</span></div>
+            </div>
+            <div class="portfolio-item" data-aos="flip-left" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=2070" alt="music video">
+                <div class="portfolio-hover"><span>MUSIC VIDEO EDIT</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (clients / directors) -->
+    <section id="stories">
+        <div class="section-tag" data-aos="fade-up">
+            <span>DIRECTOR’S CUT</span>
+            <h2>What They Say</h2>
+        </div>
+        <div class="testimonial-carousel" data-aos="fade-up">
+            <div class="swiper testiSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide testi-slide"><div class="testi-text">“SAGACIOS transformed our rough cut into a visual symphony. The color grading alone elevated the entire film.”</div><div class="client-name">— LENA R., FILM DIRECTOR</div></div>
+                    <div class="swiper-slide testi-slide"><div class="testi-text">“Incredible attention to detail, from sound design to final export. A true post-production wizard.”</div><div class="client-name">— MARCUS V., PRODUCER</div></div>
+                    <div class="swiper-slide testi-slide"><div class="testi-text">“Fast, creative and reliable. The final edit exceeded our expectations for the commercial campaign.”</div><div class="client-name">— AXIOM STUDIOS</div></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me + Contact Form -->
+    <section id="contact">
+        <div class="about-panel" data-aos="zoom-in">
+            <div class="about-text">
+                <i class="fas fa-user-astronaut" style="font-size: 2rem; color: var(--gold-primary);"></i>
+                <h2 class="lobster-text" style="font-size: 2rem; margin-top: 0.5rem;">SAGACIOS</h2>
+                <p style="margin: 1.2rem 0 1rem; line-height: 1.6;">I’m a post-production specialist with 8+ years of sculpting raw footage into powerful stories. <br> Master of DaVinci Resolve, Premiere Pro, After Effects & Pro Tools. Let’s make your vision unforgettable.</p>
+                <div><i class="fas fa-map-marker-alt"></i> Based globally — remote & onsite</div>
+                <div><i class="fas fa-envelope"></i> sagacios@post.studio</div>
+            </div>
+            <div class="about-text contact-form">
+                <h3 style="font-family: 'Saira Stencil One';">Start a project</h3>
+                <form id="contactForm">
+                    <input type="text" placeholder="Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea rows="3" placeholder="Tell me about your edit..."></textarea>
+                    <button type="submit">Send Request <i class="fas fa-arrow-right"></i></button>
+                    <p id="formMsg" style="margin-top: 10px;"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-vimeo-v"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <p>© 2026 SAGACIOS — POST-PRODUCTION CRAFT • CINEMATIC ALCHEMY</p>
+    <p class="stencil-text" style="font-size: 0.6rem; margin-top: 12px;">EDIT THE EMOTION • FRAME BY FRAME</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 40 });
+
+    // Navbar scroll effect
+    const navBar = document.getElementById('masterNav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) navBar.classList.add('scrolled');
+        else navBar.classList.remove('scrolled');
+    });
+
+    // Mobile toggle
+    const toggle = document.getElementById('menuToggle');
+    const mobMenu = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => mobMenu.classList.toggle('mobile-active'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => mobMenu.classList.remove('mobile-active'));
+    });
+
+    // Counter animation for stats
+    function animateCounter(elId, finalVal, suffix = '+', isNumber = true) {
+        let el = document.getElementById(elId);
+        if (!el) return;
+        let current = 0;
+        let step = Math.ceil(finalVal / 60);
+        let interval = setInterval(() => {
+            current += step;
+            if (current >= finalVal) {
+                el.innerText = finalVal + suffix;
+                clearInterval(interval);
+            } else {
+                el.innerText = current + suffix;
+            }
+        }, 30);
+    }
+    const statsObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            animateCounter('projectsCount', 147, '+');
+            animateCounter('clientsCount', 89, '+');
+            animateCounter('hoursCount', 1250, '+');
+            statsObserver.disconnect();
+        }
+    }, { threshold: 0.4 });
+    const statsSection = document.querySelector('.stats-ribbon');
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // Swiper for testimonials
+    new Swiper('.testiSwiper', {
+        loop: true,
+        autoplay: { delay: 4500, disableOnInteraction: false },
+        pagination: { el: '.swiper-pagination', clickable: true },
+        spaceBetween: 30,
+    });
+
+    // Contact Form handler
+    const form = document.getElementById('contactForm');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msgDiv = document.getElementById('formMsg');
+            msgDiv.innerHTML = '<i class="fas fa-check-circle"></i> Thanks! I’ll get back within 24h.';
+            msgDiv.style.color = '#D4AF37';
+            form.reset();
+        });
+    }
+    
+    // smooth anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === "#" || targetId === "") return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>

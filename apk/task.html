@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>❄️ CRYO·TASKS | Frost Command</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a121f, #03060c);
+            font-family: 'Segoe UI', 'Inter', 'Poppins', system-ui, -apple-system, 'BlinkMacSystemFont', sans-serif;
+            min-height: 100vh;
+            padding: 2rem 2rem;
+            color: #dfeef8;
+        }
+
+        /* glassmorphic frost container */
+        .cryo-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: rgba(12, 25, 38, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(72, 187, 255, 0.2);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* header — arctic elegance */
+        .frost-header {
+            background: rgba(2, 12, 22, 0.7);
+            padding: 1.3rem 2.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.4);
+            backdrop-filter: blur(4px);
+        }
+        h1 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.85rem;
+            letter-spacing: -0.3px;
+            background: linear-gradient(125deg, #c0eaff, #6bc5ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,30,50,0.5);
+        }
+        h1 i {
+            background: none;
+            color: #2bc0ff;
+            font-size: 2rem;
+            text-shadow: 0 0 5px #00a6ff;
+        }
+        .stats-glow {
+            background: rgba(0, 30, 50, 0.65);
+            padding: 0.45rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid #2c7fbe;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+        .stats-glow i {
+            margin-right: 6px;
+            color: #50d0ff;
+        }
+
+        /* task form — icicle panel */
+        .add-panel {
+            margin: 1.8rem 2rem;
+            background: rgba(8, 22, 36, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.8rem;
+            border: 1px solid rgba(64, 164, 224, 0.3);
+            transition: all 0.2s;
+        }
+        .flex-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+        .input-frost {
+            flex: 2;
+            min-width: 150px;
+        }
+        .input-frost label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #8fcbff;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+        .input-frost input, .input-frost select {
+            width: 100%;
+            background: #07121e;
+            border: 1px solid #2c5779;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            color: #e2f0ff;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .input-frost input:focus, .input-frost select:focus {
+            border-color: #28a2f0;
+            box-shadow: 0 0 12px rgba(40,162,240,0.3);
+            outline: none;
+        }
+        .btn-cryo {
+            background: linear-gradient(95deg, #0e4468, #0a3350);
+            border: none;
+            padding: 0.7rem 1.9rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #eef7ff;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-left: 1px solid #2890db;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .btn-cryo:hover {
+            background: linear-gradient(95deg, #146b99, #0f4a72);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0,140,230,0.25);
+        }
+
+        /* command bar */
+        .action-strip {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0 2rem 1.8rem 2rem;
+            align-items: center;
+        }
+        .filter-tabs {
+            background: rgba(0, 15, 28, 0.7);
+            padding: 0.25rem;
+            border-radius: 60px;
+            display: flex;
+            gap: 0.2rem;
+            backdrop-filter: blur(8px);
+        }
+        .filter-chip {
+            background: transparent;
+            border: none;
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #b9e2ff;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+        }
+        .filter-chip i { margin-right: 6px; font-size: 0.75rem; }
+        .filter-chip.active {
+            background: #136c9e;
+            color: white;
+            box-shadow: 0 0 8px #0d8eff;
+        }
+        .search-cryo {
+            background: #06101c;
+            border-radius: 48px;
+            padding: 0.2rem 0.2rem 0.2rem 1rem;
+            border: 1px solid #2c6285;
+            display: flex;
+            align-items: center;
+        }
+        .search-cryo input {
+            background: transparent;
+            border: none;
+            padding: 0.55rem;
+            color: #cae9ff;
+            width: 180px;
+            outline: none;
+        }
+        .action-group button {
+            background: #0a1a2a;
+            border: 1px solid #2f6d93;
+            padding: 0.45rem 1.2rem;
+            border-radius: 2rem;
+            margin-left: 8px;
+            color: #bcddff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .action-group button:hover {
+            background: #1f5780;
+            border-color: #44bbff;
+            color: white;
+        }
+
+        /* table — glacial grid */
+        .table-glacier {
+            margin: 0 1.5rem 1.8rem 1.5rem;
+            overflow-x: auto;
+            border-radius: 1.5rem;
+            background: rgba(2, 15, 25, 0.5);
+            backdrop-filter: blur(4px);
+        }
+        .task-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        .task-table th {
+            text-align: left;
+            padding: 1rem 1rem;
+            background: rgba(0, 30, 48, 0.5);
+            color: #addfff;
+            font-weight: 600;
+            border-bottom: 1px solid #2b6b91;
+        }
+        .task-table td {
+            padding: 1rem 1rem;
+            border-bottom: 1px solid rgba(64, 128, 168, 0.2);
+            vertical-align: middle;
+            transition: 0.1s;
+        }
+        .task-table tr:hover {
+            background: rgba(30, 144, 210, 0.1);
+        }
+        .completed-mission {
+            opacity: 0.65;
+            background: rgba(0, 30, 40, 0.3);
+        }
+        .completed-mission .task-title-text {
+            text-decoration: line-through;
+            color: #7f9fbf;
+        }
+        .priority-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(0,0,0,0.4);
+            padding: 0.2rem 0.9rem;
+            border-radius: 60px;
+            font-weight: 600;
+        }
+        .priority-high { color: #ff8a7a; border-left: 3px solid #ff5e4a; background: rgba(255,70,50,0.1); }
+        .priority-medium { color: #fdcb6e; border-left: 3px solid #ffb347; background: rgba(255,180,70,0.08); }
+        .priority-low { color: #7fd6b0; border-left: 3px solid #3fcf8e; background: rgba(60,200,130,0.05); }
+
+        .action-icons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .action-icon {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.15s;
+            width: 32px;
+            height: 32px;
+            border-radius: 40px;
+            color: #bbdaff;
+        }
+        .action-icon:hover {
+            transform: scale(1.12);
+            background: #155c83;
+            color: white;
+        }
+        .complete-icon { color: #65e0a5; }
+        .edit-icon { color: #70c8ff; }
+        .delete-icon { color: #ff917e; }
+        .due-badge {
+            font-family: monospace;
+            background: #05222f;
+            padding: 0.2rem 0.8rem;
+            border-radius: 26px;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+        .empty-ice {
+            text-align: center;
+            padding: 3rem;
+            color: #71a5c9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem 0 1.7rem;
+            font-size: 0.7rem;
+            color: #4c7897;
+            border-top: 1px solid #1e4c6e;
+            margin-top: 0.2rem;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .task-table tr {
+            animation: fadeSlide 0.2s ease forwards;
+        }
+        i, button { transition: all 0.2s ease; }
+    </style>
+</head>
+<body>
+<div class="cryo-container">
+    <div class="frost-header">
+        <h1><i class="fas fa-snowflake"></i> CRYO·TASKS <span style="font-size: 0.9rem;">| Frost Operations</span></h1>
+        <div class="stats-glow"><i class="fas fa-chart-line"></i> <span id="statsLive">0 missions · 0 active</span></div>
+    </div>
+
+    <!-- add panel -->
+    <div class="add-panel">
+        <div class="flex-form">
+            <div class="input-frost" style="flex:2"><label><i class="fas fa-heading"></i> TITLE *</label><input type="text" id="taskTitle" placeholder="eg. 'Subzero protocol deployment'"></div>
+            <div class="input-frost" style="flex:2"><label><i class="fas fa-code-branch"></i> DESCRIPTION</label><input type="text" id="taskDesc" placeholder="optional intel / notes"></div>
+            <div class="input-frost"><label><i class="fas fa-tachometer-alt"></i> PRIORITY</label><select id="taskPriority"><option value="Low">❄️ LOW</option><option value="Medium" selected>🌊 MEDIUM</option><option value="High">⚠️ HIGH</option></select></div>
+            <div class="input-frost"><label><i class="far fa-calendar-alt"></i> DEADLINE</label><input type="date" id="taskDueDate"></div>
+            <div class="input-frost"><button class="btn-cryo" id="addUpdateBtn"><i class="fas fa-plus-circle"></i> <span id="btnText">Deploy Task</span></button></div>
+        </div>
+        <div style="font-size:0.7rem; margin-top: 0.6rem; color:#7ab3cc;" id="formHelper"><i class="fas fa-info-circle"></i> Ready — cold storage enabled</div>
+    </div>
+
+    <div class="action-strip">
+        <div class="filter-tabs">
+            <button class="filter-chip active" data-filter="all"><i class="fas fa-globe"></i> All</button>
+            <button class="filter-chip" data-filter="pending"><i class="fas fa-hourglass-half"></i> Active</button>
+            <button class="filter-chip" data-filter="completed"><i class="fas fa-check-double"></i> Completed</button>
+        </div>
+        <div class="search-cryo">
+            <i class="fas fa-search" style="color:#6bb5e0;"></i>
+            <input type="text" id="searchInput" placeholder="Cryo-search...">
+        </div>
+        <div class="action-group">
+            <button id="clearCompletedBtn"><i class="fas fa-trash-alt"></i> Purge</button>
+            <button id="sampleDataBtn"><i class="fas fa-dice-d6"></i> Ice Sample</button>
+        </div>
+    </div>
+
+    <div class="table-glacier">
+        <table class="task-table" id="taskTable">
+            <thead>
+                <tr><th><i class="fas fa-tasks"></i> Mission</th><th><i class="fas fa-flag-checkered"></i> Priority</th><th><i class="far fa-clock"></i> Due Date</th><th><i class="fas fa-bolt"></i> Actions</th></tr>
+            </thead>
+            <tbody id="tableBody"><tr><td colspan="4" class="empty-ice"><i class="fas fa-icicles"></i> ❄️ No tasks — initialise new operation</td></tr></tbody>
+        </table>
+    </div>
+    <footer><i class="fas fa-microchip"></i> cryo-core v2 · smooth gestures · persistent aurora storage</footer>
+</div>
+
+<script>
+    // ---- ICE VAULT ----
+    let tasks = [];
+    let currentFilter = "all";
+    let searchQuery = "";
+    let editingId = null;
+
+    // DOM
+    const titleInp = document.getElementById("taskTitle");
+    const descInp = document.getElementById("taskDesc");
+    const prioritySelect = document.getElementById("taskPriority");
+    const dueInp = document.getElementById("taskDueDate");
+    const addBtn = document.getElementById("addUpdateBtn");
+    const btnSpan = document.getElementById("btnText");
+    const statsSpan = document.getElementById("statsLive");
+    const tableBodyEl = document.getElementById("tableBody");
+    const filterChips = document.querySelectorAll(".filter-chip");
+    const searchField = document.getElementById("searchInput");
+    const clearCompleted = document.getElementById("clearCompletedBtn");
+    const sampleBtn = document.getElementById("sampleDataBtn");
+    const formHelper = document.getElementById("formHelper");
+
+    // helpers
+    function getFutureDate(days = 2) {
+        let d = new Date();
+        d.setDate(d.getDate() + days);
+        return d.toISOString().split('T')[0];
+    }
+
+    function saveToLocal() { localStorage.setItem("cryotasks_db", JSON.stringify(tasks)); }
+
+    function loadTasks() {
+        const stored = localStorage.getItem("cryotasks_db");
+        if (stored) {
+            try {
+                tasks = JSON.parse(stored);
+                tasks = tasks.map(t => ({ ...t, completed: t.completed || false, description: t.description || "", dueDate: t.dueDate || "" }));
+            } catch(e) { tasks = []; }
+        } else {
+            tasks = [
+                { id: Date.now()+1, title: "❄️ FREEZE CODEBASE", description: "Implement arctic backup system", priority: "High", dueDate: getFutureDate(1), completed: false, createdAt: Date.now() },
+                { id: Date.now()+2, title: "🧊 CRYO MEETING", description: "Sync with cold storage team", priority: "Medium", dueDate: getFutureDate(2), completed: false, createdAt: Date.now() },
+                { id: Date.now()+3, title: "🌡️ THERMAL SCAN", description: "Monitor server temps", priority: "Low", dueDate: getFutureDate(3), completed: true, createdAt: Date.now() },
+                { id: Date.now()+4, title: "⚙️ DEFROST PROTOCOL", description: "Plan failover recovery", priority: "High", dueDate: getFutureDate(0), completed: false, createdAt: Date.now() }
+            ];
+        }
+        renderStatsAndTable();
+        saveToLocal();
+    }
+
+    function getFilteredSorted() {
+        let filtered = [...tasks];
+        if (currentFilter === "pending") filtered = filtered.filter(t => !t.completed);
+        if (currentFilter === "completed") filtered = filtered.filter(t => t.completed);
+        if (searchQuery.trim() !== "") {
+            let q = searchQuery.trim().toLowerCase();
+            filtered = filtered.filter(t => t.title.toLowerCase().includes(q) || (t.description && t.description.toLowerCase().includes(q)));
+        }
+        const priorityVal = { "High": 3, "Medium": 2, "Low": 1 };
+        filtered.sort((a,b) => {
+            if (a.completed !== b.completed) return a.completed ? 1 : -1;
+            let wa = priorityVal[a.priority] || 2;
+            let wb = priorityVal[b.priority] || 2;
+            if (wa !== wb) return wb - wa;
+            if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+            if (a.dueDate && !b.dueDate) return -1;
+            if (!a.dueDate && b.dueDate) return 1;
+            return b.createdAt - a.createdAt;
+        });
+        return filtered;
+    }
+
+    function renderStatsAndTable() {
+        const total = tasks.length;
+        const completedCount = tasks.filter(t => t.completed).length;
+        statsSpan.innerHTML = `<i class="fas fa-temperature-low"></i> ${total} total · ${total - completedCount} active · ❄️${completedCount} frozen`;
+        renderTable();
+    }
+
+    function escapeHtml(str) { if(!str) return ""; return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
+
+    function renderTable() {
+        const filtered = getFilteredSorted();
+        if (filtered.length === 0) {
+            tableBodyEl.innerHTML = `<tr><td colspan="4" class="empty-ice"><i class="fas fa-snowman"></i> ❄️ No missions — create a new task</td></tr>`;
+            return;
+        }
+        tableBodyEl.innerHTML = "";
+        filtered.forEach(task => {
+            const row = document.createElement("tr");
+            if (task.completed) row.classList.add("completed-mission");
+            // title + desc
+            const tdTitle = document.createElement("td");
+            tdTitle.innerHTML = `<div class="task-title-text"><strong><i class="fas ${task.completed ? 'fa-check-circle' : 'fa-circle-notch'}"></i> ${escapeHtml(task.title)}</strong><div style="font-size:0.7rem; margin-top:4px; color:#9dc6e5;"><i class="fas fa-pen-fancy"></i> ${escapeHtml(task.description) || "— no intel —"}</div></div>`;
+            // priority with icons
+            const tdPriority = document.createElement("td");
+            let priorityClass = "priority-icon ";
+            let icon = '<i class="fas fa-thermometer-empty"></i>';
+            if(task.priority === "High") { priorityClass += "priority-high"; icon = '<i class="fas fa-temperature-high"></i>'; }
+            else if(task.priority === "Medium") { priorityClass += "priority-medium"; icon = '<i class="fas fa-thermometer-half"></i>'; }
+            else { priorityClass += "priority-low"; icon = '<i class="fas fa-snowflake"></i>'; }
+            tdPriority.innerHTML = `<span class="${priorityClass}">${icon} ${task.priority}</span>`;
+            // due date
+            const tdDue = document.createElement("td");
+            const dueIcon = task.dueDate ? '<i class="far fa-calendar-check"></i>' : '<i class="far fa-calendar-times"></i>';
+            tdDue.innerHTML = `<span class="due-badge">${dueIcon} ${task.dueDate || "unset"}</span>`;
+            // actions with interesting icons
+            const tdActions = document.createElement("td");
+            tdActions.className = "action-icons";
+            const completeBtn = document.createElement("button");
+            completeBtn.className = "action-icon complete-icon";
+            completeBtn.innerHTML = task.completed ? '<i class="fas fa-undo-alt"></i>' : '<i class="fas fa-check-circle"></i>';
+            completeBtn.title = task.completed ? "Reactivate" : "Complete mission";
+            completeBtn.onclick = (e) => { e.stopPropagation(); toggleComplete(task.id); };
+            const editBtn = document.createElement("button");
+            editBtn.className = "action-icon edit-icon";
+            editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+            editBtn.onclick = (e) => { e.stopPropagation(); startEdit(task.id); };
+            const deleteBtn = document.createElement("button");
+            deleteBtn.className = "action-icon delete-icon";
+            deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+            deleteBtn.onclick = (e) => { e.stopPropagation(); deleteTask(task.id); };
+            tdActions.appendChild(completeBtn);
+            tdActions.appendChild(editBtn);
+            tdActions.appendChild(deleteBtn);
+            row.appendChild(tdTitle);
+            row.appendChild(tdPriority);
+            row.appendChild(tdDue);
+            row.appendChild(tdActions);
+            tableBodyEl.appendChild(row);
+        });
+    }
+
+    function toggleComplete(id) {
+        const task = tasks.find(t => t.id === id);
+        if(task) { task.completed = !task.completed; saveToLocal(); renderStatsAndTable(); }
+    }
+    function deleteTask(id) {
+        tasks = tasks.filter(t => t.id !== id);
+        if(editingId === id) cancelEdit();
+        saveToLocal(); renderStatsAndTable();
+    }
+    function startEdit(id) {
+        const task = tasks.find(t => t.id === id);
+        if(!task) return;
+        editingId = task.id;
+        titleInp.value = task.title;
+        descInp.value = task.description || "";
+        prioritySelect.value = task.priority;
+        dueInp.value = task.dueDate || "";
+        addBtn.innerHTML = '<i class="fas fa-save"></i> <span id="btnText">Update Ice</span>';
+        if(btnSpan) btnSpan.innerText = "Update Ice";
+        formHelper.innerHTML = '<i class="fas fa-ice-cream"></i> EDIT MODE: modify & update.';
+        document.querySelector(".add-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    function cancelEdit() {
+        editingId = null;
+        addBtn.innerHTML = '<i class="fas fa-plus-circle"></i> <span id="btnText">Deploy Task</span>';
+        if(btnSpan) btnSpan.innerText = "Deploy Task";
+        formHelper.innerHTML = '<i class="fas fa-info-circle"></i> Ready — cold storage enabled';
+    }
+    function clearFormManual() {
+        if(!editingId) { titleInp.value = ""; descInp.value = ""; prioritySelect.value = "Medium"; dueInp.value = ""; }
+    }
+    function addOrUpdate() {
+        const title = titleInp.value.trim();
+        if(title === "") { alert("❄️ Mission title required"); return; }
+        const description = descInp.value.trim();
+        const priority = prioritySelect.value;
+        const dueDate = dueInp.value;
+        if(editingId !== null) {
+            const idx = tasks.findIndex(t => t.id === editingId);
+            if(idx !== -1) {
+                tasks[idx] = { ...tasks[idx], title, description, priority, dueDate };
+                saveToLocal(); cancelEdit(); renderStatsAndTable(); clearFormManual();
+            } else { cancelEdit(); addOrUpdate(); }
+        } else {
+            const newTask = {
+                id: Date.now(),
+                title, description, priority, dueDate,
+                completed: false,
+                createdAt: Date.now()
+            };
+            tasks.unshift(newTask);
+            saveToLocal(); renderStatsAndTable(); clearFormManual();
+        }
+    }
+    function clearCompletedMissions() {
+        tasks = tasks.filter(t => !t.completed);
+        if(editingId && !tasks.find(t=> t.id === editingId)) cancelEdit();
+        saveToLocal(); renderStatsAndTable();
+    }
+    function addSampleCold() {
+        const samplePack = [
+            { title: "🧊 POLAR ALERT SYSTEM", description: "Implement frost warning module", priority: "High", dueDate: getFutureDate(1) },
+            { title: "❄️ CRYPTO FREEZE", description: "Cold wallet backup routine", priority: "Medium", dueDate: getFutureDate(2) },
+            { title: "🌨️ UI CRYO OPTIMIZATION", description: "Improve frost animations", priority: "Low", dueDate: getFutureDate(4) },
+            { title: "⚡ ICE BREAKER", description: "Weekly sync with dev team", priority: "Medium", dueDate: getFutureDate(0) }
+        ];
+        for(let s of samplePack) {
+            tasks.push({ id: Date.now()+Math.random()*100000, ...s, completed: false, createdAt: Date.now(), description: s.description });
+        }
+        saveToLocal(); renderStatsAndTable(); if(editingId) cancelEdit();
+    }
+
+    // event binding
+    function bind() {
+        addBtn.addEventListener("click", addOrUpdate);
+        clearCompleted.addEventListener("click", clearCompletedMissions);
+        sampleBtn.addEventListener("click", addSampleCold);
+        searchField.addEventListener("input", (e) => { searchQuery = e.target.value; renderStatsAndTable(); });
+        filterChips.forEach(chip => {
+            chip.addEventListener("click", () => {
+                filterChips.forEach(c => c.classList.remove("active"));
+                chip.classList.add("active");
+                currentFilter = chip.getAttribute("data-filter");
+                renderStatsAndTable();
+            });
+        });
+    }
+    loadTasks();
+    bind();
+    window.addEventListener("storage", (e) => { if(e.key === "cryotasks_db") { loadTasks(); renderStatsAndTable(); } });
+</script>
+</body>
+</html>

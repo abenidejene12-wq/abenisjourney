@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LIFE LESSON • Morning Reminder & Quotes Vault</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* —————— MATURE, GROUNDED AESTHETIC —————— */
+    :root {
+      --bg-deep: #0a0c10;
+      --bg-card: #14181f;
+      --bg-elevated: #1c222b;
+      --border-raw: #2a313c;
+      --text-main: #eef2f8;
+      --text-muted: #8f9eb2;
+      --accent-ember: #d9a13b;
+      --accent-glow: rgba(217, 161, 59, 0.25);
+      --shadow-hard: 0 12px 24px -12px rgba(0, 0, 0, 0.7);
+      --delete-burn: #c9774b;
+      --reminder-bg: #1a1f28;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image: radial-gradient(circle at 30% 20%, rgba(40, 48, 60, 0.3) 0%, #0a0c10 95%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'SF Pro Text', sans-serif;
+      color: var(--text-main);
+      padding: 1.8rem 1.5rem;
+      min-height: 100vh;
+      letter-spacing: -0.01em;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-raw);
+    }
+
+    .title-block h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'Instrument Sans', sans-serif;
+      letter-spacing: -0.02em;
+      background: linear-gradient(125deg, #f5e7c8, var(--accent-ember));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .title-block p {
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .insignia {
+      background: var(--bg-card);
+      border: 1px solid var(--border-raw);
+      padding: 5px 14px;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      font-family: monospace;
+    }
+
+    /* reminder banner (morning quote) */
+    .reminder-banner {
+      background: var(--reminder-bg);
+      border-left: 4px solid var(--accent-ember);
+      border-radius: 20px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow-hard);
+    }
+    .reminder-text {
+      flex: 1;
+    }
+    .reminder-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-ember);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .quote-of-day {
+      font-size: 1rem;
+      font-weight: 500;
+      font-family: 'Instrument Sans', sans-serif;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .reminder-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-small {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-raw);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: monospace;
+      transition: 0.2s;
+      color: var(--text-main);
+    }
+    .btn-small:hover {
+      border-color: var(--accent-ember);
+      color: var(--accent-ember);
+    }
+
+    /* composer */
+    .lesson-composer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-raw);
+      border-radius: 28px;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .composer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.8rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--accent-ember);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .lesson-input {
+      width: 100%;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-raw);
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      font-size: 1rem;
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 500;
+      color: var(--text-main);
+      resize: vertical;
+      transition: 0.2s;
+    }
+
+    .lesson-input:focus {
+      outline: none;
+      border-color: var(--accent-ember);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 1.2rem;
+    }
+
+    .btn {
+      border: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-raw);
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      font-family: 'Instrument Sans', sans-serif;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent-ember);
+      border-color: var(--accent-ember);
+      color: #0a0c10;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(217, 161, 59, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #c48a2c;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-ember);
+      color: var(--accent-ember);
+    }
+
+    /* archive vault */
+    .archive-vault {
+      background: rgba(20, 24, 31, 0.7);
+      border-radius: 28px;
+      padding: 1.4rem 1.2rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(42, 49, 60, 0.6);
+    }
+
+    .vault-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.4rem;
+      padding-left: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: var(--accent-ember);
+      border-left: 3px solid var(--accent-ember);
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+      max-height: 420px;
+      overflow-y: auto;
+      padding: 0.2rem 0.2rem 0.6rem 0.2rem;
+    }
+
+    .lesson-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-raw);
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-ember);
+      background: #1e2530;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .lesson-quote {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      font-weight: 500;
+      font-family: 'Instrument Sans', sans-serif;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .lesson-quote::before {
+      content: "“";
+      font-size: 1.2rem;
+      color: var(--accent-ember);
+      margin-right: 2px;
+    }
+
+    .lesson-quote::after {
+      content: "”";
+      font-size: 1.2rem;
+      color: var(--accent-ember);
+      margin-left: 2px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-raw);
+      padding-top: 8px;
+    }
+
+    .delete-lesson {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 30px;
+    }
+
+    .delete-lesson:hover {
+      color: var(--delete-burn);
+      background: #2d1e17;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.65rem;
+      color: #566573;
+      border-top: 1px solid var(--border-raw);
+      padding-top: 1.3rem;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 1rem; }
+      .reminder-banner { flex-direction: column; align-items: flex-start; }
+    }
+    .lessons-grid::-webkit-scrollbar {
+      width: 4px;
+    }
+    .lessons-grid::-webkit-scrollbar-track {
+      background: var(--border-raw);
+    }
+    .lessons-grid::-webkit-scrollbar-thumb {
+      background: var(--accent-ember);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header-area">
+    <div class="title-block">
+      <h1>LIFE LESSON</h1>
+      <p>morning reminder • your own quotes • daily edge</p>
+    </div>
+    <div class="insignia">⛓️ 21 • no filter</div>
+  </div>
+
+  <!-- MORNING REMINDER SECTION (dynamic daily quote) -->
+  <div id="reminderBanner" class="reminder-banner">
+    <div class="reminder-text">
+      <div class="reminder-label">🌅 MORNING REMINDER · TODAY'S LESSON</div>
+      <div class="quote-of-day" id="dailyQuoteDisplay">— loading your wisdom —</div>
+    </div>
+    <div class="reminder-actions">
+      <button id="refreshReminderBtn" class="btn-small">🔄 SHUFFLE</button>
+      <button id="disableReminderBtn" class="btn-small">🔕 SNOOZE</button>
+    </div>
+  </div>
+
+  <!-- composer -->
+  <div class="lesson-composer">
+    <div class="composer-header">
+      <span>📖 ANCHOR LESSON / QUOTE</span>
+      <span id="charCounter" style="font-family: monospace;">0 / 280</span>
+    </div>
+    <textarea id="lessonInput" class="lesson-input" rows="3" placeholder="e.g. Discipline over motivation. / Pain is a teacher. / You become what you consistently do. … max 280 characters" maxlength="280"></textarea>
+    <div class="actions">
+      <button id="clearBtn" class="btn btn-outline">⌫ clear</button>
+      <button id="saveLessonBtn" class="btn btn-primary">+ SAVE LESSON</button>
+    </div>
+  </div>
+
+  <!-- archive vault -->
+  <div class="archive-vault">
+    <div class="vault-header">
+      <span>⛁ THE COLLECTION — LIFE LESSONS</span>
+      <span style="font-size:0.6rem;">click to edit · delete if outdated</span>
+    </div>
+    <div id="lessonsGrid" class="lessons-grid">
+      <div class="empty-state">⛔ no lessons yet. forge something real.</div>
+    </div>
+  </div>
+  <footer>⚡ local memory · daily reminder quote appears each new day (browser notification sent once/day)</footer>
+</div>
+
+<script>
+  // ========= LIFE LESSON VAULT + DAILY MORNING REMINDER (on new day) =========
+  const STORAGE_KEY = "LIFE_LESSONS_NOTES";
+  const REMINDER_SETTINGS_KEY = "LIFE_REMINDER_PREFS";
+  const LAST_REMINDER_DATE_KEY = "LIFE_LAST_REMINDER_DATE";
+  const REMINDER_ENABLED_KEY = "LIFE_REMINDER_ENABLED";
+  
+  const lessonInput = document.getElementById("lessonInput");
+  const saveBtn = document.getElementById("saveLessonBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const lessonsGrid = document.getElementById("lessonsGrid");
+  const charCounterSpan = document.getElementById("charCounter");
+  const dailyQuoteDisplay = document.getElementById("dailyQuoteDisplay");
+  const refreshReminderBtn = document.getElementById("refreshReminderBtn");
+  const disableReminderBtn = document.getElementById("disableReminderBtn");
+
+  // ---------- DATA HELPERS ----------
+  function getAllLessons() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch(e) { return []; }
+  }
+
+  function saveAllLessons(lessonsArray) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lessonsArray));
+  }
+
+  function updateCharCounter() {
+    const len = lessonInput.value.length;
+    charCounterSpan.innerText = `${len} / 280`;
+    if (len >= 260) charCounterSpan.style.color = "#d9a13b";
+    else charCounterSpan.style.color = "#8f9eb2";
+  }
+
+  // add new lesson
+  function addLesson(text) {
+    if (!text || text.trim() === "") return false;
+    const trimmed = text.trim();
+    const lessons = getAllLessons();
+    const newLesson = {
+      id: Date.now() + "-" + Math.random().toString(36).substr(2, 8),
+      text: trimmed,
+      createdAt: new Date().toISOString()
+    };
+    lessons.unshift(newLesson);
+    saveAllLessons(lessons);
+    renderLessons();
+    updateMorningReminder(); // refresh banner after change
+    return true;
+  }
+
+  function updateLessonById(id, newText) {
+    if (!newText || newText.trim() === "") return false;
+    const lessons = getAllLessons();
+    const index = lessons.findIndex(l => l.id == id);
+    if (index === -1) return false;
+    lessons[index].text = newText.trim();
+    lessons[index].updatedAt = new Date().toISOString();
+    saveAllLessons(lessons);
+    renderLessons();
+    updateMorningReminder();
+    return true;
+  }
+
+  function deleteLessonById(id) {
+    let lessons = getAllLessons();
+    const filtered = lessons.filter(l => l.id != id);
+    if (filtered.length === lessons.length) return false;
+    saveAllLessons(filtered);
+    renderLessons();
+    updateMorningReminder();
+    return true;
+  }
+
+  // ----- DAILY REMINDER LOGIC (random quote + browser notification, once per calendar day)-----
+  function getRandomQuoteFromCollection() {
+    const lessons = getAllLessons();
+    if (lessons.length === 0) return null;
+    const randomIndex = Math.floor(Math.random() * lessons.length);
+    return lessons[randomIndex].text;
+  }
+
+  // Update banner with a random quote (called whenever we need fresh display)
+  function updateMorningReminder() {
+    const randomQuote = getRandomQuoteFromCollection();
+    if (randomQuote) {
+      dailyQuoteDisplay.innerText = `“${randomQuote}”`;
+    } else {
+      dailyQuoteDisplay.innerText = "— add your first life lesson to see morning reminders —";
+    }
+  }
+
+  // Send browser notification with a given quote text
+  function sendBrowserNotification(quoteText) {
+    if (!("Notification" in window)) return;
+    if (Notification.permission === "granted") {
+      new Notification("🌅 LIFE LESSON · Morning Reminder", {
+        body: `“${quoteText}”`,
+        icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9a13b'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z'/%3E%3C/svg%3E",
+        silent: false,
+      });
+    } else if (Notification.permission !== "denied") {
+      Notification.requestPermission().then(perm => {
+        if (perm === "granted") {
+          new Notification("🌅 LIFE LESSON", { body: `“${quoteText}”` });
+        }
+      });
+    }
+  }
+
+  // get today's date string YYYY-MM-DD
+  function getTodayDateStr() {
+    return new Date().toLocaleDateString("en-CA");
+  }
+
+  // check if reminder allowed
+  function isReminderEnabled() {
+    const val = localStorage.getItem(REMINDER_ENABLED_KEY);
+    return val !== "false"; // default true
+  }
+
+  function setReminderEnabled(enabled) {
+    localStorage.setItem(REMINDER_ENABLED_KEY, enabled ? "true" : "false");
+    // update button label
+    if (enabled) disableReminderBtn.innerHTML = "🔕 SNOOZE";
+    else disableReminderBtn.innerHTML = "🔔 ENABLE";
+  }
+
+  // CORE: daily reminder trigger — called on page load + on every date change detection
+  // It checks if today's daily reminder has already been sent (via localStorage date)
+  // If not, picks a fresh random quote, updates banner, sends notification, and stores the date.
+  function triggerDailyReminderIfNeeded(forceResend = false) {
+    if (!isReminderEnabled()) {
+      // still update banner though
+      updateMorningReminder();
+      return false;
+    }
+    const lessons = getAllLessons();
+    if (lessons.length === 0) {
+      updateMorningReminder();
+      return false;
+    }
+    const today = getTodayDateStr();
+    const lastReminderDate = localStorage.getItem(LAST_REMINDER_DATE_KEY);
+    
+    // if today hasn't been notified OR force refresh (manual shuffle)
+    if (lastReminderDate !== today || forceResend) {
+      // get a random quote (maybe different from current banner)
+      const quoteOfDay = getRandomQuoteFromCollection();
+      if (!quoteOfDay) return false;
+      
+      // update display banner
+      dailyQuoteDisplay.innerText = `“${quoteOfDay}”`;
+      
+      // send browser notification only if it's first time today OR forced manual
+      if (lastReminderDate !== today || forceResend) {
+        sendBrowserNotification(quoteOfDay);
+      }
+      
+      // store today's date in localStorage to prevent multiple sends
+      localStorage.setItem(LAST_REMINDER_DATE_KEY, today);
+      return true;
+    } else {
+      // Already notified today — but we still ensure banner shows a quote
+      // We'll keep the banner as it is or set a random quote if it's empty/fallback
+      if (!dailyQuoteDisplay.innerText || dailyQuoteDisplay.innerText.includes("loading")) {
+        updateMorningReminder();
+      }
+      return false;
+    }
+  }
+  
+  // Manual force: shuffle reminder (changes banner + sends notification right away)
+  function forceManualReminder() {
+    const lessons = getAllLessons();
+    if (lessons.length === 0) {
+      alert("No life lessons yet. Add some quotes first.");
+      return;
+    }
+    // Force trigger: bypass today's check & resend (update quote + notif)
+    const freshQuote = getRandomQuoteFromCollection();
+    if (freshQuote) {
+      dailyQuoteDisplay.innerText = `“${freshQuote}”`;
+      sendBrowserNotification(freshQuote);
+      // Also update the stored date to today if not already, but we don't want accidental double? 
+      // But for manual shuffle we can set last date to today to avoid duplicate notif on the same day? 
+      // Actually user clicked shuffle, they expect immediate notif + banner. We'll also store today's date 
+      // to not override until next day, but it's fine: manual shuffle overrides.
+      const today = getTodayDateStr();
+      localStorage.setItem(LAST_REMINDER_DATE_KEY, today);
+    } else {
+      alert("No quotes in vault.");
+    }
+  }
+
+  // Toggle reminder enable/disable
+  function toggleReminderEnable() {
+    const enabled = isReminderEnabled();
+    if (enabled) {
+      setReminderEnabled(false);
+      alert("Morning reminders disabled (no notifications & daily reset). Enable to reactivate.");
+    } else {
+      setReminderEnabled(true);
+      alert("Morning reminders enabled. Tomorrow you'll receive a fresh lesson quote.");
+      // Immediately check if we already missed today's reminder? But better not spam; if today hasn't been triggered,
+      // but since it's enabled now, we can try to send only if not already sent. But not confusing.
+      const today = getTodayDateStr();
+      const lastSent = localStorage.getItem(LAST_REMINDER_DATE_KEY);
+      if (lastSent !== today) {
+        triggerDailyReminderIfNeeded(false);
+      } else {
+        updateMorningReminder();
+      }
+    }
+  }
+
+  // scheduler: check every 15 minutes if the date has changed && if reminder needed
+  let reminderInterval = null;
+  function startDailyDateWatcher() {
+    if (reminderInterval) clearInterval(reminderInterval);
+    reminderInterval = setInterval(() => {
+      if (!isReminderEnabled()) return;
+      const today = getTodayDateStr();
+      const lastReminder = localStorage.getItem(LAST_REMINDER_DATE_KEY);
+      // if date changed, trigger a fresh daily reminder
+      if (lastReminder !== today) {
+        triggerDailyReminderIfNeeded(false);
+      } else {
+        // optional: keep banner consistent but not necessary
+      }
+    }, 15 * 60 * 1000); // every 15 minutes
+  }
+
+  // ---- render all lessons (cards) ----
+  function getTimeAgo(isoString) {
+    if (!isoString) return "recent";
+    const date = new Date(isoString);
+    const now = new Date();
+    const diffSec = Math.floor((now - date) / 1000);
+    if (diffSec < 60) return "just now";
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}m ago`;
+    const diffHour = Math.floor(diffMin / 60);
+    if (diffHour < 24) return `${diffHour}h ago`;
+    return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+
+  function escapeHtml(str) {
+    if (!str) return "";
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  function renderLessons() {
+    const lessons = getAllLessons();
+    if (lessons.length === 0) {
+      lessonsGrid.innerHTML = `<div class="empty-state">⛔ no lessons yet. forge something real.</div>`;
+      return;
+    }
+    const html = lessons.map(lesson => {
+      const displayText = lesson.text.length > 150 ? lesson.text.slice(0, 147) + "..." : lesson.text;
+      const timeLabel = getTimeAgo(lesson.createdAt);
+      return `
+        <div class="lesson-card" data-id="${lesson.id}">
+          <div class="lesson-quote">${escapeHtml(displayText)}</div>
+          <div class="card-meta">
+            <span>🕯️ ${timeLabel}</span>
+            <button class="delete-lesson" data-id="${lesson.id}" title="remove lesson">✕ DELETE</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    lessonsGrid.innerHTML = html;
+
+    // edit on card click
+    document.querySelectorAll('.lesson-card').forEach(card => {
+      const lessonId = card.getAttribute('data-id');
+      card.addEventListener('click', (e) => {
+        if (e.target.classList && e.target.classList.contains('delete-lesson')) return;
+        const all = getAllLessons();
+        const found = all.find(l => l.id == lessonId);
+        if (found) {
+          lessonInput.value = found.text;
+          updateCharCounter();
+          lessonInput.setAttribute('data-editing-id', lessonId);
+          saveBtn.innerHTML = "✎ UPDATE LESSON";
+          lessonInput.focus();
+          document.querySelector('.lesson-composer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+
+    // delete handler
+    document.querySelectorAll('.delete-lesson').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idToDelete = btn.getAttribute('data-id');
+        if (idToDelete && confirm("Permanently erase this life lesson?")) {
+          deleteLessonById(idToDelete);
+          const editingId = lessonInput.getAttribute('data-editing-id');
+          if (editingId === idToDelete) {
+            lessonInput.value = "";
+            updateCharCounter();
+            lessonInput.removeAttribute('data-editing-id');
+            saveBtn.innerHTML = "+ SAVE LESSON";
+          }
+        }
+      });
+    });
+  }
+
+  // save & update logic
+  function handleSave() {
+    const rawValue = lessonInput.value;
+    if (!rawValue || rawValue.trim() === "") {
+      alert("Empty lesson? Write something that matters.");
+      return;
+    }
+    const editingId = lessonInput.getAttribute('data-editing-id');
+    if (editingId) {
+      const success = updateLessonById(editingId, rawValue);
+      if (success) {
+        lessonInput.value = "";
+        updateCharCounter();
+        lessonInput.removeAttribute('data-editing-id');
+        saveBtn.innerHTML = "+ SAVE LESSON";
+        renderLessons();
+        showToast("✓ lesson updated");
+      } else alert("update failed");
+    } else {
+      const success = addLesson(rawValue);
+      if (success) {
+        lessonInput.value = "";
+        updateCharCounter();
+        renderLessons();
+        showToast("✓ new lesson saved");
+      } else alert("cannot save empty");
+    }
+  }
+
+  function clearInput() {
+    if (lessonInput.value.trim() !== "" && confirm("clear current field? unsaved changes lost.")) {
+      lessonInput.value = "";
+      updateCharCounter();
+      lessonInput.removeAttribute('data-editing-id');
+      saveBtn.innerHTML = "+ SAVE LESSON";
+    } else if (lessonInput.value.trim() === "") {
+      lessonInput.value = "";
+      lessonInput.removeAttribute('data-editing-id');
+      saveBtn.innerHTML = "+ SAVE LESSON";
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.createElement('div');
+    toast.innerText = msg;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '24px';
+    toast.style.right = '24px';
+    toast.style.background = '#1e232e';
+    toast.style.border = '1px solid #d9a13b';
+    toast.style.color = '#d9a13b';
+    toast.style.padding = '8px 18px';
+    toast.style.borderRadius = '40px';
+    toast.style.fontSize = '0.8rem';
+    toast.style.fontFamily = 'monospace';
+    toast.style.zIndex = '1000';
+    toast.style.backdropFilter = 'blur(12px)';
+    document.body.appendChild(toast);
+    setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 1800);
+  }
+
+  // hotkeys & init
+  function bindHotkeys() {
+    lessonInput.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        handleSave();
+      }
+      if (e.key === 'Escape' && lessonInput.getAttribute('data-editing-id')) {
+        lessonInput.value = "";
+        updateCharCounter();
+        lessonInput.removeAttribute('data-editing-id');
+        saveBtn.innerHTML = "+ SAVE LESSON";
+        showToast("edit cancelled");
+      }
+    });
+  }
+
+  // Initialize daily reminder UI and core detection
+  function initReminder() {
+    // set initial banner from random quote or fallback
+    updateMorningReminder();
+    
+    // Set correct button label based on enabled state
+    if (!isReminderEnabled()) disableReminderBtn.innerHTML = "🔔 ENABLE";
+    else disableReminderBtn.innerHTML = "🔕 SNOOZE";
+    
+    // On page load, try to trigger daily reminder if it's a new day (once per day)
+    triggerDailyReminderIfNeeded(false);
+    
+    // Start background watcher for date changes
+    startDailyDateWatcher();
+    
+    // event listeners for buttons
+    refreshReminderBtn.addEventListener('click', () => {
+      forceManualReminder();
+    });
+    disableReminderBtn.addEventListener('click', toggleReminderEnable);
+  }
+
+  function init() {
+    renderLessons();
+    updateCharCounter();
+    initReminder();
+    lessonInput.addEventListener('input', updateCharCounter);
+    saveBtn.addEventListener('click', handleSave);
+    clearBtn.addEventListener('click', clearInput);
+    bindHotkeys();
+    // polite request for notification permissions after small delay
+    if ("Notification" in window && Notification.permission === "default") {
+      setTimeout(() => {
+        Notification.requestPermission();
+      }, 2000);
+    }
+  }
+  init();
+</script>
+</body>
+</html>

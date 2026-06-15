@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Elias | Modern Portfolio</title>
+  <!-- Google Fonts + smooth modern reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafc;
+      color: #111827;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e5e7eb;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9ca3af;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* header / navigation */
+    header {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      transition: 0.2s;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1f2937;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #3b82f6;
+    }
+    .btn-outline {
+      border: 1px solid #3b82f6;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #3b82f6;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: #3b82f6;
+      color: white;
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 80px 0 60px;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .hero-content {
+      flex: 1;
+      min-width: 260px;
+    }
+    .hero-badge {
+      background: #e0e7ff;
+      color: #1e40af;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #111827, #3b82f6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4b5563;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(59,130,246,0.2);
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #d1d5db;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: #3b82f6;
+      background: #f3f4f6;
+    }
+    .hero-image {
+      flex: 0.8;
+      background: linear-gradient(145deg, #eef2ff, #ffffff);
+      border-radius: 40px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+    }
+    .avatar-icon {
+      font-size: 10rem;
+      color: #3b82f6;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.1));
+    }
+
+    /* section headings */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      letter-spacing: -0.01em;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #a78bfa);
+      border-radius: 4px;
+    }
+
+    /* skills cards */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .skill-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 24px;
+      text-align: center;
+      flex: 1 1 160px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      transition: 0.25s ease;
+      border: 1px solid #f0f2f5;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: #cbd5e1;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+    }
+    .skill-card i {
+      font-size: 2.8rem;
+      color: #3b82f6;
+      margin-bottom: 18px;
+    }
+    .skill-card h3 {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    /* projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+      margin: 32px 0 20px;
+    }
+    .project-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: 0.25s;
+      border: 1px solid #edf2f7;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    }
+    .project-card:hover {
+      transform: scale(1.02);
+      border-color: #cbd5e1;
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+    }
+    .project-img {
+      background: linear-gradient(145deg, #d9e6ff, #ffffff);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 3rem;
+      color: #2563eb;
+    }
+    .project-info {
+      padding: 24px;
+    }
+    .project-info h3 {
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+    .project-info p {
+      color: #4b5563;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .project-tags {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .project-tags span {
+      background: #f3f4f6;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .project-link {
+      font-weight: 600;
+      color: #3b82f6;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* contact & footer */
+    .contact-section {
+      background: #ffffff;
+      border-radius: 48px;
+      margin: 60px 0 40px;
+      padding: 52px 40px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+    .contact-left h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .contact-left p {
+      color: #4b5563;
+      max-width: 320px;
+    }
+    .contact-form {
+      flex: 1;
+      min-width: 260px;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .input-group input, .input-group textarea {
+      padding: 14px 20px;
+      border-radius: 32px;
+      border: 1px solid #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+      background: #fefefe;
+    }
+    .input-group input:focus, .input-group textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    }
+    .submit-btn {
+      background: #111827;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      width: fit-content;
+    }
+    .submit-btn:hover {
+      background: #3b82f6;
+    }
+    footer {
+      border-top: 1px solid #e5e7eb;
+      padding: 32px 0;
+      text-align: center;
+      margin-top: 40px;
+      color: #6b7280;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 20px;
+    }
+    .social-links a {
+      color: #4b5563;
+      font-size: 1.4rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      color: #3b82f6;
+      transform: translateY(-3px);
+    }
+    @media (max-width: 760px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .nav-links {
+        gap: 18px;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav-bar">
+        <div class="logo">ELIAS.DEV</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="btn-outline" id="resumeBtn">Resume</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / home section -->
+    <section id="home">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-code"></i>  BUILDING THE FUTURE</div>
+            <h1>Crafting digital<br>experiences with code</h1>
+            <p>Hi, I'm Elias — front-end architect & creative developer. I turn ideas into fast, modern, and responsive web applications.</p>
+            <div class="btn-group">
+              <button class="btn-primary" id="exploreWorkBtn"><i class="fas fa-arrow-down"></i> Explore my work</button>
+              <button class="btn-secondary" id="contactBtn"><i class="fas fa-comment"></i> Let's talk</button>
+            </div>
+          </div>
+          <div class="hero-image">
+            <i class="fas fa-laptop-code avatar-icon"></i>
+            <p style="margin-top: 12px; font-weight:500;">✨ 3+ years of creative engineering</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- skills section -->
+    <section id="skills">
+      <div class="container" style="margin: 60px 0 40px;">
+        <h2 class="section-title">Tech arsenal & tools</h2>
+        <div class="skills-grid">
+          <div class="skill-card"><i class="fab fa-react"></i><h3>React</h3><p>Hooks, Context, Next.js</p></div>
+          <div class="skill-card"><i class="fab fa-js"></i><h3>JavaScript</h3><p>ES6+, TypeScript</p></div>
+          <div class="skill-card"><i class="fab fa-python"></i><h3>Python</h3><p>FastAPI, automation</p></div>
+          <div class="skill-card"><i class="fab fa-figma"></i><h3>Figma</h3><p>UI/UX, prototyping</p></div>
+          <div class="skill-card"><i class="fas fa-database"></i><h3>SQL + NoSQL</h3><p>PostgreSQL, MongoDB</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- projects section -->
+    <section id="projects">
+      <div class="container" style="margin: 60px 0 20px;">
+        <h2 class="section-title">Featured projects</h2>
+        <div class="projects-grid" id="projectsGrid">
+          <!-- dynamic projects injected via JS but also static fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- contact section -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-section">
+          <div class="contact-flex">
+            <div class="contact-left">
+              <h2>Let’s create <br>something great</h2>
+              <p>Have a project in mind? Reach out, and I’ll get back within 24h.</p>
+              <div style="margin-top: 28px;">
+                <p><i class="fas fa-envelope" style="color:#3b82f6; margin-right: 8px;"></i> hello@elias.dev</p>
+                <p><i class="fas fa-map-marker-alt" style="color:#3b82f6; margin-right: 8px;"></i> Berlin / remote</p>
+              </div>
+            </div>
+            <div class="contact-form">
+              <form id="contactForm" action="#" method="post">
+                <div class="input-group">
+                  <input type="text" placeholder="Your name" id="nameInput" required>
+                  <input type="email" placeholder="Email address" id="emailInput" required>
+                  <textarea rows="3" placeholder="Tell me about your idea..." id="messageInput" required></textarea>
+                  <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send message</button>
+                </div>
+                <div id="formFeedback" style="margin-top: 14px; font-size: 0.85rem;"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <p>© 2026 Elias Dev — built with <i class="fas fa-heart" style="color:#ef4444;"></i> and modern web standards</p>
+    </div>
+  </footer>
+
+  <script>
+    // Projects data (rich & interactive)
+    const projectsData = [
+      {
+        title: "Nebula Finance",
+        desc: "AI-driven personal finance dashboard with real-time analytics and predictive insights.",
+        icon: "fas fa-chart-line",
+        tags: ["React", "D3.js", "FastAPI"],
+        link: "#"
+      },
+      {
+        title: "Artifact Studio",
+        desc: "Creative portfolio builder for artists, featuring drag & drop and 3D interactive elements.",
+        icon: "fas fa-palette",
+        tags: ["Three.js", "GSAP", "Vue"],
+        link: "#"
+      },
+      {
+        title: "TaskFlow OS",
+        desc: "Minimalist productivity suite with Kanban, time tracking, and collaboration tools.",
+        icon: "fas fa-tasks",
+        tags: ["Next.js", "Tailwind", "Node.js"],
+        link: "#"
+      }
+    ];
+
+    function buildProjects() {
+      const container = document.getElementById('projectsGrid');
+      if (!container) return;
+      container.innerHTML = '';
+      projectsData.forEach(project => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+          <div class="project-img"><i class="${project.icon}" style="font-size: 3.2rem;"></i></div>
+          <div class="project-info">
+            <h3>${project.title}</h3>
+            <p>${project.desc}</p>
+            <div class="project-tags">
+              ${project.tags.map(tag => `<span>${tag}</span>`).join('')}
+            </div>
+            <a href="${project.link}" class="project-link" target="_blank">Live preview <i class="fas fa-arrow-right"></i></a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Smooth scroll and buttons
+    function initInteractions() {
+      // explore work button -> scroll to projects
+      const exploreBtn = document.getElementById('exploreWorkBtn');
+      if (exploreBtn) {
+        exploreBtn.addEventListener('click', () => {
+          document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      const contactBtn = document.getElementById('contactBtn');
+      if (contactBtn) {
+        contactBtn.addEventListener('click', () => {
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      // resume button simple alert (but fun interaction)
+      const resume = document.getElementById('resumeBtn');
+      if (resume) {
+        resume.addEventListener('click', () => {
+          alert("📄 Resume: elias_resume_2026.pdf (demo) — Contact me for the full version!");
+        });
+      }
+
+      // nav links smooth
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Contact form handling with local storage-like simulation (no backend)
+    const contactForm = document.getElementById('contactForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('nameInput')?.value.trim();
+        const email = document.getElementById('emailInput')?.value.trim();
+        const message = document.getElementById('messageInput')?.value.trim();
+        
+        if (!name || !email || !message) {
+          feedbackDiv.innerHTML = '<span style="color:#dc2626;">❌ Please fill all fields.</span>';
+          return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+          feedbackDiv.innerHTML = '<span style="color:#dc2626;">❌ Provide a valid email address.</span>';
+          return;
+        }
+        // simulated success
+        feedbackDiv.innerHTML = '<span style="color:#10b981;">✨ Thanks ' + name + '! I\'ll reach out soon.</span>';
+        contactForm.reset();
+        setTimeout(() => {
+          feedbackDiv.innerHTML = '';
+        }, 4000);
+      });
+    }
+
+    // Optional: parallax / visitor effects: dynamic year
+    function setFooterYear() {
+      const footerPara = document.querySelector('footer p');
+      if (footerPara) {
+        const currentYear = new Date().getFullYear();
+        footerPara.innerHTML = footerPara.innerHTML.replace('2026', currentYear);
+      }
+    }
+
+    // Added a little console greeting for fun - developer friendly
+    function consoleGreeting() {
+      console.log("%c✨ Welcome to Elias Dev Portfolio — fully responsive & interactive ✨", "color: #3b82f6; font-size: 16px; font-weight: bold;");
+      console.log("💻 Built with HTML, CSS, JS — smooth scroll, dynamic projects, contact simulation.");
+    }
+
+    // make projects grid dynamic + set active hash on load
+    window.addEventListener('DOMContentLoaded', () => {
+      buildProjects();
+      initInteractions();
+      setFooterYear();
+      consoleGreeting();
+
+      // if URL hash exists and element present, smooth scroll
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) {
+          setTimeout(() => {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }, 100);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

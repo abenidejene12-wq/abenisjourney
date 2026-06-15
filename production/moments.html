@@ -1,0 +1,944 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Moments & Co. | Cozy Brown Photography Studio</title>
+  <!-- Google Fonts: elegant serif + clean sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+        
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color:  rgb(145, 140, 134);
+      color: #16110d;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .logo, .hero-title, .section-title, .stat-number {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ----- cozy brown navigation ----- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 32px;
+      flex-wrap: wrap;
+      background: #FDF7F0;
+      border-bottom: 1px solid #EADBC5;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      background-color: rgba(253, 247, 240, 0.96);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #664632;
+    }
+    .logo span {
+      font-weight: 300;
+      color: #B97F51;
+      font-style: italic;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #4A3424;
+      transition: color 0.2s;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #15120f;
+      border-bottom: 2px solid #B97F51;
+    }
+    .menu-icon {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #5C3E2B;
+    }
+
+    /* buttons warm earthy */
+    .btn-primary {
+      background: #6c4123;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 40px;
+      font-family: inherit;
+      box-shadow: 0 4px 10px rgba(90, 55, 35, 0.1);
+    }
+    .btn-primary:hover {
+      background: #3b3430;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(90, 55, 35, 0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #7A4C2C;
+      color: #7A4C2C;
+      padding: 10px 26px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      border-radius: 40px;
+    }
+    .btn-outline:hover {
+      background: #7A4C2C;
+      color: white;
+    }
+
+    /* ----- hero section (home) ----- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 48px;
+      padding: 60px 32px 80px;
+      background: linear-gradient(135deg, #f2e8d9 0%, #816f5d 100%);
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-title {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      font-weight: 600;
+      color: #3F2A1C;
+    }
+    .hero-title i {
+      font-style: normal;
+      color: #f57309;
+      border-bottom: 3px solid #c5905f;
+      display: inline-block;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #4f3626;
+      margin-bottom: 32px;
+      max-width: 90%;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 32px;
+    }
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #7A4C2C;
+    }
+    .hero-img {
+      flex: 1;
+      background: url('https://placehold.co/600x500/E9D8C4/9B6B46?text=Cozy+Storytelling') center/cover no-repeat;
+      min-height: 400px;
+      border-radius: 32px;
+      box-shadow: 0 25px 40px -15px rgba(69, 54, 39, 0.25);
+      border: 1px solid #EAD1B8;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      color: #3F2A1C;
+      text-align: center;
+    }
+    .section-sub {
+      max-width: 640px;
+      margin: 0 auto 48px;
+      color: #cbaa90;
+      text-align: center;
+    }
+
+    /* preview on homepage */
+    .preview-services {
+      padding: 80px 32px;
+      background: linear-gradient(60deg, rgb(232, 198, 166),rgb(119, 85, 46)) #fff4e7;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .preview-card {
+      background: #f9f6f3;
+      border-radius: 28px;
+      padding: 32px 20px;
+      text-align: center;
+      transition: 0.25s ease;
+      border: 1px solid #98724a;
+    }
+    .preview-card:hover {
+      transform: translateY(-6px);
+      border-color: #ed6083;
+      background: #f9f6f3;
+    }
+    .preview-card i {
+      font-size: 2.5rem;
+      color: #a96f40;
+      margin-bottom: 16px;
+    }
+    .preview-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      color: #5C3E2B;
+    }
+
+    /* services grid (full page) */
+    .services-page, .studio-page, .team-page, .contact-page {
+      padding: 80px 32px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: #f9f6f3;
+      border-radius: 28px;
+      padding: 32px 20px;
+      text-align: center;
+      transition: 0.25s ease;
+      border: 1px solid #98724a;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: #ed6083;
+      box-shadow: 0 20px 30px -10px rgba(90, 60, 35, 0.15);
+    }
+    .service-card i {
+      font-size: 2.6rem;
+      color: #B97F51;
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      color: #5C3E2B;
+    }
+    .service-card p {
+      color: #6E5340;
+    }
+
+    /* studio story & values */
+    .studio-story {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto 64px;
+    }
+    .studio-story-text {
+      flex: 1;
+      text-align: left;
+    }
+    .studio-story-img {
+      flex: 1;
+      background: #E6D5C2;
+      border-radius: 32px;
+      min-height: 360px;
+      background-image: url('https://placehold.co/550x500/DEC9B2/7A4C2C?text=Ethiopian+Heritage');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 4px 4px 0 #e7d5c3, burlywood;
+     
+    }
+    .studio-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    .value-card {
+      background: #f9f6f3;
+      border-radius: 28px;
+      padding: 32px;
+      width: 240px;
+      text-align: center;
+      border: 1px solid #98724a;
+    }
+    .value-card i {
+      font-size: 2rem;
+      color: #9d6c44;
+      margin-bottom: 16px;
+    }
+
+    /* team grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .team-member-card {
+      text-align: center;
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 20px;
+      transition: 0.2s;
+    }
+    .member-photo {
+      width: 160px;
+      height: 160px;
+      background: #E2CFBC;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 12px 22px rgba(80, 50, 30, 0.1);
+      border: 3px solid #FFF3E8;
+    }
+    .team-member-card h3 {
+      font-size: 1.5rem;
+      color: #4B3322;
+    }
+
+    /* contact form + map */
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .contact-details {
+      flex: 1;
+      text-align: left;
+    }
+    .contact-details p {
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .map-placeholder {
+      background: #f5ebdf;
+      border-radius: 28px;
+      padding: 40px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .contact-form {
+      flex: 1.2;
+      background: #FFFCF7;
+      padding: 32px;
+      border-radius: 32px;
+      border: 1px solid #98724a;
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 28px;
+      border: 1px solid #c59969;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #B97F51;
+    }
+
+    /* newsletter / cozy cta */
+    .newsletter {
+      background: #4F3624;
+      color: #FEF2E6;
+      padding: 70px 32px;
+      text-align: center;
+      border-radius: 48px;
+      margin: 40px 32px;
+      box-shadow: 0 20px 30px -10px rgba(60, 40, 20, 0.3);
+    }
+    .newsletter h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      color: #FBEAD9;
+    }
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 2;
+      padding: 14px 20px;
+      border-radius: 60px;
+      border: none;
+      font-size: 1rem;
+      background: #FFF8F0;
+    }
+    .newsletter-form button {
+      background: #C68954;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .newsletter-form button:hover {
+      background: #E1A26C;
+    }
+
+    /* footer earthy */
+    footer {
+      background: #2F241D;
+      color: #E9DBCF;
+      padding: 48px 32px 32px;
+      margin-top: 60px;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+    .footer-info h3 {
+      color: #F5E2D1;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+    .footer-info p {
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-info i {
+      color: #C09A72;
+    }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #4F3A2B;
+      padding-top: 32px;
+      font-size: 0.8rem;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .navbar {
+        padding: 18px 24px;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        padding: 1rem 0;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .menu-icon {
+        display: block;
+      }
+      .hero-title {
+        font-size: 2.4rem;
+      }
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .container {
+        padding: 0 20px;
+      }
+    }
+
+    /* ----- INTERACTIVE UI ADDITIONS (smooth, no lag) ----- */
+    /* hover lift effect for cards */
+    .preview-card, .service-card, .value-card, .team-member-card {
+      will-change: transform;
+    }
+    /* simple pulse animation for newsletter button */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .newsletter-form button {
+      transition: all 0.2s ease;
+    }
+    .newsletter-form button:active {
+      transform: scale(0.98);
+    }
+    /* stat counter hover effect */
+    .stat-item {
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+    .stat-item:active {
+      transform: scale(0.98);
+    }
+    /* simple toast notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #2F241D;
+      color: #FEF2E6;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      white-space: nowrap;
+      pointer-events: none;
+      font-weight: 500;
+    }
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    /* focus ring for inputs */
+    input:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(185, 127, 81, 0.3);
+    }
+    /* button click ripple effect */
+    .btn-primary, .newsletter-form button {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.4);
+      transform: scale(0);
+      animation: rippleAnim 0.5s linear;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- toast container -->
+  <div id="toastMessage" class="toast-msg"></div>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar">
+    <div class="logo">Elegant <span>Studios</span></div>
+    <div class="menu-icon" id="menuToggle">
+      <i class="fas fa-mug-hot"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-page="home" class="nav-link-item active">Home</a></li>
+      <li><a href="#" data-page="services" class="nav-link-item">Services</a></li>
+      <li><a href="#" data-page="studio" class="nav-link-item">Studio</a></li>
+      <li><a href="#" data-page="team" class="nav-link-item">Team</a></li>
+      <li><a href="#" data-page="contact" class="nav-link-item">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="app-root">
+    <!-- dynamic content will be injected here -->
+  </main>
+
+  <footer id="global-footer">
+    <div class="footer-grid container">
+      <div class="footer-info">
+        <h3>Elegant Studios</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Bole ABENI Mall, Addis Ababa, Ethiopia</p>
+        <p><i class="fas fa-phone-alt"></i> +251 974111515</p>
+        <p><i class="fas fa-envelope"></i> abenidejene12@gmail.com</p>
+      </div>
+      <div class="footer-info">
+        <h3>Office hours</h3>
+        <p>Mon – Sat: 9AM – 7PM<br>Sun: by appointment only</p>
+        <div style="margin-top: 16px;">
+          <i class="fab fa-instagram" style="font-size: 1.5rem; margin-right: 15px; cursor:pointer;"></i>
+          <i class="fab fa-facebook" style="font-size: 1.5rem; margin-right: 15px; cursor:pointer;"></i>
+          <i class="fab fa-pinterest" style="font-size: 1.5rem; cursor:pointer;"></i>
+        </div>
+      </div>
+    </div>
+    <div class="copyright container">
+      <p>© 2025 Elegant Studios — Warm genuine stories, Ethiopian heart. All memories preserved with love.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- INTERACTIVE UI FUNCTIONS (lightweight) ----------
+    function showMessage(text, duration = 2000) {
+      const toast = document.getElementById('toastMessage');
+      toast.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, duration);
+    }
+
+    // ripple effect for buttons
+    function addRipple(event, element) {
+      const rect = element.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      ripple.classList.add('ripple');
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+      element.style.position = 'relative';
+      element.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 500);
+    }
+
+    // attach interactive events to dynamic elements
+    function attachInteractions() {
+      // all buttons with ripple
+      document.querySelectorAll('.btn-primary, .newsletter-form button').forEach(btn => {
+        btn.removeEventListener('click', rippleHandler);
+        btn.addEventListener('click', rippleHandler);
+      });
+      
+      // stat items click feedback
+      document.querySelectorAll('.stat-item').forEach(stat => {
+        stat.removeEventListener('click', statClickHandler);
+        stat.addEventListener('click', statClickHandler);
+      });
+      
+      // preview cards click feedback (home page)
+      document.querySelectorAll('.preview-card').forEach(card => {
+        card.removeEventListener('click', cardClickHandler);
+        card.addEventListener('click', cardClickHandler);
+      });
+      
+      // service cards click feedback (services page)
+      document.querySelectorAll('.service-card').forEach(card => {
+        card.removeEventListener('click', cardClickHandler);
+        card.addEventListener('click', cardClickHandler);
+      });
+      
+      // team member cards click
+      document.querySelectorAll('.team-member-card').forEach(card => {
+        card.removeEventListener('click', teamClickHandler);
+        card.addEventListener('click', teamClickHandler);
+      });
+      
+      // newsletter subscribe buttons
+      const subBtn1 = document.getElementById('subscribeBtn');
+      if (subBtn1) {
+        subBtn1.removeEventListener('click', subscribeHandler);
+        subBtn1.addEventListener('click', subscribeHandler);
+      }
+      const subBtn2 = document.querySelector('.subNewsBtn');
+      if (subBtn2) {
+        subBtn2.removeEventListener('click', subscribeHandler2);
+        subBtn2.addEventListener('click', subscribeHandler2);
+      }
+      
+      // contact form
+      const contactForm = document.getElementById('contactFormElement');
+      if (contactForm) {
+        contactForm.removeEventListener('submit', formSubmitHandler);
+        contactForm.addEventListener('submit', formSubmitHandler);
+      }
+      
+      // home book button
+      const bookBtn = document.getElementById('homeBookBtn');
+      if (bookBtn) {
+        bookBtn.removeEventListener('click', bookHandler);
+        bookBtn.addEventListener('click', bookHandler);
+      }
+      
+      // social icons
+      document.querySelectorAll('.footer-info .fab').forEach(icon => {
+        icon.removeEventListener('click', socialHandler);
+        icon.addEventListener('click', socialHandler);
+      });
+    }
+    
+    function rippleHandler(e) {
+      addRipple(e, this);
+    }
+    
+    function statClickHandler(e) {
+      const statDiv = this.querySelector('h3');
+      if (statDiv) {
+        showMessage(`✨ ${statDiv.innerText} amazing moments captured!`, 1500);
+      } else {
+        showMessage(`📸 Explore our work!`, 1200);
+      }
+    }
+    
+    function cardClickHandler(e) {
+      const title = this.querySelector('h3');
+      if (title) {
+        showMessage(`❤️ ${title.innerText} — let's create magic together!`, 1500);
+      }
+    }
+    
+    function teamClickHandler(e) {
+      const name = this.querySelector('h3');
+      if (name) {
+        showMessage(`📷 Meet ${name.innerText} — ready to capture your story!`, 1800);
+      }
+    }
+    
+    function subscribeHandler(e) {
+      const emailInput = document.getElementById('newsEmail');
+      if (emailInput && emailInput.value.trim()) {
+        if (emailInput.value.trim().includes('@')) {
+          showMessage(`☕ Thanks ${emailInput.value.trim()}! You're now subscribed.`, 2000);
+          emailInput.value = '';
+        } else {
+          showMessage(`📧 Please enter a valid email address.`, 1500);
+        }
+      } else {
+        showMessage(`✨ Enter your email to receive cozy updates!`, 1500);
+      }
+    }
+    
+    function subscribeHandler2(e) {
+      const emailField = document.getElementById('newsEmail2');
+      if (emailField && emailField.value.trim()) {
+        if (emailField.value.trim().includes('@')) {
+          showMessage(`🎉 Subscribed! Warm stories coming your way.`, 2000);
+          emailField.value = '';
+        } else {
+          showMessage(`📧 Valid email please ☕`, 1500);
+        }
+      } else {
+        showMessage(`💌 Don't miss out — join our newsletter!`, 1500);
+      }
+    }
+    
+    function formSubmitHandler(e) {
+      e.preventDefault();
+      showMessage(`✨ Thank you! We'll reply within 24 hours. ☕`, 2500);
+      this.reset();
+    }
+    
+    function bookHandler(e) {
+      showMessage(`📅 Let's plan your session! Redirecting to contact...`, 1500);
+      setTimeout(() => {
+        renderPage('contact');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 300);
+    }
+    
+    function socialHandler(e) {
+      const icon = this;
+      let platform = '';
+      if (icon.classList.contains('fa-instagram')) platform = 'Instagram';
+      else if (icon.classList.contains('fa-facebook')) platform = 'Facebook';
+      else if (icon.classList.contains('fa-pinterest')) platform = 'Pinterest';
+      showMessage(`🔗 Follow us on ${platform} for daily inspiration!`, 1500);
+    }
+    
+    // ----- page data (content for each section) -----
+    const pages = {
+      home: `
+        <section class="hero">
+          <div class="hero-content">
+            <h1 class="hero-title">Warmth & <i>timeless</i><br>Filled with love</h1>
+            <p>Cozy brown hues, genuine laughter, and heartfelt storytelling. Based in Addis Ababa, we turn your love into art — one frame at a time.</p>
+            <button class="btn-primary" id="homeBookBtn">Book a session →</button>
+            <div class="hero-stats">
+              <div class="stat-item"><h3>3+</h3><span>Years of warmth</span></div>
+              <div class="stat-item"><h3>78+</h3><span>Weddings</span></div>
+              <div class="stat-item"><h3>230+</h3><span>Families</span></div>
+            </div>
+          </div>
+          <div class="hero-img"></div>
+        </section>
+        <section class="preview-services">
+          <div class="container">
+            <h2 class="section-title">Signature moments</h2>
+            <div class="preview-grid">
+              <div class="preview-card"><i class="fas fa-ring"></i><h3>Wedding</h3><p>Timeless elegance</p></div>
+              <div class="preview-card"><i class="fas fa-baby-carriage"></i><h3>Maternity</h3><p>Soft & intimate</p></div>
+              <div class="preview-card"><i class="fas fa-child"></i><h3>Family</h3><p>Warm & joyful</p></div>
+            </div>
+          </div>
+        </section>
+        <div class="newsletter">
+          <h2>Stay updated with cozy frames & stories</h2>
+          <p>Join our community — exclusive warm-toned edits, studio news, and early access to new portfolios.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address" id="newsEmail">
+            <button id="subscribeBtn">Subscribe →</button>
+          </div>
+        </div>
+      `,
+      services: `
+        <section class="services-page">
+          <div class="container">
+            <h2 class="section-title">Our Aesthetic signature services</h2>
+            <p class="section-sub">Wrapped in earthy tones, each session becomes a timeless memory.</p>
+            <div class="services-grid">
+              <div class="service-card"><i class="fas fa-ring"></i><h3>Pre Wedding</h3><p>Golden hour, natural chemistry, dreamy beginnings.</p></div>
+              <div class="service-card"><i class="fas fa-heart"></i><h3>Wedding</h3><p>Rich emotional storytelling with vintage brown aesthetic.</p></div>
+              <div class="service-card"><i class="fas fa-baby-carriage"></i><h3>Maternity</h3><p>Soft, intimate portraits celebrating motherhood.</p></div>
+              <div class="service-card"><i class="fas fa-child"></i><h3>Kids & Family</h3><p>Pure joy, cinnamon smiles — heirloom images.</p></div>
+              <div class="service-card"><i class="fas fa-church"></i><h3>Teklil & Kurban</h3><p>Aesthetical church, cultural celebrations.</p></div>
+            </div>
+          </div>
+        </section>
+        <div class="newsletter">
+          <h2>Let’s capture your story</h2>
+          <p>Sign up to receive exclusive offers and arsthetic inspiration.</p>
+          <div class="newsletter-form"><input type="email" placeholder="Your email" id="newsEmail2"><button class="subNewsBtn">Subscribe →</button></div>
+        </div>
+      `,
+      studio: `
+        <section class="studio-page">
+          <div class="container">
+            <h2 class="section-title">Abeni & Elegance</h2>
+            <div class="studio-story">
+              <div class="studio-story-text">
+                <p style="font-size:1.2rem; margin-bottom:20px;">Established in Addis Ababa in 2015, our collective blends rich Ethiopian warmth with contemporary artistry. We don’t just snap photos — we wrap your memories in cozy brown hues and genuine emotion, making each image feel like a cup of spiced tea on a rainy afternoon.</p>
+                <p>Our mission: deliver visual treasures that feel like poetry and heritage. With every click, we honor your journey with elegance, authenticity, and a touch of caramel glow. Recognized across Ethiopia and beyond for our timeless aesthetic.</p>
+                <div style="display:flex; gap: 40px; margin-top: 32px;"><div><span style="font-size:2rem; font-weight:700; color:#B97F51;">3+</span><br> awards</div><div><span style="font-size:2rem; font-weight:700; color:#B97F51;">78k+</span><br> weddings</div></div>
+              </div>
+              <div class="studio-story-img"></div>
+            </div>
+            <div class="studio-values">
+              <div class="value-card"><i class="fas fa-camera"></i><h3>Artistry</h3><p>Every frame painted with light & warmth.</p></div>
+              <div class="value-card"><i class="fas fa-heart"></i><h3>Authenticity</h3><p>Real emotions, candid storytelling.</p></div>
+              <div class="value-card"><i class="fas fa-mug-hot"></i><h3>Elegance in motion </h3><p>Cozy aesthetic, Ethiopian heart.</p></div>
+            </div>
+          </div>
+        </section>
+      `,
+      team: `
+        <section class="team-page">
+          <div class="container">
+            <h2 class="section-title">Meet the faces behind the lens</h2>
+            <p class="section-sub">Creative souls, warm hearts — your memory keepers with an artistic brown vibe.</p>
+            <div class="team-grid">
+              <div class="team-member-card"><div class="member-photo" style="background-image: url('https://placehold.co/200x200/D6C0A8/8B5A3C?text=Abeni');"></div><h3>Abenezer dejene</h3><p>Lead Photographer</p><p style="color:#7A4C2C;">3+ years of storytelling</p></div>
+              <div class="team-member-card"><div class="member-photo" style="background-image: url('https://placehold.co/200x200/C9B094/6E4B32?text=Kira');"></div><h3>Kirubel G.</h3><p>Creative Director</p><p style="color:#7A4C2C;">Vision & aesthetics</p></div>
+              <div class="team-member-card"><div class="member-photo" style="background-image: url('https://placehold.co/200x200/E0CAAD/855A38?text=Hawi');"></div><h3>Hawi K.</h3><p>Wedding Storyteller</p><p style="color:#7A4C2C;">Emotion specialist</p></div>
+              <div class="team-member-card"><div class="member-photo" style="background-image: url('https://placehold.co/200x200/D1B698/7A5336?text=Dani');"></div><h3>Daniel M.</h3><p>Film & Video</p><p style="color:#7A4C2C;">Cinematic soul</p></div>
+            </div>
+          </div>
+        </section>
+      `,
+      contact: `
+        <section class="contact-page">
+          <div class="container">
+            <h2 class="section-title">Let’s craft your story</h2>
+            <div class="contact-wrapper">
+              <div class="contact-details">
+                <h3 style="color:#5C3E2B; margin-bottom:20px;">Find us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Bole Abeni Mall, Addis Ababa, Ethiopia</p>
+                <p><i class="fas fa-phone-alt"></i> +251 974111515</p>
+                <p><i class="fas fa-envelope"></i> abenidejene12@gmail.com</p>
+                <div class="map-placeholder"><i class="fas fa-map" style="font-size: 3rem; color:#7A4C2C;"></i><p>📍 Aesthetical studio waiting for you</p></div>
+              </div>
+              <div class="contact-form">
+                <form id="contactFormElement">
+                  <div class="form-group"><input type="text" placeholder="Your name" required></div>
+                  <div class="form-group"><input type="email" placeholder="Email address" required></div>
+                  <div class="form-group"><input type="text" placeholder="Event date (if any)"></div>
+                  <div class="form-group"><textarea rows="4" placeholder="Tell us about your vision..."></textarea></div>
+                  <button type="submit" class="btn-primary">Send warm message ☕</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      `
+    };
+
+    let currentPage = "home";
+    const appRoot = document.getElementById("app-root");
+
+    function renderPage(pageId) {
+      if (!pages[pageId]) return;
+      appRoot.innerHTML = pages[pageId];
+      currentPage = pageId;
+      document.querySelectorAll('.nav-link-item').forEach(link => {
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+      attachInteractions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // navigation click handling
+    document.querySelectorAll('.nav-link-item').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = link.getAttribute('data-page');
+        if (page) {
+          renderPage(page);
+          const nav = document.getElementById('navLinks');
+          if (nav.classList.contains('show')) nav.classList.remove('show');
+        }
+      });
+    });
+
+    // mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinksEl = document.getElementById('navLinks');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        navLinksEl.classList.toggle('show');
+      });
+    }
+
+    // initial render
+    renderPage('home');
+    
+    // welcome message on load
+    setTimeout(() => {
+      showMessage('✨ Welcome to Elegant Studios — where every moment becomes art!', 2500);
+    }, 500);
+  </script>
+</body>
+</html>

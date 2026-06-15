@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>✦ AURUM CHRONICLES | THE REFINED FORGE ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:opsz,wght@14..32,200;14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* LUXURY REFINED PALETTE – Deep obsidian, brushed gold, velvet textures */
+:root {
+    --obsidian-bg: #0B0B10;
+    --onyx-surface: #14141E;
+    --ebony-card: #1A1A24CC;
+    --gold-primary: #D4AF37;
+    --gold-soft: #F3E5AB;
+    --gold-glow: rgba(212, 175, 55, 0.4);
+    --bronze-accent: #CD7F32;
+    --champagne: #F7E7C8;
+    --shadow-luxury: 0 25px 40px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(212,175,55,0.1);
+    --shadow-card: 0 20px 35px -10px rgba(0,0,0,0.6);
+    --grain-overlay: repeating-linear-gradient(45deg, rgba(255,215,0,0.02) 0px, rgba(255,215,0,0.02) 2px, transparent 2px, transparent 8px);
+}
+
+body {
+    background: var(--obsidian-bg);
+    color: var(--champagne);
+    font-family: 'Inter', serif;
+    letter-spacing: 0.01em;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* velvet texture background */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--grain-overlay);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Light particle shimmer canvas */
+#lux-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+}
+
+/* Glassmorphic luxury card with golden border illusions */
+.lux-card {
+    background: rgba(20, 20, 30, 0.68);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 2rem;
+    box-shadow: var(--shadow-card);
+    transition: all 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.lux-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 10%, rgba(212,175,55,0.08), transparent 70%);
+    pointer-events: none;
+}
+
+.lux-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold-primary);
+    box-shadow: 0 30px 45px -12px rgba(212,175,55,0.3), 0 0 0 1px rgba(212,175,55,0.2);
+}
+
+/* inputs – gilded minimalistic */
+.lux-input, .lux-select, .lux-textarea {
+    background: rgba(8, 8, 14, 0.9) !important;
+    border: 1.5px solid rgba(212, 175, 55, 0.5) !important;
+    color: #F7EFD6 !important;
+    border-radius: 1.25rem;
+    padding: 12px 18px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.lux-input:focus, .lux-select:focus, .lux-textarea:focus {
+    border-color: var(--gold-primary) !important;
+    box-shadow: 0 0 0 4px rgba(212,175,55,0.25), inset 0 1px 2px rgba(0,0,0,0.2);
+    transform: scale(1.01);
+    background: #111118 !important;
+}
+
+/* Gold gradient button – royal touch */
+.btn-gold {
+    background: linear-gradient(135deg, #D4AF37, #B88A1A, #9C6E0E);
+    color: #0A0A0F;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3rem;
+    transition: all 0.35s;
+    border: none;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+    backdrop-filter: blur(2px);
+}
+
+.btn-gold:hover {
+    transform: translateY(-3px) scale(1.02);
+    filter: brightness(1.15);
+    box-shadow: 0 15px 28px -6px rgba(212,175,55,0.6);
+    letter-spacing: 0.15em;
+}
+
+.btn-outline-gold {
+    background: transparent;
+    border: 1.5px solid rgba(212, 175, 55, 0.6);
+    color: #F2E2B0;
+    transition: 0.3s;
+    border-radius: 2.5rem;
+    font-weight: 600;
+}
+
+.btn-outline-gold:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold-primary);
+    color: #FFEFC8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(212,175,55,0.2);
+}
+
+/* Stat numbers – refined serif */
+.stat-lux {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(145deg, #F9E6B3, #D4AF37);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    letter-spacing: -0.01em;
+}
+
+/* live heartbeat ember (luxury pulse) */
+.live-ember {
+    width: 10px;
+    height: 10px;
+    background: var(--gold-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 18px #F5CF5A;
+    animation: sovereignPulse 1.6s infinite alternate;
+}
+
+@keyframes sovereignPulse {
+    0% { opacity: 0.5; transform: scale(0.8); background: #D4AF37; box-shadow: 0 0 0px #F3D572; }
+    100% { opacity: 1; transform: scale(1.4); background: #FFE08C; box-shadow: 0 0 22px #FFDF95; }
+}
+
+/* Table – majestic rows */
+.lux-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.lux-table thead tr {
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(212,175,55,0.3);
+}
+
+.lux-table th {
+    padding: 1rem 1.25rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    font-weight: 700;
+}
+
+.lux-table tbody tr {
+    transition: all 0.25s;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    cursor: pointer;
+}
+
+.lux-table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(212,175,55,0.08), rgba(30,30,45,0.6));
+    transform: scale(1.003);
+}
+
+/* entrance – opera of gold and shadow */
+#royal-gate {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 40% 30%, #12121C, #020205);
+    backdrop-filter: blur(30px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: transform 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.2), opacity 1s;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.gate-insignia {
+    text-align: center;
+    animation: ascendReveal 1.2s ease-out;
+}
+
+@keyframes ascendReveal {
+    0% { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(8px);}
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0);}
+}
+
+.lux-brand {
+    font-size: 5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #F5E2A0, #D4AF37, #B47C2E, #F3D572);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px rgba(212,175,55,0.3);
+    letter-spacing: -0.02em;
+}
+
+.enter-lux {
+    background: rgba(212, 175, 55, 0.12);
+    border: 1.5px solid #D4AF37;
+    border-radius: 60px;
+    padding: 12px 44px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    transition: all 0.5s;
+    color: #F0DC9C;
+    font-size: 0.9rem;
+    backdrop-filter: blur(8px);
+}
+
+.enter-lux:hover {
+    background: #D4AF37;
+    color: #0A0A0F;
+    box-shadow: 0 0 32px rgba(212,175,55,0.8);
+    letter-spacing: 7px;
+    transform: scale(1.02);
+}
+
+/* custom scroll */
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-track {
+    background: #1c1c24;
+}
+::-webkit-scrollbar-thumb {
+    background: #D4AF37;
+    border-radius: 15px;
+}
+
+/* badges and micro-animations */
+.badge-streak {
+    background: rgba(212,175,55,0.15);
+    border-left: 3px solid #D4AF37;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+.fade-up-lux {
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* gold tooltip */
+.chartjs-tooltip {
+    background: #181820dd;
+    border-radius: 20px;
+    border-left: 3px solid #D4AF37;
+}
+</style>
+</head>
+<body>
+
+<canvas id="lux-particles"></canvas>
+
+<!-- ROYAL ENTRANCE -->
+<div id="royal-gate">
+    <div class="gate-insignia px-6">
+        <div class="text-[12px] tracking-[0.4rem] text-amber-300/80 font-mono mb-4">✶ AURUM CAPITAL ✶ THE ALCHEMY OF SUCCESS ✶</div>
+        <div class="lux-brand text-7xl md:text-8xl">GILDED<br>LEDGER</div>
+        <div class="w-28 h-[1px] bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto my-7 rounded-full"></div>
+        <p class="text-amber-200/80 max-w-md text-sm font-light tracking-wide">Abeni · Vision · Precision · Fortune</p>
+        <button id="unlockGateBtn" class="enter-lux mt-12 uppercase text-xs font-bold">⟡ ENTER THE ATRIUM ⟡</button>
+        <div class="absolute bottom-8 w-full text-center text-[9px] text-amber-500/70 tracking-widest">✦ WHERE AMBITION MEETS REFINEMENT ✦</div>
+    </div>
+</div>
+
+<!-- MAIN LUXURY DASHBOARD -->
+<div id="lux-dashboard" class="max-w-7xl mx-auto px-5 py-7 opacity-0 transition-all duration-1000 relative z-10">
+
+    <header class="flex flex-wrap justify-between items-center gap-5 mb-12 fade-up-lux">
+        <div>
+            <h1 class="font-serif text-5xl font-bold tracking-tight"><span class="bg-gradient-to-r from-amber-300 to-yellow-600 bg-clip-text text-transparent">ABENI</span> <span class="text-3xl text-amber-400/80 italic">· Triumph Log</span></h1>
+            <div class="flex items-center gap-3 mt-3">
+                <div class="live-ember"></div>
+                <p id="liveDateDisplay" class="text-xs font-mono text-amber-300/90 tracking-wide"></p>
+                <span class="text-[9px] font-semibold uppercase border-l border-amber-600/60 pl-3 text-amber-400">✦ the golden standard ✦</span>
+            </div>
+        </div>
+        <div class="flex gap-3 items-center flex-wrap">
+            <div class="flex bg-black/40 backdrop-blur-sm rounded-full p-1 border border-amber-500/30">
+                <button id="moodWarmBtn" class="px-5 py-1.5 text-xs font-bold rounded-full bg-amber-600/80 text-black shadow-md transition-all">🔥 GOLD FLAME</button>
+                <button id="moodRoyalBtn" class="px-5 py-1.5 text-xs font-bold rounded-full text-amber-300 transition-all hover:bg-amber-800/30">👑 ROYAL OBSIDIAN</button>
+            </div>
+            <button onclick="exportLuxCSV()" class="btn-outline-gold px-5 py-2 text-xs font-bold tracking-wide">📜 EXPORT SCROLL</button>
+            <button onclick="purgeAllTrades()" class="btn-outline-gold px-5 py-2 text-xs font-bold tracking-wide border-amber-600/40 hover:bg-amber-900/30">🗝️ RESET LEDGER</button>
+        </div>
+    </header>
+
+    <!-- STAT CARDS – Golden Metrics -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 fade-up-lux" style="animation-delay: 0.07s;">
+        <div class="lux-card p-6 text-center transition-all duration-500 group">
+            <div class="text-[10px] font-bold tracking-widest text-amber-400/80 flex justify-center gap-1">⚜️ AVG VICTORY ⚜️</div>
+            <div class="stat-lux text-4xl mt-2" id="luxAvgWin">$0</div>
+        </div>
+        <div class="lux-card p-6 text-center">
+            <div class="text-[10px] font-bold tracking-widest text-amber-400/80">🏦 NET FORTUNE</div>
+            <div class="stat-lux" id="luxPnL">$0</div>
+        </div>
+        <div class="lux-card p-6 text-center">
+            <div class="text-[10px] font-bold tracking-widest text-amber-400/80">✨ TRIUMPH RATE</div>
+            <div class="stat-lux text-emerald-300" id="luxWinRate">0%</div>
+        </div>
+        <div class="lux-card p-6 text-center">
+            <div class="text-[10px] font-bold tracking-widest text-amber-400/80">📜 TOTAL EXECUTIONS</div>
+            <div class="stat-lux" id="luxTotalTrades">0</div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Left Side: Trade Execution + Doughnut + Best Prestige -->
+        <div class="lg:col-span-4 space-y-7">
+            <div class="lux-card p-7 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-56 h-56 bg-amber-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                <h2 class="font-serif text-2xl font-bold flex items-center gap-3 mb-6"><span class="w-1 h-8 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full"></span> ✦ EXECUTE ORDER ✦</h2>
+                <form id="luxTradeForm" class="space-y-5">
+                    <input id="luxSymbol" placeholder="◈ Instrument (XAUUSD, GBPJPY...)" class="lux-input w-full rounded-xl" autocomplete="off" required>
+                    <div class="grid grid-cols-2 gap-4">
+                        <select id="luxType" class="lux-select rounded-xl font-medium bg-obsidian">
+                            <option value="Long">▲ LONG (BULL)</option>
+                            <option value="Short">▼ SHORT (BEAR)</option>
+                        </select>
+                        <input id="luxPnl" type="number" step="any" placeholder="PnL ($)" class="lux-input rounded-xl" required>
+                    </div>
+                    <textarea id="luxNote" rows="2" placeholder="✍️  Wisdom from the trade ..." class="lux-textarea rounded-xl"></textarea>
+                    <button class="btn-gold w-full py-3.5 rounded-2xl text-sm font-black tracking-widest transition-all">⚡ COMMIT TO LEDGER ⚡</button>
+                </form>
+                <div class="text-center text-[10px] text-amber-500/70 mt-5 font-mono tracking-wide">— each entry, a stroke of mastery —</div>
+            </div>
+            
+            <div class="lux-card p-6">
+                <h3 class="text-xs font-bold tracking-[0.2em] text-amber-400/80 mb-4 uppercase text-center">⚖️ GLORY & DISCIPLINE</h3>
+                <div class="h-44 w-full"><canvas id="ratioMasterChart"></canvas></div>
+            </div>
+            <div class="lux-card p-6 hidden lg:block bg-gradient-to-br from-amber-950/50 to-black/70 border border-amber-700/30">
+                <div class="flex justify-between items-center border-b border-amber-600/30 pb-2">
+                    <span class="text-[9px] font-black uppercase tracking-wider text-amber-400">🏆 CROWN JEWEL TRADE</span>
+                    <span class="text-sm font-serif font-bold text-amber-300" id="bestTradeLux">—</span>
+                </div>
+                <div class="mt-3 text-[10px] text-amber-400/80 font-medium italic" id="bestTradeLuxMeta">awaiting first royal execution</div>
+            </div>
+        </div>
+
+        <!-- Right Side: Equity Curve + Trade Ledger -->
+        <div class="lg:col-span-8 space-y-7">
+            <div class="lux-card p-6">
+                <div class="flex justify-between items-center flex-wrap gap-3 mb-4">
+                    <h2 class="font-serif text-2xl font-semibold tracking-tight text-amber-300">EQUITY CURVE · CUMULATIVE WEALTH</h2>
+                    <div class="flex items-center gap-2"><div class="live-ember"></div><span class="text-[9px] font-mono text-amber-400/80">compounded ambition</span></div>
+                </div>
+                <div class="h-64"><canvas id="luxGrowthChart"></canvas></div>
+            </div>
+            <div class="lux-card overflow-hidden">
+                <div class="p-5 border-b border-amber-700/30 bg-black/40 flex justify-between items-center flex-wrap">
+                    <h3 class="text-sm font-black uppercase tracking-widest text-amber-300 flex gap-3 items-center">📖 THE GILDED LEDGER <span class="text-[8px] bg-amber-800/40 px-2 py-0.5 rounded-full">✧ double-click note to annotate ✧</span></h3>
+                    <span id="streakLuxBadge" class="text-[10px] font-bold text-amber-200 bg-amber-900/40 px-3 py-1 rounded-full shadow-md">🔥 current streak: 0</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="lux-table">
+                        <thead>
+                            <tr><th>ASSET</th><th>PnL</th><th>WISDOM NOTE</th><th class="text-right">ACTION</th></tr>
+                        </thead>
+                        <tbody id="luxTradeListBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ========== LUXURY TRADE ENGINE ==========
+let tradesArchived = [];
+let growthChartGlobal, donutChartGlobal;
+let currentMoodState = "gold";
+
+// load from localStorage
+const storedLux = localStorage.getItem("tradesAurum");
+if(storedLux) { try { tradesArchived = JSON.parse(storedLux); } catch(e){ tradesArchived = []; } } else { tradesArchived = []; }
+
+// gate & transition
+const gateDiv = document.getElementById('royal-gate');
+const dashboard = document.getElementById('lux-dashboard');
+document.getElementById('unlockGateBtn').addEventListener('click', () => {
+    gateDiv.style.transform = 'translateY(-100%)';
+    gateDiv.style.opacity = '0';
+    setTimeout(() => {
+        gateDiv.style.display = 'none';
+        dashboard.classList.remove('opacity-0');
+        dashboard.style.opacity = '1';
+        initLuxDashboard();
+        initParticleField();
+        applyMoodRefine('gold');
+        fullRender();
+        updateMoodToggleButtons();
+    }, 800);
+});
+
+function applyMoodRefine(mood) {
+    currentMoodState = mood;
+    const root = document.documentElement;
+    if(mood === 'gold') {
+        root.style.setProperty('--gold-primary', '#D4AF37');
+        root.style.setProperty('--gold-soft', '#F3E5AB');
+        document.body.style.background = '#0B0B10';
+        document.getElementById('moodWarmBtn').classList.add('bg-amber-600/80', 'text-black');
+        document.getElementById('moodRoyalBtn').classList.remove('bg-amber-600/80', 'text-black');
+        document.getElementById('moodWarmBtn').classList.add('shadow-md');
+        document.getElementById('moodRoyalBtn').classList.add('text-amber-300');
+    } else {
+        root.style.setProperty('--gold-primary', '#C5A059');
+        root.style.setProperty('--gold-soft', '#EAD7A7');
+        document.body.style.background = '#0E0E17';
+        document.getElementById('moodRoyalBtn').classList.add('bg-amber-600/70', 'text-black');
+        document.getElementById('moodWarmBtn').classList.remove('bg-amber-600/80', 'text-black');
+        document.getElementById('moodRoyalBtn').classList.add('shadow-md');
+        document.getElementById('moodWarmBtn').classList.add('text-amber-300');
+    }
+    if(growthChartGlobal) growthChartGlobal.update();
+    if(donutChartGlobal) donutChartGlobal.update();
+}
+
+document.getElementById('moodWarmBtn').addEventListener('click', () => applyMoodRefine('gold'));
+document.getElementById('moodRoyalBtn').addEventListener('click', () => applyMoodRefine('royal'));
+
+function updateMoodToggleButtons(){}
+
+document.getElementById('liveDateDisplay').innerHTML = new Date().toLocaleDateString('en-US', { weekday:'short', year:'numeric', month:'long', day:'numeric' });
+
+function initLuxDashboard() {
+    const growthCtx = document.getElementById('luxGrowthChart').getContext('2d');
+    growthChartGlobal = new Chart(growthCtx, {
+        type: 'line',
+        data: { labels: [], datasets: [{ data: [], borderColor: '#D4AF37', borderWidth: 3.5, tension: 0.3, fill: true, backgroundColor: 'rgba(212,175,55,0.08)', pointRadius: 4, pointHoverRadius: 8, pointBackgroundColor: '#F2C94C', pointBorderColor: '#0A0A0F', pointBorderWidth: 1.8 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: { backgroundColor: '#12121C', titleColor: '#F3D572', bodyColor: '#FFECB3', cornerRadius: 14 }, legend: { display: false } }, scales: { y: { grid: { color: '#D4AF3720' }, title: { display: true, text: 'Cumulative PnL (USD)', color: '#D4AF37' }, beginAtZero: true }, x: { ticks: { display: false } } }, animation: { duration: 1100, easing: 'easeOutCubic' } }
+    });
+    const ratioCtx = document.getElementById('ratioMasterChart').getContext('2d');
+    donutChartGlobal = new Chart(ratioCtx, {
+        type: 'doughnut',
+        data: { labels: ['✦ Wins ✦', '❖ Losses ❖'], datasets: [{ data: [0,0], backgroundColor: ['#D4AF37', '#7A5C2E'], borderWidth: 0, cutout: '68%', hoverOffset: 14 }] },
+        options: { plugins: { legend: { position: 'bottom', labels: { color: '#EAD8B2', font: { size: 11, weight: 'bold' } } } }, animation: { animateRotate: true } }
+    });
+}
+
+function animateLuxNumber(element, target, pref = '$', suf = '') {
+    let current = parseFloat(element.innerText.replace(/[^0-9.-]+/g, '')) || 0;
+    let step = (target - current) / 18;
+    if(step > 0) step = Math.max(step, 0.8); else step = Math.min(step, -0.8);
+    let val = current;
+    const interval = setInterval(() => {
+        val += step;
+        if((step > 0 && val >= target) || (step < 0 && val <= target)) {
+            element.innerText = pref + target.toFixed(2) + suf;
+            clearInterval(interval);
+        } else { element.innerText = pref + val.toFixed(2) + suf; }
+    }, 14);
+}
+
+function computeStatsAndUpdate() {
+    const totalPnL = tradesArchived.reduce((s,t) => s + t.pnl, 0);
+    const wins = tradesArchived.filter(t => t.pnl > 0);
+    const losses = tradesArchived.filter(t => t.pnl <= 0);
+    const avgWin = wins.length ? wins.reduce((s,t) => s + t.pnl, 0) / wins.length : 0;
+    const winRate = tradesArchived.length ? (wins.length / tradesArchived.length) * 100 : 0;
+    animateLuxNumber(document.getElementById('luxAvgWin'), avgWin, '$', '');
+    const pnlElem = document.getElementById('luxPnL');
+    pnlElem.className = `stat-lux ${totalPnL >= 0 ? 'text-emerald-300' : 'text-rose-300'}`;
+    animateLuxNumber(pnlElem, totalPnL, totalPnL >= 0 ? '+' : '', '');
+    document.getElementById('luxWinRate').innerHTML = `${Math.round(winRate)}%`;
+    document.getElementById('luxTotalTrades').innerHTML = tradesArchived.length;
+    
+    // equity curve
+    let cumulative = [];
+    let runSum = 0;
+    [...tradesArchived].reverse().forEach(t => { runSum += t.pnl; cumulative.push(runSum); });
+    if(growthChartGlobal) {
+        growthChartGlobal.data.labels = cumulative.map((_,i)=>i);
+        growthChartGlobal.data.datasets[0].data = cumulative;
+        growthChartGlobal.update();
+    }
+    if(donutChartGlobal) donutChartGlobal.data.datasets[0].data = [wins.length, losses.length];
+    if(donutChartGlobal) donutChartGlobal.update();
+    updateBestTradeExcellence();
+    updateStreakLuxury();
+    saveToLocal();
+}
+
+function updateStreakLuxury() {
+    let streak = 0;
+    for(let i=0; i<tradesArchived.length; i++) {
+        if(tradesArchived[i].pnl > 0) streak++;
+        else break;
+    }
+    const streakSpan = document.getElementById('streakLuxBadge');
+    if(streak === 0) streakSpan.innerHTML = `🏅 streak: 0 · rise above`;
+    else streakSpan.innerHTML = `🔥 CONSECUTIVE VICTORIES: ${streak} 🔥`;
+    streakSpan.className = streak > 1 ? "text-xs font-bold bg-amber-700/70 px-3 py-1 rounded-full shadow animate-pulse" : "text-[10px] font-bold text-amber-200 bg-amber-900/40 px-3 py-1 rounded-full";
+}
+
+function updateBestTradeExcellence() {
+    if(tradesArchived.length === 0) {
+        document.getElementById('bestTradeLux').innerHTML = '—';
+        document.getElementById('bestTradeLuxMeta').innerHTML = '⚜️ await first laurel ⚜️';
+        return;
+    }
+    const best = [...tradesArchived].sort((a,b) => b.pnl - a.pnl)[0];
+    document.getElementById('bestTradeLux').innerHTML = `${best.pnl>=0 ? '+' : ''}${best.pnl.toFixed(2)} (${best.symbol})`;
+    document.getElementById('bestTradeLuxMeta').innerHTML = `${best.type} · ${best.date || 'recent'} · ${best.note?.slice(0,38) || 'momentum captured'}`;
+}
+
+function renderLedgerTable() {
+    const tbody = document.getElementById('luxTradeListBody');
+    if(!tbody) return;
+    if(tradesArchived.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-amber-500/70 text-sm font-serif italic">⟡ The Golden Ledger awaits its first inscription. Execute a trade. ⟡</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = tradesArchived.map(t => `
+        <tr data-id="${t.id}" class="group transition-all">
+            <td class="p-4 font-medium"><div>${t.symbol}</div><div class="text-[9px] text-amber-400/70 font-mono">${t.date || 'today'} | ${t.type}</div></td>
+            <td class="p-4"><span class="font-black text-xl ${t.pnl >=0 ? 'text-emerald-300' : 'text-rose-300'}">${t.pnl >=0 ? '+' : ''}${t.pnl.toFixed(2)}</span></td>
+            <td class="p-4 max-w-[200px] cursor-pointer edit-note-cell"><div class="text-amber-200/80 text-xs truncate italic">${t.note ? (t.note.length > 40 ? t.note.slice(0,38)+'…' : t.note) : '✎ — silent record'}</div></td>
+            <td class="p-4 text-right"><button onclick="window.deleteLuxTrade(${t.id})" class="text-amber-500/70 hover:text-rose-400 transition-all text-sm font-black">✕</button></td>
+        </tr>
+    `).join('');
+    document.querySelectorAll('.edit-note-cell').forEach((cell, idx) => {
+        cell.addEventListener('dblclick', (e) => {
+            const row = cell.closest('tr');
+            const id = parseInt(row.getAttribute('data-id'));
+            const trade = tradesArchived.find(t => t.id === id);
+            if(trade) {
+                let newAnnotation = prompt('✍️ Refine your wisdom note:', trade.note || '');
+                if(newAnnotation !== null) { trade.note = newAnnotation.slice(0, 100); renderLedgerTable(); computeStatsAndUpdate(); saveToLocal(); }
+            }
+        });
+    });
+}
+
+window.deleteLuxTrade = function(id) {
+    tradesArchived = tradesArchived.filter(t => t.id !== id);
+    renderLedgerTable();
+    computeStatsAndUpdate();
+};
+
+function saveToLocal() { localStorage.setItem("tradesAurum", JSON.stringify(tradesArchived)); }
+
+document.getElementById('luxTradeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pnlRaw = parseFloat(document.getElementById('luxPnl').value);
+    if(isNaN(pnlRaw)) return;
+    const sym = document.getElementById('luxSymbol').value.trim().toUpperCase();
+    if(!sym) { alert("Symbol required"); return; }
+    const newEntry = {
+        id: Date.now(),
+        symbol: sym,
+        type: document.getElementById('luxType').value,
+        pnl: pnlRaw,
+        note: document.getElementById('luxNote').value.slice(0,100),
+        timestamp: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+        date: new Date().toLocaleDateString([], {month:'short', day:'numeric'})
+    };
+    tradesArchived.unshift(newEntry);
+    saveToLocal();
+    document.getElementById('luxTradeForm').reset();
+    renderLedgerTable();
+    computeStatsAndUpdate();
+});
+
+function fullRender() { renderLedgerTable(); computeStatsAndUpdate(); }
+
+window.purgeAllTrades = function() { if(confirm("⚜️ Reset entire Gilded Ledger? This action is irreversible.")) { tradesArchived = []; renderLedgerTable(); computeStatsAndUpdate(); } };
+window.exportLuxCSV = function() {
+    if(tradesArchived.length === 0) return alert("No records to export.");
+    let csvRows = [["Symbol","Type","PnL","Date","Note"]];
+    tradesArchived.forEach(t => { csvRows.push([`"${t.symbol}"`, t.type, t.pnl, t.date, `"${(t.note||'').replace(/"/g,'""')}"`]); });
+    const csvData = csvRows.map(row => row.join(",")).join("\n");
+    const blob = new Blob([csvData], {type:"text/csv"}); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `abeni_golden_${Date.now()}.csv`; link.click(); URL.revokeObjectURL(link.href);
+};
+
+// particle opulence system
+function initParticleField() {
+    const canvas = document.getElementById('lux-particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    function createDust(count) {
+        for(let i=0;i<count;i++) particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, rad: Math.random()*2.2+1, alpha: Math.random()*0.5+0.2, vy: Math.random()*0.3+0.05, color: `rgba(212, 175, 55, ${Math.random()*0.5+0.2})` });
+    }
+    function animateField() {
+        if(!ctx) return;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        particles.forEach(p => { ctx.beginPath(); ctx.arc(p.x,p.y,p.rad,0,Math.PI*2); ctx.fillStyle = p.color; ctx.fill(); p.y += p.vy; if(p.y > canvas.height) p.y = 0; });
+        requestAnimationFrame(animateField);
+    }
+    window.addEventListener('resize', () => { resizeCanvas(); particles=[]; createDust(110); });
+    resizeCanvas(); createDust(130); animateField();
+}
+
+if(tradesArchived.length) setTimeout(() => { if(!gateDiv.style.display || gateDiv.style.display !== 'none') {} else fullRender(); }, 200);
+</script>
+</body>
+</html>

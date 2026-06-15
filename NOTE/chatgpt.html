@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>QuoteKeeper | Soulful Quote Journal & Likes</title>
+  <!-- Google Fonts + Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.25s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s, transform 0.15s;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    /* Light mode (soft, airy) */
+    :root {
+      --bg-body: #9dc6d3;
+      --bg-surface: #efeeea;
+      --bg-card: #f0b8787d;
+      --border-light: #c785598a;
+      --text-primary: #2b2a27;
+      --text-secondary: #544f49;
+      --accent: #ca5816;
+      --accent-soft: #f4e8e2;
+      --accent-glow: rgba(23, 14, 10, 0.15);
+      --shadow-sm: 0 8px 20px rgba(255, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 18px 30px rgba(215, 110, 24, 0.758);
+      --quote-bg: #7c657c;
+      --code-like: #000000;
+    }
+
+    body.dark {
+      --bg-body: #1c1c29;
+      --bg-surface: #1b131b;
+      --bg-card: #271926;
+      --border-light: #b2b2b2;
+      --text-primary: #eceef2;
+      --text-secondary: #adadad;
+      --accent: #ff8e56;
+      --accent-soft: #464646;
+      --accent-glow: rgba(255, 170, 128, 0.2);
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 16px 28px rgba(0, 0, 0, 0.6);
+      --quote-bg: #0e0c0c;
+    }
+
+    .app-container {
+      max-width: 1350px;
+      margin: 0 auto;
+    }
+
+    /* welcome banner */
+    .welcome-section {
+      background: var(--bg-surface);
+      border-radius: 2.5rem;
+      padding: 2rem 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    .greeting {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(125deg, var(--accent), #d99c7a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.4rem;
+    }
+
+    .motto {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      border-top: 1px dashed var(--border-light);
+      display: inline-block;
+      padding-top: 0.6rem;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stats-badge {
+      display: flex;
+      gap: 1.8rem;
+      background: var(--bg-surface);
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      border: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .stats-badge span i {
+      margin-right: 0.5rem;
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 0.6rem 1.3rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      color: var(--text-primary);
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* main 2 col layout */
+    .journal-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 780px) {
+      .journal-grid {
+        grid-template-columns: 1fr;
+      }
+      body { padding: 1rem; }
+      .greeting { font-size: 1.8rem; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 2rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: all 0.25s;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-surface);
+    }
+
+    .card-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .card-header h2 i {
+      color: var(--accent);
+    }
+
+    .card-body {
+      padding: 1.5rem 1.8rem 1.8rem;
+    }
+
+    /* quote maker area */
+    .quote-maker {
+      background: var(--quote-bg);
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    input, textarea {
+      background: var(--bg-body);
+      border: 1px solid var(--border-light);
+      border-radius: 1.2rem;
+      padding: 0.8rem 1rem;
+      font-family: 'Inter', monospace;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .btn-flex {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    button {
+      background: var(--accent);
+      border: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .secondary-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* quotes library (personal quotes list) */
+    .quotes-library {
+      margin-top: 1rem;
+    }
+
+    .quotes-list {
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .quote-item {
+      background: var(--bg-body);
+      border-radius: 1.2rem;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--border-light);
+      transition: 0.1s;
+    }
+
+    .quote-content {
+      font-style: italic;
+      font-weight: 450;
+      margin-bottom: 0.3rem;
+    }
+
+    .quote-author {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .quote-actions i {
+      margin-left: 0.7rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: 0.1s;
+    }
+
+    .quote-actions i:hover {
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .liked-heart {
+      color: #e25555 !important;
+    }
+
+    /* right side: liked journal + inspiration */
+    .inspire-card {
+      margin-bottom: 1rem;
+      background: var(--quote-bg);
+    }
+
+    .featured-quote {
+      font-size: 1.15rem;
+      font-style: italic;
+      padding: 0.2rem 0;
+    }
+
+    .liked-journal-list {
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .liked-entry {
+      background: var(--bg-body);
+      border-radius: 1.2rem;
+      padding: 0.9rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border-light);
+    }
+
+    .entry-detail {
+      flex: 1;
+    }
+
+    .entry-type {
+      font-size: 0.7rem;
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 0.1rem 0.6rem;
+      border-radius: 50px;
+      margin-bottom: 5px;
+      color: var(--accent);
+    }
+
+    .delete-liked {
+      background: transparent;
+      padding: 0.2rem 0.6rem;
+      color: var(--text-secondary);
+    }
+
+    .delete-liked:hover {
+      color: #e25555;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    hr {
+      border-color: var(--border-light);
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <!-- welcoming banner -->
+  <div class="welcome-section">
+    <div class="greeting" id="greetingText">✨ whispers of wisdom ✨</div>
+    <div class="motto">“curate quotes you love, like what inspires you — your personal quote sanctuary.”</div>
+  </div>
+
+  <div class="top-bar">
+    <div class="stats-badge">
+      <span><i class="fas fa-quote-right"></i> My Quotes: <span id="totalQuotesCount">0</span></span>
+      <span><i class="fas fa-heart"></i> Liked Gems: <span id="totalLikedCount">0</span></span>
+    </div>
+    <div class="theme-toggle" id="themeToggleBtn">
+      <i class="fas fa-moon" id="themeIcon"></i> <span id="themeLabel">Dark mode</span>
+    </div>
+  </div>
+
+  <div class="journal-grid">
+    <!-- LEFT: CREATE & MANAGE QUOTES (core feature) -->
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-feather-alt"></i> ✦ Quote Weaver</h2>
+        <i class="fas fa-lightbulb" style="color: var(--accent);"></i>
+      </div>
+      <div class="card-body">
+        <div class="quote-maker">
+          <div class="input-group">
+            <input type="text" id="quoteTextInput" placeholder="e.g., 'The universe is made of stories, not atoms.'" autocomplete="off">
+            <input type="text" id="quoteAuthorInput" placeholder="Author / Source (optional)">
+          </div>
+          <div class="btn-flex">
+            <button id="addQuoteBtn"><i class="fas fa-plus-circle"></i> Add Quote</button>
+            <button id="randomInspireBtn" class="secondary-btn"><i class="fas fa-random"></i> Inspire me</button>
+          </div>
+        </div>
+
+        <div class="quotes-library">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+            <h3 style="font-size: 1.1rem;"><i class="fas fa-book-open"></i> my quote collection</h3>
+            <button id="clearAllQuotesBtn" class="secondary-btn" style="font-size:0.7rem; padding:0.2rem 0.8rem;">clear all</button>
+          </div>
+          <div class="quotes-list" id="quotesListContainer">
+            <!-- dynamic quotes list -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: LIKED JOURNAL + WISDOM CORNER -->
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-heart"></i> ❤️ Liked Journal</h2>
+        <i class="fas fa-gem" style="color: var(--accent);"></i>
+      </div>
+      <div class="card-body">
+        <div class="inspire-card" style="background: var(--bg-surface); border-radius: 1.2rem; padding: 1rem; margin-bottom: 1rem;">
+          <div style="font-size:0.8rem; font-weight:600;">✨ daily pearl ✨</div>
+          <div id="dailyInspireQuote" class="featured-quote">“What you love is a sign of what you are.”</div>
+          <div id="dailyInspireAuthor" style="font-size:0.7rem; text-align:right; color:var(--accent)">— Rumi</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.8rem;">
+          <h3 style="font-size: 1rem;"><i class="fas fa-heart-broken"></i> all loved quotes</h3>
+          <button id="clearAllLikedBtn" class="secondary-btn" style="font-size:0.7rem; padding:0.2rem 0.8rem;">clear all likes</button>
+        </div>
+        <div class="liked-journal-list" id="likedJournalContainer">
+          <div style="color: var(--text-secondary); text-align:center; padding:1rem;">✨ heart any quote to see it here ✨</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">
+    <i class="fas fa-feather-alt"></i> Like quotes by clicking the heart — every favorited quote becomes part of your luminous journal.
+  </div>
+</div>
+
+<script>
+  // ---------- DATA MODELS ----------
+  let userQuotes = [];     // each: { id, text, author, liked, createdAt }
+  let likedOnlyJournal = []; // based on userQuotes where liked === true, but also separate backup for simplicity (but we will compute from userQuotes)
+  // For simplicity, liked journal is derived from userQuotes with liked === true (single source of truth)
+  
+  // Predefined quotes library for inspiration & random
+  const presetQuotes = [
+    { text: "Do not dwell in the past, do not dream of the future, concentrate the mind on the present moment.", author: "Buddha" },
+    { text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Aristotle" },
+    { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+    { text: "Everything you’ve ever wanted is on the other side of fear.", author: "George Addair" },
+    { text: "Let yourself be silently drawn by the stronger pull of what you really love.", author: "Rumi" },
+    { text: "You were born with wings, why prefer to crawl through life?", author: "Rumi" },
+    { text: "Stars cannot shine without darkness.", author: "Unknown" },
+    { text: "And still, I rise.", author: "Maya Angelou" }
+  ];
+
+  // Load from localStorage
+  function loadData() {
+    const storedQuotes = localStorage.getItem("quotekeeper_quotes");
+    if(storedQuotes) {
+      userQuotes = JSON.parse(storedQuotes);
+    } else {
+      // seed some example quotes (to showcase)
+      userQuotes = [
+        { id: Date.now() + 101, text: "The quiet mind is richer than a crown.", author: "Rumi", liked: false, createdAt: new Date().toLocaleString() },
+        { id: Date.now() + 102, text: "Let your joy be in the journey, not in some distant goal.", author: "Anonymous", liked: false, createdAt: new Date().toLocaleString() },
+        { id: Date.now() + 103, text: "Creativity is intelligence having fun.", author: "Albert Einstein", liked: true, createdAt: new Date().toLocaleString() }
+      ];
+      // ensure at least one liked example
+      if(!userQuotes.some(q => q.liked)) userQuotes[2].liked = true;
+    }
+    renderAllQuotes();
+    renderLikedJournal();
+    updateStats();
+  }
+
+  function saveToLocal() {
+    localStorage.setItem("quotekeeper_quotes", JSON.stringify(userQuotes));
+  }
+
+  function updateStats() {
+    document.getElementById("totalQuotesCount").innerText = userQuotes.length;
+    const likedCount = userQuotes.filter(q => q.liked === true).length;
+    document.getElementById("totalLikedCount").innerText = likedCount;
+  }
+
+  // escape helper
+  function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // render all quotes (left panel)
+  function renderAllQuotes() {
+    const container = document.getElementById("quotesListContainer");
+    if(!container) return;
+    if(userQuotes.length === 0) {
+      container.innerHTML = `<div style="text-align:center; padding:1.5rem;">✍️ add your first quote above ✨</div>`;
+      return;
+    }
+    container.innerHTML = userQuotes.map(quote => `
+      <div class="quote-item" data-id="${quote.id}">
+        <div class="quote-content">“${escapeHtml(quote.text)}”</div>
+        <div class="quote-author">— ${escapeHtml(quote.author || 'Anonymous')}</div>
+        <div class="quote-meta">
+          <span style="font-size:0.65rem; color:var(--text-secondary);">${quote.createdAt || new Date(quote.id).toLocaleString()}</span>
+          <div class="quote-actions">
+            <i class="fas fa-heart ${quote.liked ? 'liked-heart' : ''}" data-id="${quote.id}" data-action="like"></i>
+            <i class="fas fa-trash-alt" data-id="${quote.id}" data-action="delete"></i>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    // attach event listeners dynamically
+    document.querySelectorAll(".quote-actions .fa-heart").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const qId = parseInt(el.getAttribute("data-id"));
+        toggleLikeQuote(qId);
+      });
+    });
+    document.querySelectorAll(".quote-actions .fa-trash-alt").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const qId = parseInt(el.getAttribute("data-id"));
+        deleteQuoteById(qId);
+      });
+    });
+  }
+
+  function toggleLikeQuote(quoteId) {
+    const idx = userQuotes.findIndex(q => q.id === quoteId);
+    if(idx !== -1) {
+      userQuotes[idx].liked = !userQuotes[idx].liked;
+      saveToLocal();
+      renderAllQuotes();
+      renderLikedJournal();
+      updateStats();
+      // micro animation effect 
+      const btn = document.querySelector(`.fa-heart[data-id="${quoteId}"]`);
+      if(btn) btn.style.transform = "scale(1.2)";
+      setTimeout(() => { if(btn) btn.style.transform = ""; }, 150);
+    }
+  }
+
+  function deleteQuoteById(quoteId) {
+    userQuotes = userQuotes.filter(q => q.id !== quoteId);
+    saveToLocal();
+    renderAllQuotes();
+    renderLikedJournal();
+    updateStats();
+  }
+
+  function addNewQuote() {
+    const textInput = document.getElementById("quoteTextInput").value.trim();
+    if(textInput === "") {
+      alert("Please write a quote first 📝");
+      return;
+    }
+    const authorInput = document.getElementById("quoteAuthorInput").value.trim();
+    const newQuote = {
+      id: Date.now(),
+      text: textInput,
+      author: authorInput || "Anonymous",
+      liked: false,
+      createdAt: new Date().toLocaleString()
+    };
+    userQuotes.unshift(newQuote);
+    saveToLocal();
+    renderAllQuotes();
+    renderLikedJournal();
+    updateStats();
+    document.getElementById("quoteTextInput").value = "";
+    document.getElementById("quoteAuthorInput").value = "";
+    // feedback
+    const addBtn = document.getElementById("addQuoteBtn");
+    addBtn.style.transform = "scale(0.96)";
+    setTimeout(() => addBtn.style.transform = "", 150);
+  }
+
+  // Random inspiration: picks random preset and shows on right daily area, also can add new?
+  function randomInspire() {
+    const randomIndex = Math.floor(Math.random() * presetQuotes.length);
+    const pick = presetQuotes[randomIndex];
+    document.getElementById("dailyInspireQuote").innerHTML = `“${escapeHtml(pick.text)}”`;
+    document.getElementById("dailyInspireAuthor").innerHTML = `— ${escapeHtml(pick.author)}`;
+    // additional micro interaction: also we can offer to add this quote quickly?
+    const addFromInspire = confirm(`Love this inspiration?\n“${pick.text}” — ${pick.author}\n\nAdd to your quote collection?`);
+    if(addFromInspire) {
+      const exists = userQuotes.some(q => q.text === pick.text);
+      if(exists) {
+        alert("This quote is already in your collection!");
+      } else {
+        const newQ = {
+          id: Date.now(),
+          text: pick.text,
+          author: pick.author,
+          liked: false,
+          createdAt: new Date().toLocaleString()
+        };
+        userQuotes.unshift(newQ);
+        saveToLocal();
+        renderAllQuotes();
+        renderLikedJournal();
+        updateStats();
+        alert("✨ Added to your library!");
+      }
+    }
+  }
+
+  // render LIKED JOURNAL (right side) based on userQuotes where liked === true
+  function renderLikedJournal() {
+    const container = document.getElementById("likedJournalContainer");
+    if(!container) return;
+    const likedQuotes = userQuotes.filter(q => q.liked === true);
+    if(likedQuotes.length === 0) {
+      container.innerHTML = `<div style="color: var(--text-secondary); text-align:center; padding:1rem;">❤️ click the heart on any quote to build your loved journal</div>`;
+      return;
+    }
+    container.innerHTML = likedQuotes.map(quote => `
+      <div class="liked-entry" data-liked-id="${quote.id}">
+        <div class="entry-detail">
+          <span class="entry-type"><i class="fas fa-heart"></i> loved quote</span>
+          <div style="font-size:0.85rem; margin-top: 5px; font-style:italic;">“${escapeHtml(quote.text)}”</div>
+          <div style="font-size:0.7rem; color: var(--accent);">— ${escapeHtml(quote.author || 'Unknown')}</div>
+          <div style="font-size:0.6rem; color: var(--text-secondary); margin-top: 3px;">added: ${quote.createdAt || ''}</div>
+        </div>
+        <button class="delete-liked secondary-btn" data-id="${quote.id}" style="background:transparent; padding:0.3rem 0.7rem;"><i class="fas fa-times-circle"></i></button>
+      </div>
+    `).join("");
+
+    // attach remove from liked directly
+    document.querySelectorAll(".delete-liked").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const qId = parseInt(btn.getAttribute("data-id"));
+        const quoteIndex = userQuotes.findIndex(q => q.id === qId);
+        if(quoteIndex !== -1 && userQuotes[quoteIndex].liked) {
+          userQuotes[quoteIndex].liked = false;
+          saveToLocal();
+          renderAllQuotes();
+          renderLikedJournal();
+          updateStats();
+        } else {
+          // fallback
+          renderAllQuotes();
+          renderLikedJournal();
+        }
+      });
+    });
+  }
+
+  function clearAllQuotes() {
+    if(confirm("⚠️ Remove ALL quotes from your collection? This cannot be undone.")) {
+      userQuotes = [];
+      saveToLocal();
+      renderAllQuotes();
+      renderLikedJournal();
+      updateStats();
+    }
+  }
+
+  function clearAllLikedEntries() {
+    if(confirm("Remove all ❤️ likes from all quotes? You'll keep the quotes but they will be unliked.")) {
+      userQuotes.forEach(quote => { quote.liked = false; });
+      saveToLocal();
+      renderAllQuotes();
+      renderLikedJournal();
+      updateStats();
+    }
+  }
+
+  // Theme + Greeting
+  function initTheme() {
+    const storedTheme = localStorage.getItem("quotekeeper_theme");
+    if(storedTheme === "dark") {
+      document.body.classList.add("dark");
+      document.getElementById("themeIcon").className = "fas fa-sun";
+      document.getElementById("themeLabel").innerText = "Light mode";
+    } else {
+      document.body.classList.remove("dark");
+      document.getElementById("themeIcon").className = "fas fa-moon";
+      document.getElementById("themeLabel").innerText = "Dark mode";
+    }
+  }
+  function toggleTheme() {
+    if(document.body.classList.contains("dark")) {
+      document.body.classList.remove("dark");
+      localStorage.setItem("quotekeeper_theme", "light");
+      document.getElementById("themeIcon").className = "fas fa-moon";
+      document.getElementById("themeLabel").innerText = "Dark mode";
+    } else {
+      document.body.classList.add("dark");
+      localStorage.setItem("quotekeeper_theme", "dark");
+      document.getElementById("themeIcon").className = "fas fa-sun";
+      document.getElementById("themeLabel").innerText = "Light mode";
+    }
+  }
+
+  function setGreeting() {
+    const hour = new Date().getHours();
+    let greetText = "";
+    if(hour < 12) greetText = "🌿 good morning, quote lover";
+    else if(hour < 18) greetText = "📖 good afternoon, wisdom seeker";
+    else greetText = "🌙 good evening, poetic soul";
+    document.getElementById("greetingText").innerHTML = `${greetText} ✨`;
+  }
+
+  // daily random initial inspire
+  function setRandomDailyInspire() {
+    const randomIdx = Math.floor(Math.random() * presetQuotes.length);
+    const daily = presetQuotes[randomIdx];
+    document.getElementById("dailyInspireQuote").innerHTML = `“${escapeHtml(daily.text)}”`;
+    document.getElementById("dailyInspireAuthor").innerHTML = `— ${escapeHtml(daily.author)}`;
+  }
+
+  // Event bindings
+  document.addEventListener("DOMContentLoaded", () => {
+    loadData();
+    setGreeting();
+    setRandomDailyInspire();
+    initTheme();
+
+    document.getElementById("addQuoteBtn").addEventListener("click", addNewQuote);
+    document.getElementById("randomInspireBtn").addEventListener("click", randomInspire);
+    document.getElementById("clearAllQuotesBtn").addEventListener("click", clearAllQuotes);
+    document.getElementById("clearAllLikedBtn").addEventListener("click", clearAllLikedEntries);
+    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<title>ABENI — DARK EXECUTION | Trading Forge</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* ===== DARK MOOD (default / masculine) ===== */
+:root {
+    --dark-bg-primary: #0a0c12;
+    --dark-bg-secondary: #0f111a;
+    --dark-card: #13161f;
+    --dark-border: #232734;
+    --dark-accent: #e63946;
+    --dark-accent-glow: #e6394655;
+    --dark-text-primary: #eceef2;
+    --dark-text-secondary: #8a8f99;
+    --dark-hover: #1e222d;
+    --shadow-sharp: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    --shadow-sharp-hover: 0 20px 35px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* WARM MOOD (cozy alternative) */
+body.warm-mood {
+    --dark-bg-primary: #fef7e8;
+    --dark-bg-secondary: #fcf3e6;
+    --dark-card: #fffaf3;
+    --dark-border: #e9dbc9;
+    --dark-accent: #c17b4c;
+    --dark-accent-glow: #c17b4c44;
+    --dark-text-primary: #3a2c24;
+    --dark-text-secondary: #7a5a4a;
+    --dark-hover: #fef0e4;
+}
+
+body {
+    background: var(--dark-bg-primary);
+    color: var(--dark-text-primary);
+}
+
+/* brutalist glass morph */
+.forge-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 1.25rem;
+    transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: var(--shadow-sharp);
+}
+
+.forge-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--dark-accent);
+    box-shadow: var(--shadow-sharp-hover);
+}
+
+/* inputs — raw & masculine */
+input, textarea, select {
+    width: 100%;
+    background: var(--dark-bg-secondary) !important;
+    border: 1px solid var(--dark-border) !important;
+    color: var(--dark-text-primary);
+    border-radius: 0.75rem;
+    padding: 12px 16px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--dark-accent) !important;
+    box-shadow: 0 0 0 3px var(--dark-accent-glow);
+    outline: none;
+}
+
+/* buttons with edge */
+.btn-forge {
+    background: linear-gradient(95deg, var(--dark-accent), #b91c2c);
+    color: white;
+    font-weight: 700;
+    border-radius: 0.85rem;
+    transition: all 0.2s;
+    border: none;
+    letter-spacing: 0.3px;
+}
+
+.btn-forge:hover {
+    transform: scale(1.02);
+    filter: brightness(1.08);
+    box-shadow: 0 8px 20px var(--dark-accent-glow);
+}
+
+.btn-outline-dark {
+    background: transparent;
+    border: 1px solid var(--dark-border);
+    color: var(--dark-text-secondary);
+    transition: 0.2s;
+}
+
+.btn-outline-dark:hover {
+    border-color: var(--dark-accent);
+    color: var(--dark-accent);
+    background: rgba(230, 57, 70, 0.08);
+}
+
+/* live indicator brutal */
+.live-dot-brutal {
+    width: 8px;
+    height: 8px;
+    background: #e63946;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #e63946;
+    animation: brutalPulse 1.2s infinite;
+}
+
+@keyframes brutalPulse {
+    0% { opacity: 0.5; transform: scale(0.8);}
+    100% { opacity: 1; transform: scale(1.2);}
+}
+
+/* table — clean & aggressive */
+.forge-table tbody tr {
+    transition: 0.15s;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.forge-table tbody tr:hover {
+    background: var(--dark-hover);
+    cursor: pointer;
+}
+
+/* mood toggle sleek */
+.mood-switch-brutal {
+    background: var(--dark-bg-secondary);
+    border-radius: 48px;
+    padding: 4px;
+    display: flex;
+    gap: 6px;
+    border: 1px solid var(--dark-border);
+}
+
+.mood-opt {
+    padding: 6px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--dark-text-secondary);
+}
+
+.mood-opt.active {
+    background: var(--dark-accent);
+    color: #fff;
+    box-shadow: 0 0 8px var(--dark-accent);
+}
+
+/* entrance - bold, dark, intriguing */
+#entrance-gate {
+    position: fixed;
+    inset: 0;
+    background: #05070c;
+    backdrop-filter: blur(16px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: all 0.9s cubic-bezier(0.2, 0.9, 0.4, 1);
+    font-family: 'Space Grotesk', monospace;
+}
+
+.entrance-glitch {
+    text-align: center;
+    animation: fadeGlitch 1s ease-out;
+}
+
+@keyframes fadeGlitch {
+    0% { opacity: 0; transform: scale(0.96); letter-spacing: 6px; filter: blur(6px);}
+    100% { opacity: 1; transform: scale(1); letter-spacing: normal; filter: blur(0);}
+}
+
+.brand-forge {
+    font-size: 5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #e63946, #ff8c5a, #b91c2c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+}
+
+.enter-btn-dark {
+    background: rgba(230, 57, 70, 0.15);
+    border: 1.5px solid #e63946;
+    transition: all 0.3s;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-radius: 60px;
+    padding: 12px 36px;
+}
+
+.enter-btn-dark:hover {
+    background: #e63946;
+    color: black;
+    box-shadow: 0 0 24px #e63946;
+    transform: scale(1.02);
+}
+
+/* scrollbar rugged */
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-track {
+    background: var(--dark-bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--dark-accent);
+    border-radius: 10px;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* smooth loader fade */
+.fade-in-up {
+    animation: fadeUp 0.6s ease-out;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+<body class="dark-mood">
+
+<canvas id="particle-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.35;"></canvas>
+
+<!-- ENTRANCE: MASCULINE, DARK, MYSTERIOUS -->
+<div id="entrance-gate">
+    <div class="entrance-glitch px-6 text-center">
+        <div class="text-xs tracking-[0.3rem] text-red-500/70 font-mono mb-3">// ABENI EXECUTION TERMINAL //</div>
+        <div class="brand-forge text-7xl md:text-8xl font-black">FLESH &<br>FLOW</div>
+        <div class="w-16 h-[2px] bg-gradient-to-r from-red-600 to-transparent mx-auto my-5"></div>
+        <p class="text-gray-400 max-w-md text-sm font-light tracking-wide">Discipline over emotion. Precision over impulse. Forge your trading legacy.</p>
+        <button id="gateUnlockBtn" class="enter-btn-dark mt-10 uppercase text-sm font-bold tracking-wider">
+            ⚡ ENTER THE FORGE ⚡
+        </button>
+        <div class="absolute bottom-6 left-0 right-0 text-[9px] text-gray-500 text-center uppercase tracking-wider">raw analytics · zero fluff</div>
+    </div>
+</div>
+
+<!-- MAIN APP: DARK EXECUTION MODULE -->
+<div id="main-app" class="max-w-7xl mx-auto px-5 py-6 opacity-0 transition-all duration-900 relative z-10">
+
+    <!-- header: aggressive yet smooth -->
+    <header class="flex flex-wrap justify-between items-center gap-4 mb-10 fade-in-up">
+        <div>
+            <h1 class="text-5xl font-black tracking-tighter"><span class="bg-gradient-to-r from-red-500 to-orange-400 bg-clip-text text-transparent">ABENI</span> <span class="text-2xl text-gray-500">⟡</span></h1>
+            <div class="flex items-center gap-3 mt-2">
+                <div class="live-dot-brutal"></div>
+                <p id="live-date" class="text-xs font-mono text-gray-400"></p>
+                <span class="text-[10px] text-gray-500 uppercase tracking-wide border-l border-gray-700 pl-3">execution mode</span>
+            </div>
+        </div>
+        <div class="flex gap-3 items-center flex-wrap">
+            <!-- DUAL MOOD: DARK (default) + WARM (cozy alt) -->
+            <div class="mood-switch-brutal" id="moodToggle">
+                <div data-mood="dark" class="mood-opt active" id="darkMoodBtn">🌑 DARK FORGE</div>
+                <div data-mood="warm" class="mood-opt" id="warmMoodBtn">🔥 WARM HEARTH</div>
+            </div>
+            <button onclick="exportToCSV()" class="forge-card px-4 py-2 text-xs font-bold tracking-wide bg-transparent border">📁 EXPORT CSV</button>
+            <button onclick="clearAllTrades()" class="forge-card px-4 py-2 text-xs font-bold tracking-wide bg-transparent border hover:border-red-500 transition">🗑️ CLEAR ALL</button>
+        </div>
+    </header>
+
+    <!-- STATS: aggressive numeric focus -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-10 fade-in-up" style="animation-delay: 0.05s;">
+        <div class="forge-card p-5 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">avg win</div>
+            <div class="stat-value text-red-400" id="avgWin">$0</div>
+        </div>
+        <div class="forge-card p-5 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">net pnl</div>
+            <div class="stat-value" id="pnl">$0</div>
+        </div>
+        <div class="forge-card p-5 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">win rate</div>
+            <div class="stat-value text-emerald-400" id="win">0%</div>
+        </div>
+        <div class="forge-card p-5 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">total trades</div>
+            <div class="stat-value" id="count">0</div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-7">
+        <!-- LEFT: trade execution panel -->
+        <div class="lg:col-span-4 space-y-6">
+            <div class="forge-card p-6">
+                <h2 class="text-lg font-bold flex items-center gap-2 mb-5"><span class="w-1.5 h-5 bg-red-500 rounded-full"></span> ⚡ EXECUTE TRADE</h2>
+                <form id="tradeForm" class="space-y-4">
+                    <input id="symbol" placeholder="SYMBOL (e.g., XAUUSD, USDJPY)" class="rounded-xl" autocomplete="off" required>
+                    <div class="grid grid-cols-2 gap-3">
+                        <select id="type" class="rounded-xl font-bold">
+                            <option value="Long">📈 LONG</option>
+                            <option value="Short">📉 SHORT</option>
+                        </select>
+                        <input id="pnlInput" type="number" step="any" placeholder="PnL $ (e.g., +420 / -69)" class="rounded-xl" required>
+                    </div>
+                    <textarea id="note" rows="2" placeholder="✍️  battle notes / edge / psychology" class="rounded-xl"></textarea>
+                    <button class="btn-forge w-full py-3 rounded-xl text-sm uppercase font-bold tracking-wide">✧ COMMIT TRADE ✧</button>
+                </form>
+                <div class="text-[10px] text-center mt-4 text-gray-500 font-mono">risk management · raw performance</div>
+            </div>
+            <!-- win loss doughnut -->
+            <div class="forge-card p-6">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">📊 WIN/LOSS RATIO</h3>
+                <div class="h-44 flex justify-center"><canvas id="ratioChart"></canvas></div>
+            </div>
+            <!-- quick insights: best trade -->
+            <div class="forge-card p-5 hidden lg:block">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold uppercase text-gray-400">best trade</span>
+                    <span class="text-xs font-black" id="bestTradePreview">—</span>
+                </div>
+                <div class="mt-2 text-[9px] text-gray-500" id="bestTradeMeta">No trades yet</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: CHART + HISTORY (completely free, starts from zero) -->
+        <div class="lg:col-span-8 space-y-7">
+            <div class="forge-card p-5">
+                <div class="flex justify-between items-center mb-3 flex-wrap">
+                    <h2 class="text-xl font-black tracking-tight">EQUITY CURVE</h2>
+                    <div class="flex items-center gap-2"><div class="live-dot-brutal"></div><span class="text-[9px] font-mono text-gray-400">cumulative PnL · starts at $0</span></div>
+                </div>
+                <div class="h-64"><canvas id="growthChart"></canvas></div>
+            </div>
+            <div class="forge-card overflow-hidden">
+                <div class="p-5 border-b border-dark-border flex justify-between items-center">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-red-400/80">📜 TRADE LEDGER</h3>
+                    <span class="text-[9px] font-mono text-gray-500">double-click note to edit · start from zero — add your first trade</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left forge-table">
+                        <thead class="text-[9px] uppercase tracking-wider text-gray-500 bg-dark-bg-secondary/30">
+                            <tr><th class="p-4">ASSET</th><th class="p-4">RESULT</th><th class="p-4">NOTES</th><th class="p-4 text-right">ACTION</th></tr>
+                        </thead>
+                        <tbody id="trade-list" class="divide-y"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ========== COMPLETELY FREE LEDGER — STARTS FROM ZERO ==========
+// No demo trades loaded by default. User starts with empty array.
+let trades = [];
+let growthChart, ratioChart;
+let currentMood = localStorage.getItem("forgeMood") || "dark";
+
+// Load any existing user data, but if empty — start truly from zero
+const storedTrades = localStorage.getItem("tradesForge");
+if (storedTrades) {
+    try {
+        const parsed = JSON.parse(storedTrades);
+        if (Array.isArray(parsed)) trades = parsed;
+        else trades = [];
+    } catch(e) { trades = []; }
+} else {
+    trades = []; // absolutely zero trades, free slate
+}
+
+// DOM references
+const entrance = document.getElementById('entrance-gate');
+const mainApp = document.getElementById('main-app');
+
+// unlock entrance
+document.getElementById('gateUnlockBtn').addEventListener('click', () => {
+    entrance.style.transform = 'translateY(-100%)';
+    entrance.style.opacity = '0';
+    setTimeout(() => {
+        entrance.style.display = 'none';
+        mainApp.classList.remove('opacity-0');
+        mainApp.style.opacity = '1';
+        initDashboard();
+        setupParticles();
+        applyMood(currentMood);
+        renderFullUI();
+    }, 900);
+});
+
+// mood system
+function applyMood(mood) {
+    currentMood = mood;
+    const body = document.body;
+    if (mood === 'dark') {
+        body.classList.remove('warm-mood');
+        localStorage.setItem('forgeMood', 'dark');
+        document.getElementById('darkMoodBtn').classList.add('active');
+        document.getElementById('warmMoodBtn').classList.remove('active');
+        document.documentElement.style.setProperty('--dark-accent', '#e63946');
+        document.documentElement.style.setProperty('--dark-accent-glow', '#e6394655');
+    } else {
+        body.classList.add('warm-mood');
+        localStorage.setItem('forgeMood', 'warm');
+        document.getElementById('warmMoodBtn').classList.add('active');
+        document.getElementById('darkMoodBtn').classList.remove('active');
+        document.documentElement.style.setProperty('--dark-accent', '#c17b4c');
+        document.documentElement.style.setProperty('--dark-accent-glow', '#c17b4c66');
+    }
+    if (growthChart) {
+        const gridColor = mood === 'dark' ? 'rgba(80,80,100,0.2)' : 'rgba(150,110,70,0.15)';
+        growthChart.options.scales.y.grid.color = gridColor;
+        growthChart.update();
+    }
+    if (ratioChart) ratioChart.update();
+    updateBestTradePreview();
+}
+document.getElementById('darkMoodBtn').addEventListener('click', () => applyMood('dark'));
+document.getElementById('warmMoodBtn').addEventListener('click', () => applyMood('warm'));
+
+// live date
+document.getElementById('live-date').innerHTML = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+
+function initDashboard() {
+    const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+    growthChart = new Chart(ctxGrowth, {
+        type: 'line',
+        data: { labels: [], datasets: [{ data: [], borderColor: '#e63946', borderWidth: 3, tension: 0.2, fill: true, backgroundColor: 'rgba(230,57,70,0.08)', pointRadius: 3, pointBackgroundColor: '#e63946', pointBorderColor: '#000' }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: false, tooltip: { backgroundColor: '#111', titleColor: '#e63946', bodyColor: '#ccc' } }, scales: { x: { display: false }, y: { grid: { color: 'rgba(80,80,100,0.2)' }, title: { display: true, text: 'Equity ($)', color: '#aaa' }, beginAtZero: true } } }
+    });
+    const ctxRatio = document.getElementById('ratioChart').getContext('2d');
+    ratioChart = new Chart(ctxRatio, {
+        type: 'doughnut',
+        data: { labels: ['Wins', 'Losses'], datasets: [{ data: [0, 0], backgroundColor: ['#e63946', '#4a4e6b'], borderWidth: 0, cutout: '65%' }] },
+        options: { plugins: { legend: { position: 'bottom', labels: { color: '#aaa', font: { size: 10 } } } } }
+    });
+}
+
+function updateStatsAndCurve() {
+    const totalPnL = trades.reduce((acc, t) => acc + t.pnl, 0);
+    const winsArr = trades.filter(t => t.pnl > 0);
+    const lossesArr = trades.filter(t => t.pnl <= 0);
+    const winCount = winsArr.length;
+    const avgWin = winsArr.length ? winsArr.reduce((s, t) => s + t.pnl, 0) / winsArr.length : 0;
+    const winRate = trades.length ? (winCount / trades.length) * 100 : 0;
+    document.getElementById('avgWin').innerHTML = `$${avgWin.toFixed(2)}`;
+    const pnlElem = document.getElementById('pnl');
+    pnlElem.innerHTML = `${totalPnL >= 0 ? '+' : ''}${totalPnL.toFixed(2)}`;
+    pnlElem.className = `stat-value ${totalPnL >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+    document.getElementById('win').innerHTML = `${Math.round(winRate)}%`;
+    document.getElementById('count').innerHTML = trades.length;
+    
+    // EQUITY CURVE: starts from ZERO, cumulative sum of PnL in chronological order
+    let cumulative = [];
+    let runningTotal = 0;
+    const chronological = [...trades].reverse(); // oldest to newest
+    for (let i = 0; i < chronological.length; i++) {
+        runningTotal += chronological[i].pnl;
+        cumulative.push(runningTotal);
+    }
+    if (growthChart) {
+        growthChart.data.labels = cumulative.map((_, idx) => idx);
+        growthChart.data.datasets[0].data = cumulative;
+        growthChart.update();
+    }
+    if (ratioChart) ratioChart.data.datasets[0].data = [winCount, lossesArr.length];
+    if (ratioChart) ratioChart.update();
+    updateBestTradePreview();
+    // Also save to localStorage after every update to persist user's free ledger
+    localStorage.setItem("tradesForge", JSON.stringify(trades));
+}
+
+function updateBestTradePreview() {
+    if (trades.length === 0) {
+        document.getElementById('bestTradePreview').innerHTML = '—';
+        document.getElementById('bestTradeMeta').innerHTML = 'No executions yet — add a trade';
+        return;
+    }
+    const best = [...trades].sort((a,b) => b.pnl - a.pnl)[0];
+    if (best && best.pnl > 0) {
+        document.getElementById('bestTradePreview').innerHTML = `+${best.pnl.toFixed(2)} (${best.symbol})`;
+        document.getElementById('bestTradeMeta').innerHTML = `${best.type} · ${best.date || best.timestamp || 'recent'}`;
+    } else {
+        document.getElementById('bestTradePreview').innerHTML = `${best?.pnl.toFixed(2)} ${best?.symbol}`;
+        document.getElementById('bestTradeMeta').innerHTML = best?.type || '—';
+    }
+}
+
+function renderTradeList() {
+    const container = document.getElementById('trade-list');
+    if (!container) return;
+    if (trades.length === 0) {
+        container.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 text-sm font-mono">✨ Free ledger — start from zero. Add your first trade above. ✨</td></tr>`;
+        return;
+    }
+    container.innerHTML = trades.map(t => `
+        <tr class="group transition" data-id="${t.id}">
+            <td class="p-4"><div class="font-bold text-md">${t.symbol}</div><div class="text-[9px] text-gray-500 font-mono">${t.date || t.timestamp || 'today'} | ${t.type}</div></td>
+            <td class="p-4"><div class="font-black ${t.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'} text-lg">${t.pnl >= 0 ? '+' : ''}${t.pnl.toFixed(2)}</div></td>
+            <td class="p-4 max-w-[180px]"><div class="text-xs text-gray-300 italic truncate" title="${t.note || ''}">${t.note ? (t.note.length > 35 ? t.note.slice(0,32)+'…' : t.note) : '—'}</div></td>
+            <td class="p-4 text-right"><button onclick="window.removeTrade(${t.id})" class="text-gray-500 hover:text-red-400 transition text-sm font-bold">✕</button></td>
+        </tr>
+    `).join('');
+    
+    // attach inline edit (double click note)
+    document.querySelectorAll('#trade-list tr').forEach(row => {
+        const noteCell = row.cells[2];
+        if (noteCell) {
+            noteCell.style.cursor = 'pointer';
+            noteCell.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                const tradeId = parseInt(row.getAttribute('data-id'));
+                const trade = trades.find(t => t.id === tradeId);
+                if (trade) {
+                    const newNote = prompt('✍️ Edit trade note / reflection:', trade.note || '');
+                    if (newNote !== null) {
+                        trade.note = newNote.slice(0, 100);
+                        localStorage.setItem("tradesForge", JSON.stringify(trades));
+                        renderTradeList();
+                        updateStatsAndCurve();
+                    }
+                }
+            });
+        }
+    });
+}
+
+window.removeTrade = function(id) {
+    trades = trades.filter(t => t.id !== id);
+    localStorage.setItem("tradesForge", JSON.stringify(trades));
+    renderTradeList();
+    updateStatsAndCurve();
+};
+
+// Form submit handler — adds trade to the free ledger
+document.getElementById('tradeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pnlVal = parseFloat(document.getElementById('pnlInput').value);
+    if (isNaN(pnlVal)) return;
+    const symbolValue = document.getElementById('symbol').value.toUpperCase().trim();
+    if (!symbolValue) {
+        alert("Please enter a symbol (e.g., XAUUSD, USDJPY)");
+        return;
+    }
+    const newTrade = {
+        id: Date.now(),
+        symbol: symbolValue,
+        type: document.getElementById('type').value,
+        pnl: pnlVal,
+        note: document.getElementById('note').value.slice(0, 100),
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        date: new Date().toLocaleDateString([], { month: 'short', day: 'numeric' })
+    };
+    trades.unshift(newTrade);
+    localStorage.setItem("tradesForge", JSON.stringify(trades));
+    document.getElementById('tradeForm').reset();
+    renderTradeList();
+    updateStatsAndCurve();
+    // smooth micro interaction
+    const btn = e.submitter;
+    if(btn) { btn.style.transform = 'scale(0.96)'; setTimeout(() => { if(btn) btn.style.transform = ''; }, 150); }
+});
+
+// Clear all trades — reset to zero, free slate
+window.clearAllTrades = function() {
+    if (confirm("⚠️ Clear entire trade ledger? This will delete all trades and reset to zero. This action cannot be undone.")) {
+        trades = [];
+        localStorage.setItem("tradesForge", JSON.stringify(trades));
+        renderTradeList();
+        updateStatsAndCurve();
+    }
+};
+
+// Export CSV
+window.exportToCSV = function() {
+    if (trades.length === 0) {
+        alert("No trades to export. Add some trades first.");
+        return;
+    }
+    let csvContent = "Symbol,Type,PnL,Date,Note\n";
+    trades.forEach(t => { csvContent += `"${t.symbol}",${t.type},${t.pnl},${t.date || t.timestamp || ''},"${(t.note || '').replace(/"/g, '""')}"\n`; });
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `Abeni_Trades_${new Date().toISOString().slice(0,10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+};
+
+// Smooth particle system
+function setupParticles() {
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let width, height;
+    function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+    }
+    function createParticles(count) {
+        particles = [];
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2 + 1,
+                alpha: Math.random() * 0.3 + 0.1,
+                vx: (Math.random() - 0.5) * 0.2,
+                vy: (Math.random() - 0.5) * 0.1,
+            });
+        }
+    }
+    function animate() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        const isWarm = document.body.classList.contains('warm-mood');
+        for (let p of particles) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+            ctx.fillStyle = isWarm ? `rgba(193, 123, 76, ${p.alpha*0.5})` : `rgba(230, 57, 70, ${p.alpha*0.45})`;
+            ctx.fill();
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = width;
+            if (p.x > width) p.x = 0;
+            if (p.y < 0) p.y = height;
+            if (p.y > height) p.y = 0;
+        }
+        requestAnimationFrame(animate);
+    }
+    window.addEventListener('resize', () => { resizeCanvas(); createParticles(85); });
+    resizeCanvas();
+    createParticles(85);
+    animate();
+}
+
+function renderFullUI() {
+    renderTradeList();
+    updateStatsAndCurve();
+}
+
+// Initialize on load (with zero trades by default)
+window.addEventListener('load', () => {
+    // Ensure trades array is fresh from localStorage, but if empty, stays empty (true zero)
+    if (localStorage.getItem("tradesForge")) {
+        trades = JSON.parse(localStorage.getItem("tradesForge"));
+    } else {
+        trades = [];
+    }
+    // If somehow entrance still visible, dashboard will init after unlock
+    if (entrance.style.display !== 'none') {
+        // wait for unlock
+    } else {
+        initDashboard(); 
+        applyMood(currentMood); 
+        setupParticles(); 
+        renderFullUI();
+    }
+});
+</script>
+</body>
+</html>

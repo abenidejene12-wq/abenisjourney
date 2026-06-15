@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Athena Trade | High-End Performance Dashboard</title>
+    <!-- Google Fonts + Premium Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (Pro-like icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- GSAP for buttery smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0A0C14, #03050A);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 2rem;
+            color: #F1F5F9;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* animated grain overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .dashboard {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* premium glass quick actions */
+        .quick-actions {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: rgba(20, 25, 36, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(108, 134, 247, 0.3);
+            border-radius: 80px;
+            padding: 0.85rem 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+            color: #EFF3F8;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .action-btn i {
+            font-size: 1.1rem;
+            color: #6C86F7;
+            transition: transform 0.2s;
+        }
+
+        .action-btn:hover {
+            background: rgba(40, 48, 68, 0.9);
+            border-color: #6C86F7;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(108, 134, 247, 0.25);
+        }
+
+        .action-btn:hover i {
+            transform: scale(1.1);
+        }
+
+        /* main grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+        }
+
+        /* glassmorphic cards */
+        .glass-card {
+            background: rgba(14, 18, 28, 0.65);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 48px -16px rgba(0, 0, 0, 0.6);
+            border-color: rgba(108, 134, 247, 0.2);
+        }
+
+        .profile-card {
+            padding: 1.8rem 1.8rem;
+        }
+
+        .profile-header {
+            font-size: 1.35rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFFFFF, #B9C3FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        /* animated gauge */
+        .gauge-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 0.5rem 0 1.2rem;
+        }
+
+        .winrate-gauge {
+            width: 210px;
+            height: 110px;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+        }
+
+        .metric-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin: 1.5rem 0;
+        }
+
+        .metric-item {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 1rem 0.8rem;
+            text-align: center;
+            flex: 1;
+            border: 1px solid rgba(108, 134, 247, 0.15);
+            transition: all 0.2s;
+        }
+
+        .metric-item:hover {
+            border-color: #6C86F7;
+            background: rgba(108, 134, 247, 0.05);
+        }
+
+        .metric-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #9CA3CF;
+        }
+
+        .metric-value {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #FFF, #BDC7FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .profit-positive {
+            background: linear-gradient(145deg, #4ADE80, #22C55E);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* right panel charts */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .chart-card, .calendar-card {
+            padding: 1.5rem 1.6rem;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #A0A9CE;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* modern bar chart with glow */
+        .bar-chart-modern {
+            display: flex;
+            justify-content: space-around;
+            gap: 1rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        .bar-container {
+            flex: 1;
+            text-align: center;
+        }
+
+        .bar-glow {
+            background: linear-gradient(180deg, #3B57D9, #1F3280);
+            height: var(--h);
+            min-height: 6px;
+            border-radius: 12px;
+            width: 100%;
+            transition: height 0.6s cubic-bezier(0.22, 0.97, 0.36, 1.05);
+            box-shadow: 0 0 12px rgba(108, 134, 247, 0.4);
+        }
+
+        .bar-glow.profit {
+            background: linear-gradient(180deg, #FACC15, #CA8A04);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
+        }
+        .bar-glow.recovery {
+            background: linear-gradient(180deg, #22C55E, #15803D);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.3);
+        }
+
+        /* premium table design */
+        .calendar-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 6px;
+        }
+
+        .calendar-table th {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #7C86A6;
+            padding: 0.6rem 0;
+            text-align: center;
+        }
+
+        .calendar-table td {
+            text-align: center;
+            padding: 0.6rem 0.2rem;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            font-weight: 500;
+        }
+
+        .trade-value {
+            font-weight: 700;
+        }
+
+        .positive-pl {
+            color: #4ADE80;
+            text-shadow: 0 0 5px rgba(74, 222, 128, 0.3);
+        }
+
+        .negative-pl {
+            color: #F87171;
+        }
+
+        .summary-cell {
+            background: rgba(108, 134, 247, 0.1);
+            font-weight: 700;
+        }
+
+        /* interactive hover */
+        .interactive-row {
+            transition: all 0.2s;
+        }
+        .interactive-row:hover td {
+            background: rgba(108, 134, 247, 0.1);
+            transform: scale(1.01);
+        }
+
+        .stats-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .badge-glow {
+            background: linear-gradient(135deg, #1E293B, #0F172A);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border-left: 2px solid #6C86F7;
+        }
+
+        @media (max-width: 1000px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+        /* smooth numbers */
+        .count-up {
+            transition: all 0.2s;
+        }
+        button {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <div class="quick-actions">
+        <div class="action-btn" id="tradeEntryBtn"><i class="fas fa-bolt"></i> TRADE ENTRY</div>
+        <div class="action-btn" id="dailyReviewBtn"><i class="fas fa-journal-whills"></i> DAILY REVIEW</div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- LEFT: PERFORMANCE PROFILE -->
+        <div class="glass-card profile-card">
+            <div class="profile-header">
+                <i class="fas fa-crown" style="color: #FFD966;"></i> Performance Profile
+            </div>
+            <div class="gauge-wrapper">
+                <svg viewBox="0 0 220 120" class="winrate-gauge">
+                    <path d="M 30 95 A 80 80 0 0 1 190 95" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16" stroke-linecap="round"/>
+                    <path id="gaugeArcFill" d="M 30 95 A 80 80 0 0 1 190 95" fill="none" stroke="url(#gaugeGradient)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 251.32"/>
+                    <defs>
+                        <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#6C86F7" />
+                            <stop offset="100%" stop-color="#A855F7" />
+                        </linearGradient>
+                    </defs>
+                    <text x="110" y="80" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="middle" dominant-baseline="middle">50.0%</text>
+                    <text x="110" y="103" fill="#9CA3AF" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="1">WIN RATE</text>
+                </svg>
+            </div>
+            <div class="metric-group">
+                <div class="metric-item"><div class="metric-label">RECOVERY FACTOR</div><div class="metric-value" id="recoveryValue">2.45</div></div>
+                <div class="metric-item"><div class="metric-label">PROFIT FACTOR</div><div class="metric-value" id="profitFactorVal">5.50</div></div>
+                <div class="metric-item"><div class="metric-label">WIN RATE</div><div class="metric-value profit-positive">50.0%</div></div>
+            </div>
+            <div class="metric-group">
+                <div class="metric-item"><div class="metric-label">TOTAL P&L</div><div class="metric-value profit-positive" id="totalPL">$1.8K</div></div>
+                <div class="metric-item"><div class="metric-label">RETURNS</div><div class="metric-value profit-positive" id="returnsVal">18.0%</div></div>
+                <div class="metric-item"><div class="metric-label">TRADES</div><div class="metric-value" id="tradesCount">8</div></div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: CHARTS + CALENDAR -->
+        <div class="right-panel">
+            <div class="glass-card chart-card">
+                <div class="section-title"><i class="fas fa-chart-line" style="color:#6C86F7"></i> RISK METRICS & CONSISTENCY</div>
+                <div class="bar-chart-modern">
+                    <div class="bar-container"><div class="bar-glow" id="consistencyBar" style="--h: 85px; height:85px"></div><div class="bar-label" style="margin-top:8px; font-weight:600">Consistency<br><span style="color:#A0A9CE">85</span></div></div>
+                    <div class="bar-container"><div class="bar-glow profit" id="profitFactorBar" style="--h: 98px; height:98px"></div><div class="bar-label" style="margin-top:8px; font-weight:600">Profit Factor<br><span style="color:#FACC15">5.50</span></div></div>
+                    <div class="bar-container"><div class="bar-glow recovery" id="recoveryBar" style="--h: 58px; height:58px"></div><div class="bar-label" style="margin-top:8px; font-weight:600">Recovery Factor<br><span style="color:#22C55E">2.45</span></div></div>
+                </div>
+                <div class="stats-footer">
+                    <div class="badge-glow"><i class="fas fa-chart-simple"></i> Consistency Score: 85%</div>
+                    <div class="badge-glow"><i class="fas fa-trophy"></i> Sharpe: 2.1</div>
+                </div>
+            </div>
+
+            <!-- CALENDAR CARD (premium) -->
+            <div class="glass-card calendar-card">
+                <div class="section-title"><i class="far fa-calendar-alt"></i> JANUARY 2026 · WEEKLY HEAT</div>
+                <table class="calendar-table">
+                    <thead>
+                        <tr><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SUMMARY</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="interactive-row">
+                            <td>29</td><td>30</td><td>31</td><td>1</td><td>2</td>
+                            <td class="summary-cell">1 trade<br><span class="negative-pl">-100.0</span></td>
+                        </tr>
+                        <tr class="interactive-row" style="border-bottom: 2px solid rgba(108,134,247,0.2);">
+                            <td colspan="5" style="text-align: right; font-size:0.7rem; background:transparent;">Net P&L :</td>
+                            <td class="negative-pl" style="background:rgba(0,0,0,0.2)">-100.0</td>
+                        </tr>
+                        <tr class="interactive-row">
+                            <td>5</td><td>6</td><td>7</td><td>8</td><td>9</td>
+                            <td class="summary-cell">7 trades<br><span class="positive-pl">+1.9K</span></td>
+                        </tr>
+                        <tr class="interactive-row">
+                            <td class="positive-pl">+400.0</td>
+                            <td class="positive-pl">+500.0</td>
+                            <td class="positive-pl">+500.0</td>
+                            <td class="positive-pl">+500.0</td>
+                            <td class="positive-pl">+500.0</td>
+                            <td class="summary-cell positive-pl" style="font-weight:800">+1.9K</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px;">
+                    <div><i class="fas fa-chart-line" style="color:#22C55E"></i> <strong style="font-size:1.1rem;">P/L: $1.8K</strong> &nbsp; | &nbsp; Trades: 8</div>
+                    <div><i class="fas fa-fire-flame-curved" style="color:#FACC15"></i> Profit Factor 5.50</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top: 2rem; text-align: center; font-size: 0.7rem; opacity: 0.5; display: flex; justify-content: center; gap: 1.5rem;">
+        <span><i class="fas fa-chart-pie"></i> High-end execution</span>
+        <span><i class="fas fa-shield-alt"></i> Real-time sync</span>
+    </div>
+</div>
+
+<script>
+    // GSAP & counting animation + gauge dynamic 
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Animate gauge (50% of half circle)
+    const arcPath = document.getElementById('gaugeArcFill');
+    const totalLength = Math.PI * 80; // radius 80 => half circumference ~251.32
+    const winPercent = 50;
+    const dashLen = (winPercent / 100) * totalLength;
+    if(arcPath) {
+        arcPath.style.strokeDasharray = `0 ${totalLength}`;
+        // Animate stroke-dasharray
+        gsap.to(arcPath, {
+            strokeDasharray: `${dashLen} ${totalLength}`,
+            duration: 1.8,
+            ease: "back.out(0.6)"
+        });
+    }
+    
+    // Number counting animation for metrics
+    function animateNumber(element, start, end, decimals = 1, prefix = '', suffix = '') {
+        if(!element) return;
+        let obj = { val: start };
+        gsap.to(obj, {
+            val: end,
+            duration: 1.2,
+            ease: "power2.out",
+            onUpdate: () => {
+                let value = obj.val;
+                if(decimals === 0) value = Math.round(value);
+                else value = value.toFixed(decimals);
+                if(prefix === '$') element.innerText = `$${value}${suffix}`;
+                else if(prefix === '%') element.innerText = `${value}%`;
+                else element.innerText = `${value}${suffix}`;
+            }
+        });
+    }
+    
+    // Update dynamic counters (but some values are fixed per spec, we add smooth counting)
+    const totalPlElem = document.getElementById('totalPL');
+    const returnsElem = document.getElementById('returnsVal');
+    const tradesElem = document.getElementById('tradesCount');
+    const profitFactorElem = document.getElementById('profitFactorVal');
+    const recoveryElem = document.getElementById('recoveryValue');
+    
+    if(totalPlElem) animateNumber(totalPlElem, 0, 1.8, 1, '$', 'K');
+    if(returnsElem) animateNumber(returnsElem, 0, 18, 1, '%', '');
+    if(tradesElem) animateNumber(tradesElem, 0, 8, 0, '', '');
+    if(profitFactorElem) animateNumber(profitFactorElem, 0, 5.50, 2, '', '');
+    if(recoveryElem) animateNumber(recoveryElem, 0, 2.45, 2, '', '');
+    
+    // bars height animation subtle entrance
+    const consistencyBar = document.getElementById('consistencyBar');
+    const profitBar = document.getElementById('profitFactorBar');
+    const recoveryBar = document.getElementById('recoveryBar');
+    
+    if(consistencyBar) {
+        gsap.fromTo(consistencyBar, { height: 0 }, { height: "85px", duration: 0.9, ease: "bounce.out", delay: 0.2 });
+    }
+    if(profitBar) {
+        gsap.fromTo(profitBar, { height: 0 }, { height: "98px", duration: 0.9, ease: "bounce.out", delay: 0.25 });
+    }
+    if(recoveryBar) {
+        gsap.fromTo(recoveryBar, { height: 0 }, { height: "58px", duration: 0.9, ease: "bounce.out", delay: 0.3 });
+    }
+    
+    // hover on trade rows add micro fx
+    const rows = document.querySelectorAll('.interactive-row');
+    rows.forEach(row => {
+        row.addEventListener('mouseenter', () => {
+            gsap.to(row, { scale: 1.01, duration: 0.2, backgroundColor: "rgba(108,134,247,0.05)" });
+        });
+        row.addEventListener('mouseleave', () => {
+            gsap.to(row, { scale: 1, duration: 0.2, backgroundColor: "transparent" });
+        });
+    });
+    
+    // Buttons with stylish ripple effect and modals
+    const tradeBtn = document.getElementById('tradeEntryBtn');
+    const reviewBtn = document.getElementById('dailyReviewBtn');
+    
+    function createRipple(event, btn) {
+        const circle = document.createElement('div');
+        const rect = btn.getBoundingClientRect();
+        const diameter = Math.max(rect.width, rect.height);
+        circle.style.width = circle.style.height = `${diameter}px`;
+        circle.style.position = 'absolute';
+        circle.style.borderRadius = '50%';
+        circle.style.background = 'radial-gradient(circle, rgba(108,134,247,0.5) 0%, rgba(168,85,247,0) 70%)';
+        circle.style.left = `${event.clientX - rect.left - diameter/2}px`;
+        circle.style.top = `${event.clientY - rect.top - diameter/2}px`;
+        circle.style.pointerEvents = 'none';
+        circle.style.transform = 'scale(0)';
+        circle.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+        btn.style.position = 'relative';
+        btn.style.overflow = 'hidden';
+        btn.appendChild(circle);
+        requestAnimationFrame(() => {
+            circle.style.transform = 'scale(4)';
+            circle.style.opacity = '0';
+        });
+        setTimeout(() => circle.remove(), 500);
+    }
+    
+    if(tradeBtn) {
+        tradeBtn.addEventListener('click', (e) => {
+            createRipple(e, tradeBtn);
+            // Simulate high-end trade modal
+            alert("🚀 Trade Entry Terminal\n• Market Order Ready\n• Smart Routing Enabled");
+        });
+    }
+    if(reviewBtn) {
+        reviewBtn.addEventListener('click', (e) => {
+            createRipple(e, reviewBtn);
+            alert("📊 Daily Review\nPerformance score: A+\nWin rate 50% | Sharp ratio optimal");
+        });
+    }
+    
+    // Smooth floating effect to the cards
+    gsap.fromTo('.glass-card', 
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: "power3.out" }
+    );
+    gsap.fromTo('.action-btn', 
+        { y: -20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, delay: 0.2, stagger: 0.1 }
+    );
+    
+    // extra win rate text update (sync)
+    const winRateGaugeText = document.querySelector('.winrate-gauge text');
+    if(winRateGaugeText) {
+        let count = { val: 0 };
+        gsap.to(count, {
+            val: 50,
+            duration: 1.2,
+            onUpdate: () => {
+                winRateGaugeText.textContent = count.val.toFixed(1) + '%';
+            }
+        });
+    }
+    
+    // profit factor bar tooltip like interaction
+    const profitHint = document.querySelector('.bar-container:nth-child(2) .bar-label span');
+    if(profitHint) {
+        profitHint.style.cursor = 'help';
+        profitHint.title = "Profit Factor: Gross profits / Gross losses = 5.50";
+    }
+    
+    // subtle pulsing on total P&L
+    const plValueSpan = document.querySelector('.metric-value.profit-positive');
+    if(plValueSpan) {
+        setInterval(() => {
+            gsap.to(plValueSpan, { scale: 1.02, duration: 0.3, yoyo: true, repeat: 1, ease: "power1.inOut" });
+        }, 3000);
+    }
+    
+    // Sync table extra dynamic representation: Since we have static values, we show live tooltips
+    const cells = document.querySelectorAll('.calendar-table td');
+    cells.forEach(cell => {
+        if(cell.innerText.includes('+')) {
+            cell.addEventListener('mouseenter', () => {
+                gsap.to(cell, { scale: 1.05, backgroundColor: "rgba(34,197,94,0.15)", duration: 0.2 });
+            });
+            cell.addEventListener('mouseleave', () => {
+                gsap.to(cell, { scale: 1, backgroundColor: "rgba(0,0,0,0.25)", duration: 0.2 });
+            });
+        }
+    });
+    
+    // add high end glow transitions to metric items
+    const metricItems = document.querySelectorAll('.metric-item');
+    metricItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            gsap.to(item, { borderColor: "#6C86F7", boxShadow: "0 0 16px rgba(108,134,247,0.2)", duration: 0.2 });
+        });
+        item.addEventListener('mouseleave', () => {
+            gsap.to(item, { borderColor: "rgba(108, 134, 247, 0.15)", boxShadow: "none", duration: 0.3 });
+        });
+    });
+</script>
+</body>
+</html>

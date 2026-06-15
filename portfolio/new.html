@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ECHOES OF EDGE • Life Lesson Vault</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* —————— FERAL, KINETIC, DARK AESTHETIC —————— */
+    :root {
+      --bg-abyss: #030507;
+      --bg-void: #0a1017;
+      --card-dark: #0f151f;
+      --card-shadow: #1a2330;
+      --border-bleed: #2a3442;
+      --text-ghost: #eef4ff;
+      --text-ash: #8e9fb1;
+      --ember: #e2b870;
+      --ember-bright: #f6cf8c;
+      --glow-ember: rgba(226, 184, 112, 0.3);
+      --delete-burn: #e28a6f;
+      --rift: linear-gradient(135deg, #0b111a 0%, #04070c 100%);
+    }
+
+    body {
+      background: var(--bg-abyss);
+      background-image: radial-gradient(circle at 25% 0%, rgba(30, 40, 55, 0.4) 0%, #030507 95%);
+      font-family: 'Inter', system-ui, -apple-system, 'SF Pro Text', 'Instrument Sans', sans-serif;
+      color: var(--text-ghost);
+      padding: 1.2rem 1.5rem 2rem;
+      min-height: 100vh;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* animated grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* header sculpt */
+    .cinematic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-bleed);
+      position: relative;
+    }
+    .title-glow h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      font-family: 'Instrument Sans', sans-serif;
+      letter-spacing: -0.03em;
+      background: linear-gradient(125deg, #f9efcf, var(--ember), #e9bf7a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .title-glow p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-ash);
+      letter-spacing: 1px;
+      margin-top: 6px;
+      border-left: 2px solid var(--ember);
+      padding-left: 12px;
+    }
+    .badge-ritual {
+      background: rgba(15, 21, 31, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--ember);
+      border-radius: 100px;
+      padding: 6px 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: monospace;
+      box-shadow: 0 0 8px var(--glow-ember);
+      color: var(--ember-bright);
+    }
+
+    /* morning ritual card (kinetic) */
+    .ritual-pulse {
+      background: var(--rift);
+      border-radius: 2rem;
+      border: 1px solid rgba(226, 184, 112, 0.3);
+      margin-bottom: 2rem;
+      transition: all 0.2s;
+      box-shadow: 0 15px 35px -15px black;
+    }
+    .reminder-core {
+      padding: 1.4rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .oracle-text {
+      flex: 2;
+    }
+    .oracle-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 600;
+      color: var(--ember);
+      font-family: monospace;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quote-sphere {
+      font-size: 1.3rem;
+      font-weight: 550;
+      font-family: 'Instrument Sans', sans-serif;
+      margin-top: 10px;
+      line-height: 1.4;
+      background: radial-gradient(ellipse at left, #ffffff10, transparent);
+      padding: 8px 0;
+      border-left: 3px solid var(--ember);
+      padding-left: 18px;
+      color: #f4efea;
+    }
+    .ritual-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-rite {
+      background: rgba(20, 28, 40, 0.8);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border-bleed);
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-family: monospace;
+      font-weight: 500;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: 0.25s;
+      color: var(--text-ghost);
+    }
+    .btn-rite:hover {
+      border-color: var(--ember);
+      color: var(--ember);
+      transform: scale(0.97);
+      background: #1a2332;
+    }
+
+    /* composer — brutalist but elegant */
+    .vessel-compose {
+      background: rgba(9, 14, 22, 0.75);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      border: 1px solid var(--border-bleed);
+      padding: 1.6rem 2rem;
+      margin-bottom: 2rem;
+      transition: box-shadow 0.3s;
+    }
+    .vessel-compose:focus-within {
+      box-shadow: 0 0 0 2px var(--glow-ember);
+    }
+    .compose-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      color: var(--ember);
+      font-family: monospace;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+    }
+    .lesson-raw {
+      width: 100%;
+      background: #05090f;
+      border: 1px solid var(--border-bleed);
+      border-radius: 1.4rem;
+      padding: 1rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 450;
+      font-family: 'Instrument Sans', sans-serif;
+      color: var(--text-ghost);
+      resize: vertical;
+      transition: 0.2s;
+    }
+    .lesson-raw:focus {
+      outline: none;
+      border-color: var(--ember);
+    }
+    .toolbar {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+    .btn-action {
+      background: #111a24;
+      border: none;
+      padding: 8px 26px;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-family: 'Instrument Sans', sans-serif;
+      cursor: pointer;
+      border: 1px solid var(--border-bleed);
+      color: var(--text-ghost);
+      transition: 0.2s;
+    }
+    .btn-primary-gold {
+      background: var(--ember);
+      border: none;
+      color: #030507;
+      font-weight: 800;
+      box-shadow: 0 2px 12px rgba(226, 184, 112, 0.4);
+    }
+    .btn-primary-gold:hover {
+      background: var(--ember-bright);
+      transform: translateY(-2px);
+    }
+
+    /* vault — scrollmagic grid */
+    .vault-curator {
+      background: radial-gradient(circle at 20% 10%, #0b111b, #03070e);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      border: 1px solid #23303e;
+    }
+    .vault-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--ember);
+      padding-left: 15px;
+    }
+    .vault-title span:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: var(--ember);
+      font-size: 0.85rem;
+    }
+    .lessons-grid-kinetic {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.2rem;
+      max-height: 480px;
+      overflow-y: auto;
+      padding: 0.2rem 0.2rem 0.6rem;
+    }
+    .lesson-tarot {
+      background: #0f1620e6;
+      backdrop-filter: blur(4px);
+      border: 1px solid #2a3546;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lesson-tarot:hover {
+      transform: translateY(-6px) rotate(0.5deg);
+      border-color: var(--ember);
+      background: #16202e;
+      box-shadow: 0 20px 25px -16px black;
+    }
+    .quote-glyph {
+      font-size: 1rem;
+      line-height: 1.45;
+      font-weight: 500;
+      font-family: 'Instrument Sans', sans-serif;
+      color: #f0f3fa;
+      word-break: break-word;
+    }
+    .quote-glyph::before {
+      content: "❝";
+      font-size: 1.2rem;
+      color: var(--ember);
+      margin-right: 5px;
+    }
+    .quote-glyph::after {
+      content: "❞";
+      font-size: 1.2rem;
+      color: var(--ember);
+      margin-left: 3px;
+    }
+    .card-totem {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      font-family: monospace;
+      color: var(--text-ash);
+      border-top: 1px dashed #2f3b48;
+      padding-top: 8px;
+    }
+    .delete-rune {
+      background: none;
+      border: none;
+      color: var(--text-ash);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 3rem;
+      transition: 0.2s;
+    }
+    .delete-rune:hover {
+      color: var(--delete-burn);
+      background: #2c1a1a;
+    }
+    .empty-abyss {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--text-ash);
+      font-family: monospace;
+    }
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.6rem;
+      font-family: monospace;
+      color: #4b5c72;
+      border-top: 1px solid #1f2a36;
+      padding-top: 1.5rem;
+    }
+
+    /* scrollbar custom */
+    .lessons-grid-kinetic::-webkit-scrollbar {
+      width: 4px;
+    }
+    .lessons-grid-kinetic::-webkit-scrollbar-track {
+      background: #141e2a;
+      border-radius: 10px;
+    }
+    .lessons-grid-kinetic::-webkit-scrollbar-thumb {
+      background: var(--ember);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 0.8rem; }
+      .title-glow h1 { font-size: 2rem; }
+      .reminder-core { flex-direction: column; align-items: flex-start; }
+      .quote-sphere { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="cinematic-header">
+    <div class="title-glow">
+      <h1>⟡ LIFE LESSON VAULT ⟡</h1>
+      <p>MEMENTO MORI · DAILY EDGE · NO SURRENDER</p>
+    </div>
+    <div class="badge-ritual">⚡ 11:11 || RITUAL KEEPER</div>
+  </div>
+
+  <!-- kinetic reminder banner (daily oracle) -->
+  <div class="ritual-pulse" id="oracleContainer">
+    <div class="reminder-core">
+      <div class="oracle-text">
+        <div class="oracle-label"><span>🌙 MORNING COUNCIL</span> <span>✦ today's sigil ✦</span></div>
+        <div class="quote-sphere" id="dailyOracleQuote">— forging wisdom from silence —</div>
+      </div>
+      <div class="ritual-actions">
+        <button id="shuffleOracleBtn" class="btn-rite">🌀 RESONATE</button>
+        <button id="silenceOracleBtn" class="btn-rite">🔮 VEIL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- composer core: forge new lessons -->
+  <div class="vessel-compose">
+    <div class="compose-header">
+      <span>✧ FORGE A LESSON / FRAGMENT ✧</span>
+      <span id="scriptCounter" style="font-family: monospace;">0 / 280</span>
+    </div>
+    <textarea id="lessonForge" class="lesson-raw" rows="2" placeholder="➤ carve your maxim... (max 280 characters) — e.g., 'Rise before the sun or not at all.'" maxlength="280"></textarea>
+    <div class="toolbar">
+      <button id="cancelForgeBtn" class="btn-action">⌫ VOID</button>
+      <button id="saveForgeBtn" class="btn-action btn-primary-gold">⚡ ENGRAVE ⚡</button>
+    </div>
+  </div>
+
+  <!-- vault: collection animated -->
+  <div class="vault-curator">
+    <div class="vault-title">
+      <span>⛋ CODEX OF EDGES ⛋</span>
+      <span style="font-size:0.55rem;">click to edit · delete to burn</span>
+    </div>
+    <div id="kineticGrid" class="lessons-grid-kinetic">
+      <div class="empty-abyss">🜁 no lessons ... inscribe your first truth.</div>
+    </div>
+  </div>
+  <footer>⎯ local memory · daily oracle awakens at dawn & every new day · browser notifications once per sol ⎯</footer>
+</div>
+
+<script>
+  // ============================================================
+  // LIFE LESSON VAULT — HYPNOTIC & FASCINATING
+  // ============================================================
+  const STORAGE_KEY = "LIFE_EDGE_VAULT";
+  const LAST_REMINDER_TRIGGER = "EDGE_LAST_DAY";
+  const REMINDER_SILENCED = "EDGE_SILENCE_FLAG";
+
+  // DOM refs
+  const lessonTextarea = document.getElementById("lessonForge");
+  const saveBtn = document.getElementById("saveForgeBtn");
+  const cancelBtn = document.getElementById("cancelForgeBtn");
+  const gridContainer = document.getElementById("kineticGrid");
+  const charSpan = document.getElementById("scriptCounter");
+  const dailyOracleSpan = document.getElementById("dailyOracleQuote");
+  const shuffleBtn = document.getElementById("shuffleOracleBtn");
+  const silenceBtn = document.getElementById("silenceOracleBtn");
+
+  // ---------- STORAGE ----------
+  function getAllLessons() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    try {
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch(e) { return []; }
+  }
+
+  function saveAllLessons(lessons) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lessons));
+  }
+
+  // ---------- helpers ----------
+  function updateCharCount() {
+    const len = lessonTextarea.value.length;
+    charSpan.innerText = `${len}/280`;
+    if (len > 250) charSpan.style.color = "#e2b870";
+    else charSpan.style.color = "#8e9fb1";
+  }
+
+  // add new lesson frag
+  function addLesson(text) {
+    if (!text || text.trim() === "") return false;
+    const trimmed = text.trim();
+    const lessons = getAllLessons();
+    const newLesson = {
+      id: Date.now() + "-" + Math.random().toString(36).substr(2, 6),
+      text: trimmed,
+      createdAt: new Date().toISOString(),
+    };
+    lessons.unshift(newLesson);
+    saveAllLessons(lessons);
+    renderKineticGrid();
+    refreshOracleRandom();  // ensure banner might update based on new vault
+    return true;
+  }
+
+  function updateLessonById(id, newText) {
+    if (!newText || newText.trim() === "") return false;
+    const lessons = getAllLessons();
+    const idx = lessons.findIndex(l => l.id == id);
+    if (idx === -1) return false;
+    lessons[idx].text = newText.trim();
+    lessons[idx].updatedAt = new Date().toISOString();
+    saveAllLessons(lessons);
+    renderKineticGrid();
+    refreshOracleRandom();
+    return true;
+  }
+
+  function deleteLessonById(id) {
+    let lessons = getAllLessons();
+    const filtered = lessons.filter(l => l.id != id);
+    if (filtered.length === lessons.length) return false;
+    saveAllLessons(filtered);
+    renderKineticGrid();
+    refreshOracleRandom();
+    return true;
+  }
+
+  // ---- ORACLE / DAILY REMINDER SYSTEM (fascinating ritual) ----
+  function getRandomQuoteFromVault() {
+    const lessons = getAllLessons();
+    if (lessons.length === 0) return null;
+    const rand = Math.floor(Math.random() * lessons.length);
+    return lessons[rand].text;
+  }
+
+  function refreshOracleRandom() {
+    const quote = getRandomQuoteFromVault();
+    if (quote) {
+      dailyOracleSpan.innerText = `“${quote}”`;
+    } else {
+      dailyOracleSpan.innerText = "— carve a lesson, then the oracle speaks —";
+    }
+  }
+
+  // browser notification (edge)
+  function sendEdgeNotification(quoteText) {
+    if (!("Notification" in window)) return;
+    if (Notification.permission === "granted") {
+      new Notification("⚡ EDGE ORACLE ⚡", {
+        body: `“${quoteText}”`,
+        icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e2b870'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E",
+        silent: false,
+      });
+    } else if (Notification.permission !== "denied") {
+      Notification.requestPermission();
+    }
+  }
+
+  function getTodayISODate() {
+    return new Date().toLocaleDateString("en-CA");
+  }
+
+  function isReminderSilenced() {
+    return localStorage.getItem(REMINDER_SILENCED) === "true";
+  }
+
+  function setReminderSilenced(silenced) {
+    localStorage.setItem(REMINDER_SILENCED, silenced ? "true" : "false");
+    if (silenced) silenceBtn.innerHTML = "🔆 REVEAL";
+    else silenceBtn.innerHTML = "🔮 VEIL";
+  }
+
+  // core daily trigger: only once per calendar day, sends notification & sets the banner quote
+  function triggerDailyOracle(forceResend = false) {
+    if (isReminderSilenced()) {
+      refreshOracleRandom();
+      return false;
+    }
+    const lessons = getAllLessons();
+    if (lessons.length === 0) {
+      refreshOracleRandom();
+      return false;
+    }
+    const today = getTodayISODate();
+    const lastTriggerDay = localStorage.getItem(LAST_REMINDER_TRIGGER);
+    if (lastTriggerDay !== today || forceResend) {
+      const quoteOfDay = getRandomQuoteFromVault();
+      if (!quoteOfDay) return false;
+      dailyOracleSpan.innerText = `“${quoteOfDay}”`;
+      if (lastTriggerDay !== today || forceResend) {
+        sendEdgeNotification(quoteOfDay);
+      }
+      localStorage.setItem(LAST_REMINDER_TRIGGER, today);
+      return true;
+    } else {
+      // already triggered today, just ensure banner reflects a quote (maybe random but consistent)
+      if (!dailyOracleSpan.innerText || dailyOracleSpan.innerText.includes("forge")) {
+        refreshOracleRandom();
+      }
+      return false;
+    }
+  }
+
+  // manual force: shuffle + notify immediately
+  function forceManualResonance() {
+    const lessons = getAllLessons();
+    if (lessons.length === 0) {
+      dailyOracleSpan.innerText = "— no inscriptions, add a lesson first —";
+      setTimeout(() => refreshOracleRandom(), 1500);
+      return;
+    }
+    const fresh = getRandomQuoteFromVault();
+    if (fresh) {
+      dailyOracleSpan.innerText = `“${fresh}”`;
+      sendEdgeNotification(fresh);
+      // update last trigger to today to avoid spam, but it's intentional
+      localStorage.setItem(LAST_REMINDER_TRIGGER, getTodayISODate());
+    } else {
+      refreshOracleRandom();
+    }
+  }
+
+  function toggleSilenceMode() {
+    const currently = isReminderSilenced();
+    setReminderSilenced(!currently);
+    if (!currently) {
+      alert("🌑 VEIL ACTIVATED: morning omens silenced. Notifications & daily reset are off.");
+    } else {
+      alert("✨ ORACLE UNVEILED: you will receive daily wisdom again.");
+      const today = getTodayISODate();
+      const last = localStorage.getItem(LAST_REMINDER_TRIGGER);
+      if (last !== today) triggerDailyOracle(false);
+      else refreshOracleRandom();
+    }
+  }
+
+  // date watcher: checks if day changed, triggers fresh oracle
+  function watchForNewDay() {
+    setInterval(() => {
+      if (isReminderSilenced()) return;
+      const today = getTodayISODate();
+      const lastTrigger = localStorage.getItem(LAST_REMINDER_TRIGGER);
+      if (lastTrigger !== today) {
+        triggerDailyOracle(false);
+      }
+    }, 15 * 60 * 1000);
+  }
+
+  // ----- RENDER VAULT WITH ANIMATED CARDS (edit/delete) -----
+  function getTimeMarker(isoString) {
+    if (!isoString) return "new sigil";
+    const date = new Date(isoString);
+    const now = new Date();
+    const diffSec = Math.floor((now - date) / 1000);
+    if (diffSec < 60) return "just etched";
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+    return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+
+  function escapeHtmlEntity(str) {
+    if (!str) return "";
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  function renderKineticGrid() {
+    const all = getAllLessons();
+    if (all.length === 0) {
+      gridContainer.innerHTML = `<div class="empty-abyss">◈ empty vault — cast your first lesson ◈</div>`;
+      return;
+    }
+    let html = "";
+    all.forEach(lesson => {
+      const shortText = lesson.text.length > 140 ? lesson.text.slice(0, 137) + "…" : lesson.text;
+      const timeLabel = getTimeMarker(lesson.createdAt);
+      html += `
+        <div class="lesson-tarot" data-id="${lesson.id}">
+          <div class="quote-glyph">${escapeHtmlEntity(shortText)}</div>
+          <div class="card-totem">
+            <span>🜄 ${timeLabel}</span>
+            <button class="delete-rune" data-id="${lesson.id}" title="burn lesson">✕ BURN</button>
+          </div>
+        </div>
+      `;
+    });
+    gridContainer.innerHTML = html;
+
+    // attach card edit (click on whole card)
+    document.querySelectorAll('.lesson-tarot').forEach(card => {
+      const lessonId = card.getAttribute('data-id');
+      card.addEventListener('click', (e) => {
+        if (e.target.classList && e.target.classList.contains('delete-rune')) return;
+        const lessonsArr = getAllLessons();
+        const found = lessonsArr.find(l => l.id == lessonId);
+        if (found) {
+          lessonTextarea.value = found.text;
+          updateCharCount();
+          lessonTextarea.setAttribute('data-editing-id', lessonId);
+          saveBtn.innerHTML = "✦ UPDATE LESSON ✦";
+          lessonTextarea.focus();
+          document.querySelector('.vessel-compose').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+
+    // delete runes
+    document.querySelectorAll('.delete-rune').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idToDelete = btn.getAttribute('data-id');
+        if (idToDelete && confirm("⚠️ Permanently erase this life lesson? This cannot be undone. ⚠️")) {
+          deleteLessonById(idToDelete);
+          const editingId = lessonTextarea.getAttribute('data-editing-id');
+          if (editingId === idToDelete) {
+            lessonTextarea.value = "";
+            updateCharCount();
+            lessonTextarea.removeAttribute('data-editing-id');
+            saveBtn.innerHTML = "⚡ ENGRAVE ⚡";
+          }
+        }
+      });
+    });
+  }
+
+  // save handler (create or update)
+  function handleSaveRune() {
+    const raw = lessonTextarea.value;
+    if (!raw || raw.trim() === "") {
+      alert("Cannot engrave emptiness. Write a fierce truth.");
+      return;
+    }
+    const editingId = lessonTextarea.getAttribute('data-editing-id');
+    if (editingId) {
+      const success = updateLessonById(editingId, raw);
+      if (success) {
+        lessonTextarea.value = "";
+        updateCharCount();
+        lessonTextarea.removeAttribute('data-editing-id');
+        saveBtn.innerHTML = "⚡ ENGRAVE ⚡";
+        showFloatingToast("✓ lesson reforged");
+      } else alert("update failed");
+    } else {
+      const success = addLesson(raw);
+      if (success) {
+        lessonTextarea.value = "";
+        updateCharCount();
+        showFloatingToast("✓ inscribed into the vault");
+      } else alert("error");
+    }
+  }
+
+  function cancelEditing() {
+    if (lessonTextarea.value.trim() !== "" || lessonTextarea.hasAttribute('data-editing-id')) {
+      if (confirm("clear the forge? any unsaid words will vanish.")) {
+        lessonTextarea.value = "";
+        updateCharCount();
+        lessonTextarea.removeAttribute('data-editing-id');
+        saveBtn.innerHTML = "⚡ ENGRAVE ⚡";
+      }
+    } else {
+      lessonTextarea.value = "";
+      updateCharCount();
+    }
+  }
+
+  function showFloatingToast(msg) {
+    const toast = document.createElement('div');
+    toast.innerText = msg;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '30px';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.background = '#171f2c';
+    toast.style.border = '1px solid #e2b870';
+    toast.style.color = '#e2b870';
+    toast.style.padding = '8px 24px';
+    toast.style.borderRadius = '60px';
+    toast.style.fontFamily = 'monospace';
+    toast.style.fontSize = '0.75rem';
+    toast.style.backdropFilter = 'blur(16px)';
+    toast.style.zIndex = '2000';
+    toast.style.whiteSpace = 'nowrap';
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => toast.remove(), 400);
+    }, 2000);
+  }
+
+  // Init setup
+  function initEdgeSystem() {
+    renderKineticGrid();
+    updateCharCount();
+    // oracle ready
+    const silenced = isReminderSilenced();
+    setReminderSilenced(silenced);
+    if (!silenced) {
+      triggerDailyOracle(false);
+    } else {
+      refreshOracleRandom();
+    }
+    watchForNewDay();
+
+    // listeners
+    shuffleBtn.addEventListener('click', () => forceManualResonance());
+    silenceBtn.addEventListener('click', () => toggleSilenceMode());
+    saveBtn.addEventListener('click', handleSaveRune);
+    cancelBtn.addEventListener('click', cancelEditing);
+    lessonTextarea.addEventListener('input', updateCharCount);
+
+    // ctrl+enter hotkey
+    lessonTextarea.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        handleSaveRune();
+      }
+      if (e.key === 'Escape' && lessonTextarea.getAttribute('data-editing-id')) {
+        cancelEditing();
+        showFloatingToast("edit cancelled");
+      }
+    });
+
+    // request notif politely after 2 sec
+    if ("Notification" in window && Notification.permission === "default") {
+      setTimeout(() => Notification.requestPermission(), 1800);
+    }
+  }
+
+  initEdgeSystem();
+</script>
+</body>
+</html>
